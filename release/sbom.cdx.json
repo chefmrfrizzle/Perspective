@@ -1,22 +1,22 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:e41ba807-ab91-4691-8325-bd95e74a24e6",
+  "serialNumber": "urn:uuid:f8a941c1-e271-4dbe-8d84-fecb4427180c",
   "version": 1,
   "metadata": {
     "timestamp": "2026-08-09T12:00:00.000Z",
     "component": {
       "type": "application",
       "name": "perspective-lattice",
-      "version": "0.1.0-pre.1",
-      "bom-ref": "pkg:github/chefmrfrizzle/Perspective@0.1.0-pre.1"
+      "version": "0.2.0-pre.1",
+      "bom-ref": "pkg:github/chefmrfrizzle/Perspective@0.2.0-pre.1"
     },
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "perspective-release-generator",
-          "version": "0.1.0"
+          "version": "0.2.0-pre.1"
         }
       ]
     }

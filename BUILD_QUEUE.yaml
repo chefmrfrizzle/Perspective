@@ -246,7 +246,7 @@ phases:
 
   - id: phase_8_live_decision_review
     title: Turn the assurance demo into a cost-capped real decision product
-    status: IN_PROGRESS
+    status: COMPLETE
     depends_on:
       - phase_7_release
     actions:
@@ -271,3 +271,13 @@ phases:
     approval_required: true
     evidence:
       - approval_20260809_live_decision_review
+      - specification_36_requirements_24_acceptance_tests_valid
+      - runtime_tests_34_pass_0_fail
+      - evaluation_matrix_8_pass_0_fail_zero_critical
+      - web_security_and_cost_tests_6_pass_0_fail
+      - pnpm_audit_no_known_vulnerabilities
+      - github_actions_release_gate_passed
+      - main_requires_current_verify_check_and_pull_request
+      - main_admin_enforcement_conversation_resolution_no_force_push_or_deletion
+      - private_sites_version_2_published_owner_only
+      - openai_secret_absent_live_calls_fail_closed

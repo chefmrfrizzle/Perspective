@@ -1,16 +1,16 @@
 {
   "schemaVersion": "0.1.0",
-  "version": "0.1.0-pre.1",
+  "version": "0.2.0-pre.1",
   "status": "pre-alpha",
   "generatedAt": "2026-08-09T12:00:00.000Z",
   "source": {
     "repository": "https://github.com/chefmrfrizzle/Perspective",
-    "commit": "e41ba807ab9166913325bd95e74a24e65004ead5"
+    "commit": "f8a941c1e2718dbe7d84fecb4427180c4ded9517"
   },
   "environment": {
     "node": "24.16.0",
     "pnpm": "11.5.3",
-    "provider": "mock",
+    "provider": "mock baseline plus optional pinned OpenAI GPT-5 mini",
     "installScripts": false
   },
   "gates": {
@@ -20,7 +20,7 @@
       "failed": 0
     },
     "webTests": {
-      "passed": 3,
+      "passed": 6,
       "failed": 0
     },
     "evaluationCases": {
@@ -33,7 +33,7 @@
   "artifacts": [
     {
       "path": "PROJECT_SPEC.yaml",
-      "digest": "sha256:dee108d5e46069867984ccfb8ea76404662f1a51078056f49eca7e9766bf597b"
+      "digest": "sha256:095b4bfcf9b262c997ec6f2d5470ca67e8c8bf090627f4caf9d1af033fc00552"
     },
     {
       "path": "schemas/project-spec.schema.json",
@@ -45,31 +45,35 @@
     },
     {
       "path": "release/dependency-inventory.json",
-      "digest": "sha256:374b08b174ee3b3b8fe25f2ad197c5c7bbf751b8466d0969659a2ac88d126ad7"
+      "digest": "sha256:a255ca3e467a3340cea7615f24f72104db7cfb809feb73dc43bb118d3ceff88a"
     },
     {
       "path": "release/sbom.cdx.json",
-      "digest": "sha256:a399f3fac3e690b3e55bda3cfab0d8ff821bbd210054976814fee0946336ae6c"
+      "digest": "sha256:e0ddc6bb5474cce94e1c89ccd181e554796c7c600b5eaa366f317fc5381284d9"
     },
     {
       "path": "release/sample-run-receipt.json",
       "digest": "sha256:276e65107e22d6283420759457225537497d4a8d8c6bbbb5147ba901e3cbe7ea"
     },
     {
+      "path": "apps/web/drizzle/0001_usage_limits.sql",
+      "digest": "sha256:856771bb305d9cd26c2f41e932759550307c51b05bdb6f08e1103e49f78a3476"
+    },
+    {
       "path": "apps/web/dist/.openai/hosting.json",
-      "digest": "sha256:6c1a22c363abc0cd8c62cdd331f0fdbf59f75a96dbee6443e311588ee1d67942"
+      "digest": "sha256:430b4beb3b465440c86f2e18805e68d2c971fe766b960f89239f16a28bc90d90"
     },
     {
       "path": "apps/web/dist/client/index.html",
-      "digest": "sha256:345b8e27586fbc6f4bb27ef670edc09678cd57c305ba6a499e5335ecee96bef6"
+      "digest": "sha256:c23f1bf585c2e6e290ec86235fb6eab3501c9a36ab91adfd3bd8e4827d8b7825"
     },
     {
       "path": "apps/web/dist/server/index.js",
-      "digest": "sha256:469e835a255ea3dfe9e8ad779020d3342797615d20f81fb416b215d9461c4b44"
+      "digest": "sha256:70ea0bab6ce0da044661b0c631621171e6b650c47f9cbf314740cd40b6130318"
     },
     {
       "path": "release/build-provenance.json",
-      "digest": "sha256:5d207a4dd3a78108f4d7167e65fb8ef900550cc73ead4cf0f7bdfddcef4cdf98"
+      "digest": "sha256:8709d9e2bc186d2430ff2e12bdca5fd8d66633f8a6165e29b2e9aebd687afd4c"
     }
   ],
   "limitations": "docs/limitations.md",

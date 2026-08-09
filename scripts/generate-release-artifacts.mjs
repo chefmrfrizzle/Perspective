@@ -42,7 +42,7 @@ for (const [license, entries] of Object.entries(licenses)) {
         license,
         homepage: entry.homepage ?? null,
         integrity: integrityByComponent.get(`${entry.name}@${version}`) ?? null,
-        disposition: "accepted_for_0.1",
+        disposition: "accepted_for_0.2_pre_alpha",
       });
     }
   }
@@ -66,7 +66,7 @@ const sbom = {
   metadata: {
     timestamp: generatedAt,
     component: { type: "application", name: "perspective-lattice", version: "0.2.0-pre.1", "bom-ref": "pkg:github/chefmrfrizzle/Perspective@0.2.0-pre.1" },
-    tools: { components: [{ type: "application", name: "perspective-release-generator", version: "0.1.0" }] },
+    tools: { components: [{ type: "application", name: "perspective-release-generator", version: "0.2.0-pre.1" }] },
   },
   components: dependencies.map((dependency) => ({
     type: "library",
@@ -107,8 +107,8 @@ const provenance = {
   predicate: {
     buildDefinition: {
       buildType: "https://github.com/chefmrfrizzle/Perspective/blob/main/docs/dependency-policy.md",
-      externalParameters: { sourceCommit, node: "24.16.0", pnpm: "11.5.3", provider: "mock" },
-      internalParameters: { networkDuringRuntime: false, installScripts: false },
+      externalParameters: { sourceCommit, node: "24.16.0", pnpm: "11.5.3", provider: "mock baseline plus optional pinned OpenAI GPT-5 mini" },
+      internalParameters: { networkDuringMockRuntime: false, liveNetworkBoundary: "api.openai.com plus exact approved public-source hosts", installScripts: false },
       resolvedDependencies: [{ uri: "pnpm-lock.yaml", digest: { sha256: (await hashFile("pnpm-lock.yaml")).slice(7) } }],
     },
     runDetails: {
@@ -127,7 +127,7 @@ const manifest = {
   status: "pre-alpha",
   generatedAt,
   source: { repository: "https://github.com/chefmrfrizzle/Perspective", commit: sourceCommit },
-  environment: { node: "24.16.0", pnpm: "11.5.3", provider: "mock", installScripts: false },
+  environment: { node: "24.16.0", pnpm: "11.5.3", provider: "mock baseline plus optional pinned OpenAI GPT-5 mini", installScripts: false },
   gates: { specification: "pass", runtimeTests: { passed: 34, failed: 0 }, webTests: { passed: 6, failed: 0 }, evaluationCases: { passed: 8, failed: 0, criticalFailures: 0 }, dependencyAudit: "pass" },
   artifacts: manifestSubjects,
   limitations: "docs/limitations.md",
