@@ -1,0 +1,93 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "PROJECT_SPEC.yaml",
+      "digest": {
+        "sha256": "4e165820369f75a66e205d2383d0f85b96005ea1997ac7aeb5e4b764e1359955"
+      }
+    },
+    {
+      "name": "schemas/project-spec.schema.json",
+      "digest": {
+        "sha256": "7709a4bc5d550d769eea443838cf6da0860f1e9b9be6dffe8291ee1176cf7b27"
+      }
+    },
+    {
+      "name": "pnpm-lock.yaml",
+      "digest": {
+        "sha256": "3d9827d785b054c50dba890b6613242662afeb4420c9e036b10b3d387440c7c2"
+      }
+    },
+    {
+      "name": "release/dependency-inventory.json",
+      "digest": {
+        "sha256": "608068afb1b36ea24f5ec1cb753ebf96529eca50c4f66f1640f40685ba4d7edf"
+      }
+    },
+    {
+      "name": "release/sbom.cdx.json",
+      "digest": {
+        "sha256": "eef55f9c5257324f4a901d3687ba61147fbebd2e58f42e931263481267fa7a89"
+      }
+    },
+    {
+      "name": "release/sample-run-receipt.json",
+      "digest": {
+        "sha256": "276e65107e22d6283420759457225537497d4a8d8c6bbbb5147ba901e3cbe7ea"
+      }
+    },
+    {
+      "name": "apps/web/dist/client/index.html",
+      "digest": {
+        "sha256": "345b8e27586fbc6f4bb27ef670edc09678cd57c305ba6a499e5335ecee96bef6"
+      }
+    },
+    {
+      "name": "apps/web/dist/server/index.js",
+      "digest": {
+        "sha256": "469e835a255ea3dfe9e8ad779020d3342797615d20f81fb416b215d9461c4b44"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://github.com/chefmrfrizzle/Perspective/blob/main/docs/dependency-policy.md",
+      "externalParameters": {
+        "sourceCommit": "a080f4176128ee3f1252f030721067730bf9f4a1",
+        "node": "24.16.0",
+        "pnpm": "11.5.3",
+        "provider": "mock"
+      },
+      "internalParameters": {
+        "networkDuringRuntime": false,
+        "installScripts": false
+      },
+      "resolvedDependencies": [
+        {
+          "uri": "pnpm-lock.yaml",
+          "digest": {
+            "sha256": "3d9827d785b054c50dba890b6613242662afeb4420c9e036b10b3d387440c7c2"
+          }
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://github.com/chefmrfrizzle/Perspective#local-release-generator"
+      },
+      "metadata": {
+        "invocationId": "perspective-a080f4176128",
+        "startedOn": "2026-08-09T12:00:00.000Z",
+        "finishedOn": "2026-08-09T12:00:00.000Z"
+      },
+      "byproducts": [
+        {
+          "name": "attestation-trust",
+          "content": "unsigned-local; identity not independently verified"
+        }
+      ]
+    }
+  }
+}

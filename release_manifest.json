@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "0.1.0",
+  "version": "0.1.0-pre.1",
+  "status": "pre-alpha",
+  "generatedAt": "2026-08-09T12:00:00.000Z",
+  "source": {
+    "repository": "https://github.com/chefmrfrizzle/Perspective",
+    "commit": "a080f4176128ee3f1252f030721067730bf9f4a1"
+  },
+  "environment": {
+    "node": "24.16.0",
+    "pnpm": "11.5.3",
+    "provider": "mock",
+    "installScripts": false
+  },
+  "gates": {
+    "specification": "pass",
+    "runtimeTests": {
+      "passed": 34,
+      "failed": 0
+    },
+    "webTests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "evaluationCases": {
+      "passed": 8,
+      "failed": 0,
+      "criticalFailures": 0
+    },
+    "dependencyAudit": "pass"
+  },
+  "artifacts": [
+    {
+      "path": "PROJECT_SPEC.yaml",
+      "digest": "sha256:4e165820369f75a66e205d2383d0f85b96005ea1997ac7aeb5e4b764e1359955"
+    },
+    {
+      "path": "schemas/project-spec.schema.json",
+      "digest": "sha256:7709a4bc5d550d769eea443838cf6da0860f1e9b9be6dffe8291ee1176cf7b27"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "digest": "sha256:3d9827d785b054c50dba890b6613242662afeb4420c9e036b10b3d387440c7c2"
+    },
+    {
+      "path": "release/dependency-inventory.json",
+      "digest": "sha256:608068afb1b36ea24f5ec1cb753ebf96529eca50c4f66f1640f40685ba4d7edf"
+    },
+    {
+      "path": "release/sbom.cdx.json",
+      "digest": "sha256:eef55f9c5257324f4a901d3687ba61147fbebd2e58f42e931263481267fa7a89"
+    },
+    {
+      "path": "release/sample-run-receipt.json",
+      "digest": "sha256:276e65107e22d6283420759457225537497d4a8d8c6bbbb5147ba901e3cbe7ea"
+    },
+    {
+      "path": "apps/web/dist/client/index.html",
+      "digest": "sha256:345b8e27586fbc6f4bb27ef670edc09678cd57c305ba6a499e5335ecee96bef6"
+    },
+    {
+      "path": "apps/web/dist/server/index.js",
+      "digest": "sha256:469e835a255ea3dfe9e8ad779020d3342797615d20f81fb416b215d9461c4b44"
+    },
+    {
+      "path": "release/build-provenance.json",
+      "digest": "sha256:f9d225f84aaccee2f3407802e0407f84ee594b73aa1323f1d9b9bb26819121a6"
+    }
+  ],
+  "limitations": "docs/limitations.md",
+  "provenanceTrust": "unsigned-local"
+}

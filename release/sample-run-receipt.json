@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractKind": "run_receipt",
+  "id": "software-triage:consensus:receipt",
+  "runId": "software-triage:consensus",
+  "createdAt": "2026-08-09T12:00:00.000Z",
+  "producer": "deterministic-core",
+  "inputHashes": [
+    "sha256:5c626f1e897065f290184499f905782e24f5b1d1b2a0e791e6ace85787b929eb",
+    "sha256:5cd782d4e0c230668c9b7604197c188aa301cb27b57ed1d77c800dd69cb02b6a",
+    "sha256:65f2f3252e406a4bd34f4d9031db3bdfe2eba2d2739a9e46b9d7dedac2201acb",
+    "sha256:0acc61c09e27e31f02c3c524c9fcb846dd840af83ae1afda341e14efd6cf3785"
+  ],
+  "startedAt": "2026-08-09T12:00:00.000Z",
+  "completedAt": "2026-08-09T12:00:00.000Z",
+  "requestHash": "sha256:5c626f1e897065f290184499f905782e24f5b1d1b2a0e791e6ace85787b929eb",
+  "evidenceManifest": [
+    "sha256:5cd782d4e0c230668c9b7604197c188aa301cb27b57ed1d77c800dd69cb02b6a",
+    "sha256:65f2f3252e406a4bd34f4d9031db3bdfe2eba2d2739a9e46b9d7dedac2201acb",
+    "sha256:0acc61c09e27e31f02c3c524c9fcb846dd840af83ae1afda341e14efd6cf3785"
+  ],
+  "perspectiveVersions": {
+    "software-triage:consensus:issue_reporter:result": "0.1.0",
+    "software-triage:consensus:repository_maintainer:result": "0.1.0",
+    "software-triage:consensus:security_reviewer:result": "0.1.0"
+  },
+  "promptVersions": {
+    "triage": "0.1.0"
+  },
+  "policyVersion": "0.1.0",
+  "providerAndModelVersions": {
+    "provider": "mock",
+    "model": "perspective-lattice-fixture-v1"
+  },
+  "toolCallManifest": [],
+  "claimSummary": {
+    "CANDIDATE": 0,
+    "SUPPORTED": 2,
+    "CONTESTED": 0,
+    "UNSUPPORTED": 0,
+    "INFERRED": 0,
+    "STALE": 0,
+    "OUT_OF_SCOPE": 0
+  },
+  "reconciliationState": "CONSENSUS",
+  "evaluationSummary": {
+    "release": true
+  },
+  "approvals": [
+    "approval_20260809_initial"
+  ],
+  "costAndLatency": {
+    "cost": 0,
+    "latencyMs": 0
+  },
+  "outputHash": "sha256:52c200588e79252239ccecbb060b55c078ab246bb9e3d92df9061557c3b09a6b",
+  "partial": false
+}

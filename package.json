@@ -18,6 +18,7 @@
     "demo": "pnpm build && node .build/examples/software-triage/src/demo.js",
     "eval": "pnpm build && node .build/packages/evaluators/src/cli.js",
     "cli": "pnpm build && node .build/apps/cli/src/index.js",
+    "release:artifacts": "pnpm build:web && node scripts/generate-release-artifacts.mjs",
     "format:check": "node scripts/format-check.mjs"
   },
   "dependencies": {

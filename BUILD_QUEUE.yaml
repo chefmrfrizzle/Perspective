@@ -212,7 +212,7 @@ phases:
 
   - id: phase_7_release
     title: Prepare public pre-alpha release
-    status: READY
+    status: IN_PROGRESS
     depends_on:
       - phase_6_interfaces
     actions:
