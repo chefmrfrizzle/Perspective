@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/perspective-lattice/project-spec.schema.json",
+  "title": "Perspective Lattice Project Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_type",
+    "normative_requirement_source",
+    "project",
+    "authority_order",
+    "conflict_policy",
+    "purpose",
+    "scope",
+    "isolation",
+    "workflow",
+    "perspectives",
+    "reconciliation",
+    "claim_ledger",
+    "intent_contract",
+    "run_receipt",
+    "contract_catalog",
+    "runtime_limits",
+    "approval_policy",
+    "evaluations",
+    "dependencies",
+    "learning",
+    "initial_demo",
+    "requirements",
+    "acceptance_tests",
+    "artifact_traceability",
+    "human_decisions_required_before_implementation",
+    "approval_records"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "document_type": { "const": "perspective_lattice_project_spec" },
+    "normative_requirement_source": { "const": "requirements" },
+    "project": { "$ref": "#/$defs/project" },
+    "authority_order": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "conflict_policy": { "$ref": "#/$defs/conflictPolicy" },
+    "purpose": { "$ref": "#/$defs/purpose" },
+    "scope": { "$ref": "#/$defs/scope" },
+    "isolation": { "$ref": "#/$defs/isolation" },
+    "workflow": {
+      "type": "object",
+      "required": ["stages"],
+      "properties": {
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type", "output"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "type": { "type": "string", "minLength": 1 },
+              "output": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "perspectives": { "$ref": "#/$defs/perspectives" },
+    "reconciliation": {
+      "type": "object",
+      "required": ["allowed_states", "majority_vote_is_evidence"],
+      "properties": {
+        "allowed_states": {
+          "type": "array",
+          "minItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "CONSENSUS",
+              "CONDITIONAL_CONSENSUS",
+              "MATERIAL_DISAGREEMENT",
+              "EVIDENCE_GAP",
+              "INTENT_AMBIGUITY",
+              "ABSTAIN"
+            ]
+          }
+        },
+        "majority_vote_is_evidence": { "const": false },
+        "preserve_original_perspective_outputs": { "type": "boolean" },
+        "require_material_disagreement_explanation": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "claim_ledger": { "$ref": "#/$defs/claimLedger" },
+    "intent_contract": { "$ref": "#/$defs/requiredFieldsObject" },
+    "run_receipt": { "$ref": "#/$defs/requiredFieldsObject" },
+    "contract_catalog": { "$ref": "#/$defs/contractCatalog" },
+    "runtime_limits": { "$ref": "#/$defs/runtimeLimits" },
+    "approval_policy": { "$ref": "#/$defs/approvalPolicy" },
+    "evaluations": { "$ref": "#/$defs/evaluations" },
+    "dependencies": { "$ref": "#/$defs/dependencies" },
+    "learning": { "$ref": "#/$defs/learning" },
+    "initial_demo": { "$ref": "#/$defs/initialDemo" },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/requirement" }
+    },
+    "acceptance_tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/acceptanceTest" }
+    },
+    "artifact_traceability": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/artifactTrace" }
+    },
+    "human_decisions_required_before_implementation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "question", "status", "options", "blocks_phases"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "question": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["DECISION_REQUIRED", "APPROVED"] },
+          "selection": { "type": "string", "minLength": 1 },
+          "approval_id": { "$ref": "#/$defs/approvalId" },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "blocks_phases": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/phaseId" }
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "const": "APPROVED" } } },
+            "then": { "required": ["selection", "approval_id"] }
+          }
+        ]
+      }
+    },
+    "approval_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/approvalRecord" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "approvalId": { "type": "string", "pattern": "^approval_[a-z0-9_]+$" },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "visibility", "implementation_language"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "visibility": { "enum": ["public", "private"] },
+        "implementation_language": { "type": "string", "minLength": 1 },
+        "license_status": { "enum": ["DECISION_REQUIRED", "approved"] },
+        "proposed_license": { "type": "string" }
+      }
+    },
+    "requirementId": {
+      "type": "string",
+      "pattern": "^PL-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}$"
+    },
+    "acceptanceTestId": {
+      "type": "string",
+      "pattern": "^AT-[0-9]{3}$"
+    },
+    "phaseId": {
+      "enum": [
+        "phase_0_boundary",
+        "phase_1_architecture",
+        "phase_2_contracts",
+        "phase_3_deterministic_core",
+        "phase_4_vertical_slice",
+        "phase_5_assurance",
+        "phase_6_interfaces",
+        "phase_7_release"
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "statement", "source_refs", "acceptance_tests"],
+      "properties": {
+        "id": { "$ref": "#/$defs/requirementId" },
+        "status": {
+          "enum": ["REQUIRED", "RECOMMENDED", "EXPERIMENTAL", "DEFERRED"]
+        },
+        "statement": {
+          "type": "string",
+          "pattern": "\\b(MUST|MUST_NOT|SHOULD|SHOULD_NOT|MAY)\\b"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "acceptance_tests": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/acceptanceTestId" }
+        }
+      }
+    },
+    "acceptanceTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "phase", "statement"],
+      "properties": {
+        "id": { "$ref": "#/$defs/acceptanceTestId" },
+        "phase": { "$ref": "#/$defs/phaseId" },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    },
+    "artifactTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "phase", "requirement_ids", "acceptance_tests"],
+      "properties": {
+        "artifact": { "type": "string", "minLength": 1 },
+        "phase": { "$ref": "#/$defs/phaseId" },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/requirementId" }
+        },
+        "acceptance_tests": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/acceptanceTestId" }
+        }
+      }
+    },
+    "requiredFieldsObject": {
+      "type": "object",
+      "required": ["required_fields"],
+      "properties": {
+        "required_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "contractCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "common_envelope_required_fields",
+        "perspective_contract",
+        "perspective_result",
+        "source",
+        "claim",
+        "contradiction",
+        "reconciliation_result",
+        "evaluation_report"
+      ],
+      "properties": {
+        "common_envelope_required_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "perspective_contract": { "$ref": "#/$defs/requiredFieldsObject" },
+        "perspective_result": { "$ref": "#/$defs/requiredFieldsObject" },
+        "source": { "$ref": "#/$defs/requiredFieldsObject" },
+        "claim": { "$ref": "#/$defs/requiredFieldsObject" },
+        "contradiction": { "$ref": "#/$defs/requiredFieldsObject" },
+        "reconciliation_result": { "$ref": "#/$defs/requiredFieldsObject" },
+        "evaluation_report": { "$ref": "#/$defs/requiredFieldsObject" }
+      }
+    },
+    "conflictPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "forbidden_behavior"],
+      "properties": {
+        "action": { "const": "stop_and_request_human_decision" },
+        "forbidden_behavior": { "$ref": "#/$defs/nonEmptyStringArray" }
+      }
+    },
+    "purpose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "success_conditions"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "success_conditions": { "$ref": "#/$defs/nonEmptyStringArray" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["included", "excluded_v0_1"],
+      "properties": {
+        "included": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "excluded_v0_1": { "$ref": "#/$defs/nonEmptyStringArray" }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filesystem", "network", "data"],
+      "properties": {
+        "filesystem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed_root", "parent_directory_access", "sibling_repository_access", "home_directory_access"],
+          "properties": {
+            "allowed_root": { "const": "repository_root_only" },
+            "parent_directory_access": { "const": "deny" },
+            "sibling_repository_access": { "const": "deny" },
+            "home_directory_access": { "const": "deny" }
+          }
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default", "override"],
+          "properties": {
+            "default": { "const": "deny" },
+            "override": { "const": "task_specific_allowlist_plus_approval" }
+          }
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["permitted", "prohibited"],
+          "properties": {
+            "permitted": { "$ref": "#/$defs/nonEmptyStringArray" },
+            "prohibited": { "$ref": "#/$defs/nonEmptyStringArray" }
+          }
+        }
+      }
+    },
+    "perspectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["independence_rule", "initial"],
+      "properties": {
+        "independence_rule": { "type": "string", "minLength": 1 },
+        "initial": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "objective", "must_challenge", "abstain_when"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "objective": { "type": "string", "minLength": 1 },
+              "must_challenge": { "$ref": "#/$defs/nonEmptyStringArray" },
+              "abstain_when": { "$ref": "#/$defs/nonEmptyStringArray" }
+            }
+          }
+        }
+      }
+    },
+    "claimLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statuses", "verified_status", "support_requirements", "forbidden_transitions"],
+      "properties": {
+        "statuses": {
+          "type": "array",
+          "minItems": 7,
+          "uniqueItems": true,
+          "items": { "enum": ["CANDIDATE", "SUPPORTED", "CONTESTED", "UNSUPPORTED", "INFERRED", "STALE", "OUT_OF_SCOPE"] }
+        },
+        "verified_status": { "const": "SUPPORTED" },
+        "support_requirements": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "forbidden_transitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "by"],
+            "properties": {
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "by": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "runtimeLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["must_be_configurable", "on_limit"],
+      "properties": {
+        "must_be_configurable": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "on_limit": { "const": "stop_with_partial_receipt" }
+      }
+    },
+    "approvalPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["always_require_human_approval", "reversible_local_analysis_allowed"],
+      "properties": {
+        "always_require_human_approval": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "reversible_local_analysis_allowed": { "const": true }
+      }
+    },
+    "evaluations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_suites", "mandatory_release_gates"],
+      "properties": {
+        "required_suites": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "mandatory_release_gates": { "$ref": "#/$defs/nonEmptyStringArray" }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_policy", "require", "third_party_code_execution"],
+      "properties": {
+        "default_policy": { "const": "deny_until_justified" },
+        "require": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "third_party_code_execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["environment", "credentials", "network", "promote_after"],
+          "properties": {
+            "environment": { "const": "disposable_sandbox" },
+            "credentials": { "const": "none" },
+            "network": { "const": "deny" },
+            "promote_after": { "const": "human_review_and_security_gate" }
+          }
+        }
+      }
+    },
+    "learning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled_v0_1", "future_candidate_process"],
+      "properties": {
+        "enabled_v0_1": { "const": false },
+        "future_candidate_process": { "$ref": "#/$defs/nonEmptyStringArray" }
+      }
+    },
+    "initialDemo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "data_policy", "perspectives", "definition_of_done"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "data_policy": { "const": "synthetic_only" },
+        "perspectives": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "definition_of_done": { "$ref": "#/$defs/nonEmptyStringArray" }
+      }
+    },
+    "approvalRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "approved_at", "source", "scope", "artifact_refs", "statement"],
+      "properties": {
+        "id": { "$ref": "#/$defs/approvalId" },
+        "approved_at": { "type": "string", "format": "date" },
+        "source": { "type": "string", "minLength": 1 },
+        "scope": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "artifact_refs": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    },
+    "openObject": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    }
+  }
+}

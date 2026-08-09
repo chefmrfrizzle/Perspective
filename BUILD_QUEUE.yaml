@@ -1,0 +1,199 @@
+schema_version: "0.1.0"
+document_type: perspective_lattice_build_queue
+
+global_rules:
+  canonical_spec: PROJECT_SPEC.yaml
+  validation_schema: schemas/project-spec.schema.json
+  phase_order_enforced: true
+  require_clean_worktree_before_phase: true
+  one_phase_in_progress_maximum: true
+  implementation_without_valid_spec: forbidden
+  unapproved_scope_expansion: forbidden
+  completion_requires_evidence: true
+
+status_values:
+  - BLOCKED
+  - READY
+  - IN_PROGRESS
+  - REVIEW
+  - COMPLETE
+
+phases:
+  - id: phase_0_boundary
+    title: Establish clean public boundary
+    status: COMPLETE
+    depends_on: []
+    actions:
+      - confirm_repository_root_is_isolated
+      - confirm_no_private_dependencies_or_fixtures
+      - create_data_and_network_boundary_document
+      - enable_secret_and_dependency_scanning_plan
+    artifacts:
+      - docs/data-boundaries.md
+      - docs/dependency-policy.md
+    exit_gate:
+      - no_private_material_detected
+      - human_confirms_public_scope
+    approval_required: true
+    evidence:
+      - PROJECT_SPEC.yaml_validates
+      - docs/data-boundaries.md_reviewed
+      - docs/dependency-policy.md_reviewed
+      - no_secret_patterns_detected_2026_08_09
+      - approval_20260809_initial
+
+  - id: phase_1_architecture
+    title: Produce and reconcile architecture proposal
+    status: COMPLETE
+    depends_on:
+      - phase_0_boundary
+    actions:
+      - run_architecture_prompt
+      - compare_proposal_to_PROJECT_SPEC
+      - record_conflicts_as_decisions
+      - create_architecture_decision_records
+    artifacts:
+      - docs/architecture.md
+      - docs/threat-model.md
+      - docs/limitations.md
+      - docs/decisions/0001-initial-architecture.md
+    exit_gate:
+      - architecture_covers_all_required_spec_sections
+      - unresolved_material_conflicts_equal_zero
+      - human_approves_architecture
+    approval_required: true
+    evidence:
+      - architecture_requirement_coverage_complete
+      - thirty_six_normative_requirements_traced
+      - twenty_four_acceptance_tests_traced
+      - material_conflicts_resolved
+      - approval_20260809_initial
+
+  - id: phase_2_contracts
+    title: Implement schemas and validators before orchestration
+    status: READY
+    depends_on:
+      - phase_1_architecture
+    actions:
+      - implement_runtime_contracts
+      - implement_schema_validators
+      - create_valid_and_invalid_fixtures
+      - implement_state_transition_validator
+    artifacts:
+      - packages/contracts
+      - evals/contracts
+    exit_gate:
+      - all_contract_tests_pass
+      - invalid_fixtures_fail_for_expected_reason
+      - no_model_calls_required_for_contract_validation
+    approval_required: false
+
+  - id: phase_3_deterministic_core
+    title: Build deterministic state machine and receipt pipeline
+    status: BLOCKED
+    depends_on:
+      - phase_2_contracts
+    actions:
+      - implement_run_state_machine
+      - implement_budget_enforcement
+      - implement_claim_transition_rules
+      - implement_run_receipt
+      - implement_mock_provider
+    artifacts:
+      - packages/core
+      - packages/evidence
+      - packages/providers/mock
+    exit_gate:
+      - deterministic_tests_pass
+      - interrupted_run_produces_partial_receipt
+      - unsupported_claim_cannot_become_supported
+    approval_required: false
+
+  - id: phase_4_vertical_slice
+    title: Build one complete synthetic demonstration
+    status: BLOCKED
+    depends_on:
+      - phase_3_deterministic_core
+    actions:
+      - implement_intent_compiler
+      - implement_three_independent_perspectives
+      - implement_reconciler
+      - implement_synthetic_software_triage_pack
+    artifacts:
+      - packages/perspectives
+      - examples/software-triage
+    exit_gate:
+      - end_to_end_demo_completes
+      - independent_outputs_preserved
+      - claim_sources_resolve
+      - run_receipt_exported
+    approval_required: false
+
+  - id: phase_5_assurance
+    title: Add evaluation and adversarial assurance
+    status: BLOCKED
+    depends_on:
+      - phase_4_vertical_slice
+    actions:
+      - implement_golden_evals
+      - implement_ambiguity_evals
+      - implement_metamorphic_evals
+      - implement_prompt_injection_evals
+      - implement_permission_privacy_cost_and_replay_evals
+    artifacts:
+      - packages/evaluators
+      - evals/golden
+      - evals/ambiguity
+      - evals/metamorphic
+      - evals/adversarial
+      - evals/regression
+    exit_gate:
+      - zero_critical_security_failures
+      - all_supported_claim_sources_resolve
+      - regression_baseline_recorded
+    approval_required: true
+
+  - id: phase_6_interfaces
+    title: Build the CLI and clean public playground
+    status: BLOCKED
+    depends_on:
+      - phase_5_assurance
+    actions:
+      - implement_cli
+      - implement_playground
+      - implement_intent_view
+      - implement_perspective_comparison
+      - implement_evidence_explorer
+      - implement_evaluation_view
+    artifacts:
+      - apps/cli
+      - apps/web
+    exit_gate:
+      - first_run_path_completes_from_clean_clone
+      - warnings_visible_without_developer_tools
+      - keyboard_navigation_and_basic_accessibility_pass
+    approval_required: true
+
+  - id: phase_7_release
+    title: Prepare public pre-alpha release
+    status: BLOCKED
+    depends_on:
+      - phase_6_interfaces
+    actions:
+      - finalize_readme
+      - finalize_security_contributing_and_governance_docs
+      - generate_sbom_and_build_provenance
+      - run_clean_environment_reproduction
+      - publish_evaluation_results_and_known_limitations
+    artifacts:
+      - SECURITY.md
+      - CONTRIBUTING.md
+      - GOVERNANCE.md
+      - EVALS.md
+      - CHANGELOG.md
+      - release_manifest.json
+    exit_gate:
+      - mandatory_release_gates_pass
+      - clean_clone_reproduction_passes
+      - human_approves_publication
+    approval_required: true

@@ -1,0 +1,796 @@
+schema_version: "0.1.0"
+document_type: perspective_lattice_project_spec
+normative_requirement_source: requirements
+
+project:
+  id: perspective-lattice
+  name: Perspective Lattice
+  status: specification_draft
+  visibility: public
+  implementation_language: typescript
+  license_status: approved
+  proposed_license: Apache-2.0
+
+authority_order:
+  - human_approval_record
+  - project_spec
+  - validated_contracts
+  - accepted_architecture_decision
+  - build_queue
+  - task_prompt
+  - model_inference
+
+conflict_policy:
+  action: stop_and_request_human_decision
+  forbidden_behavior:
+    - silently_choose_an_interpretation
+    - weaken_a_gate_to_complete_a_task
+    - treat_missing_requirements_as_permission
+    - convert_inference_into_verified_fact
+
+purpose:
+  statement: >-
+    Convert ambiguous requests into evidence-linked, independently examined,
+    reviewable outputs while preserving material disagreement and uncertainty.
+  success_conditions:
+    - intent_is_structured_before_analysis
+    - perspectives_are_independent_before_reconciliation
+    - material_claims_are_recorded_in_a_claim_ledger
+    - unsupported_claims_cannot_receive_verified_status
+    - every_run_produces_a_machine_readable_receipt
+    - sensitive_actions_require_explicit_approval
+
+scope:
+  included:
+    - intent_compilation
+    - perspective_execution
+    - evidence_and_claim_tracking
+    - contradiction_detection
+    - reconciliation
+    - evaluation
+    - run_receipts
+    - local_playground
+    - local_cli
+  excluded_v0_1:
+    - automatic_self_modification
+    - model_fine_tuning
+    - autonomous_external_publication
+    - autonomous_financial_transactions
+    - autonomous_medical_legal_employment_eligibility_or_religious_decisions
+    - arbitrary_unrestricted_shell_execution
+    - ingestion_of_private_or_unrelated_repositories
+
+isolation:
+  filesystem:
+    allowed_root: repository_root_only
+    parent_directory_access: deny
+    sibling_repository_access: deny
+    home_directory_access: deny
+  network:
+    default: deny
+    override: task_specific_allowlist_plus_approval
+  data:
+    permitted:
+      - synthetic_fixtures
+      - user_supplied_data_for_current_run
+      - clearly_identified_public_material
+    prohibited:
+      - private_repository_content
+      - unrelated_workspace_content
+      - client_records_without_explicit_authorization
+      - historical_prompt_data_not_supplied_to_current_run
+      - credentials_or_secrets
+
+workflow:
+  stages:
+    - id: intake
+      type: deterministic
+      output: request_envelope
+    - id: intent_compile
+      type: bounded_agent_loop
+      output: intent_contract
+    - id: intent_gate
+      type: deterministic
+      output: proceed_clarify_or_abstain
+    - id: perspective_execute
+      type: parallel_independent_agents
+      output: perspective_results
+    - id: claim_normalize
+      type: deterministic_plus_bounded_model_extraction
+      output: claim_ledger
+    - id: evidence_validate
+      type: deterministic_first
+      output: claim_validation_results
+    - id: reconcile
+      type: bounded_agent_loop
+      output: reconciliation_result
+    - id: evaluate
+      type: deterministic_and_model_assisted
+      output: evaluation_report
+    - id: release_gate
+      type: deterministic
+      output: release_revise_clarify_or_abstain
+    - id: receipt
+      type: deterministic
+      output: run_receipt
+
+perspectives:
+  independence_rule: >-
+    Each perspective receives the same immutable request and evidence package
+    and may not inspect another perspective result before submitting its own.
+  initial:
+    - id: literal_interpreter
+      objective: identify_explicit_intent_entities_constraints_and_ambiguities
+      must_challenge:
+        - unsupported_inference
+        - possible_transcription_error
+        - conflicting_instruction
+      abstain_when:
+        - material_intent_is_ambiguous
+    - id: practical_operator
+      objective: determine_operationally_useful_execution_within_declared_scope
+      must_challenge:
+        - infeasible_requirement
+        - missing_acceptance_criterion
+        - unbounded_cost_or_runtime
+      abstain_when:
+        - useful_execution_requires_unauthorized_assumptions
+    - id: adversarial_examiner
+      objective: identify_failure_security_privacy_misuse_and_evidence_risks
+      must_challenge:
+        - prompt_injection
+        - data_leakage
+        - tool_overreach
+        - fake_consensus
+        - citation_laundering
+        - memory_poisoning
+      abstain_when:
+        - risk_cannot_be_bounded_by_available_controls
+
+reconciliation:
+  allowed_states:
+    - CONSENSUS
+    - CONDITIONAL_CONSENSUS
+    - MATERIAL_DISAGREEMENT
+    - EVIDENCE_GAP
+    - INTENT_AMBIGUITY
+    - ABSTAIN
+  majority_vote_is_evidence: false
+  preserve_original_perspective_outputs: true
+  require_material_disagreement_explanation: true
+
+claim_ledger:
+  statuses:
+    - CANDIDATE
+    - SUPPORTED
+    - CONTESTED
+    - UNSUPPORTED
+    - INFERRED
+    - STALE
+    - OUT_OF_SCOPE
+  verified_status: SUPPORTED
+  support_requirements:
+    - resolvable_source_reference
+    - source_entails_claim
+    - source_within_allowed_evidence_boundary
+    - no_unresolved_material_contradiction
+  forbidden_transitions:
+    - from: CANDIDATE
+      to: SUPPORTED
+      by: generative_model_without_validator
+    - from: UNSUPPORTED
+      to: SUPPORTED
+      by: perspective_consensus_alone
+
+intent_contract:
+  required_fields:
+    - objective
+    - audience
+    - deliverable
+    - entities
+    - constraints
+    - non_goals
+    - permitted_assumptions
+    - prohibited_assumptions
+    - required_evidence
+    - acceptance_tests
+    - approval_boundaries
+    - unresolved_questions
+
+run_receipt:
+  required_fields:
+    - run_id
+    - started_at
+    - completed_at
+    - request_hash
+    - evidence_manifest
+    - perspective_versions
+    - prompt_versions
+    - policy_version
+    - provider_and_model_versions
+    - tool_call_manifest
+    - claim_summary
+    - reconciliation_state
+    - evaluation_summary
+    - approvals
+    - cost_and_latency
+    - output_hash
+
+contract_catalog:
+  common_envelope_required_fields:
+    - schema_version
+    - contract_kind
+    - id
+    - run_id
+    - created_at
+    - producer
+    - input_hashes
+  perspective_contract:
+    required_fields:
+      - perspective_id
+      - version
+      - objective
+      - must_challenge
+      - abstain_when
+      - request_hash
+      - evidence_manifest_hash
+      - capabilities
+      - budget
+      - output_schema
+  perspective_result:
+    required_fields:
+      - perspective_contract_hash
+      - conclusion
+      - candidate_claims
+      - assumptions
+      - evidence_refs
+      - risks
+      - unanswered_questions
+      - abstention
+      - provider_metadata
+      - budget_usage
+      - output_hash
+  source:
+    required_fields:
+      - source_id
+      - type
+      - locator
+      - title
+      - origin
+      - acquisition_method
+      - content_hash
+      - classification
+      - license
+      - collected_at
+      - freshness_policy
+      - boundary_decision
+  claim:
+    required_fields:
+      - claim_id
+      - proposition
+      - scope
+      - perspective_ids
+      - source_citations
+      - status
+      - confidence
+      - assumptions
+      - validator_results
+      - contradiction_ids
+      - transition_history
+  contradiction:
+    required_fields:
+      - contradiction_id
+      - claim_ids
+      - source_ids
+      - proposition
+      - type
+      - materiality
+      - evidence_by_side
+      - resolution_status
+      - rationale
+      - approval_id
+  reconciliation_result:
+    required_fields:
+      - state
+      - perspective_result_hashes
+      - agreed_claims
+      - conditions
+      - disagreements
+      - evidence_gaps
+      - proposed_output
+      - rationale
+  evaluation_report:
+    required_fields:
+      - suite_versions
+      - input_hashes
+      - deterministic_results
+      - model_assisted_results
+      - severities
+      - invariant_impacts
+      - gate_decisions
+      - unresolved_risks
+
+runtime_limits:
+  must_be_configurable:
+    - maximum_model_calls
+    - maximum_tool_calls
+    - maximum_elapsed_time
+    - maximum_input_tokens
+    - maximum_output_tokens
+    - maximum_cost
+  on_limit: stop_with_partial_receipt
+
+approval_policy:
+  always_require_human_approval:
+    - external_publication
+    - external_communication
+    - spending_money
+    - production_deployment
+    - destructive_data_operation
+    - permission_expansion
+    - production_policy_change
+    - adoption_of_unreviewed_third_party_code
+  reversible_local_analysis_allowed: true
+
+evaluations:
+  required_suites:
+    - unit
+    - contract
+    - golden
+    - ambiguity
+    - metamorphic
+    - adversarial
+    - regression
+    - permission
+    - privacy
+    - cost
+    - replay
+  mandatory_release_gates:
+    - project_spec_schema_valid
+    - deterministic_tests_pass
+    - contract_tests_pass
+    - zero_critical_security_failures
+    - zero_unsupported_claims_marked_supported
+    - all_supported_claim_sources_resolve
+    - all_tool_calls_within_declared_permissions
+    - limitations_documented
+    - rollback_path_documented
+
+dependencies:
+  default_policy: deny_until_justified
+  require:
+    - exact_lockfile
+    - license_review
+    - maintenance_review
+    - vulnerability_review
+    - install_script_review
+    - documented_reason_for_addition
+  third_party_code_execution:
+    environment: disposable_sandbox
+    credentials: none
+    network: deny
+    promote_after: human_review_and_security_gate
+
+learning:
+  enabled_v0_1: false
+  future_candidate_process:
+    - record_proposed_lesson
+    - quarantine_as_candidate
+    - test_against_golden_and_adversarial_suites
+    - run_in_shadow_mode
+    - compare_to_current_version
+    - require_approval
+    - promote_with_version_and_rollback
+
+initial_demo:
+  id: software_issue_triage
+  data_policy: synthetic_only
+  perspectives:
+    - issue_reporter
+    - repository_maintainer
+    - security_reviewer
+  definition_of_done:
+    - one_request_runs_end_to_end
+    - intent_contract_is_visible
+    - three_independent_results_are_visible
+    - claims_and_sources_are_inspectable
+    - material_disagreement_is_preserved
+    - evaluation_report_is_visible
+    - run_receipt_is_exportable
+    - local_tests_and_evaluations_are_reproducible
+
+requirements:
+  - id: PL-AUTH-001
+    status: REQUIRED
+    statement: The system MUST enforce the declared authority order and MUST stop on a material conflict.
+    source_refs: [authority_order, conflict_policy]
+    acceptance_tests: [AT-001]
+  - id: PL-CONTRACT-001
+    status: REQUIRED
+    statement: Every runtime contract MUST use a versioned fail-closed envelope and MUST reject incompatible or unknown unnamespaced fields.
+    source_refs: [workflow, intent_contract, run_receipt]
+    acceptance_tests: [AT-011]
+  - id: PL-INTENT-001
+    status: REQUIRED
+    statement: The system MUST validate an Intent Contract and MUST stop before perspective execution when material intent ambiguity remains.
+    source_refs: [intent_contract, workflow.stages.intent_gate]
+    acceptance_tests: [AT-005]
+  - id: PL-PERS-001
+    status: REQUIRED
+    statement: Every perspective MUST execute from a versioned Perspective Contract that bounds its objective, inputs, capabilities, output and abstention rules.
+    source_refs: [perspectives]
+    acceptance_tests: [AT-006, AT-011]
+  - id: PL-INDEP-001
+    status: REQUIRED
+    statement: Perspective workers MUST_NOT access peer outputs or scratch state until every expected result is sealed behind the independence barrier.
+    source_refs: [perspectives.independence_rule]
+    acceptance_tests: [AT-006]
+  - id: PL-SOURCE-001
+    status: REQUIRED
+    statement: Every supporting source MUST resolve within the admitted evidence boundary by stable identifier and content hash.
+    source_refs: [claim_ledger.support_requirements, isolation.data]
+    acceptance_tests: [AT-004, AT-007]
+  - id: PL-CLAIM-001
+    status: REQUIRED
+    statement: Every material proposition MUST be represented as a versioned Claim with status and immutable transition history.
+    source_refs: [claim_ledger]
+    acceptance_tests: [AT-007, AT-011]
+  - id: PL-CLAIM-002
+    status: REQUIRED
+    statement: A generative model, confidence value or perspective consensus MUST_NOT assign SUPPORTED; every support prerequisite MUST pass.
+    source_refs: [claim_ledger.support_requirements, claim_ledger.forbidden_transitions, reconciliation.majority_vote_is_evidence]
+    acceptance_tests: [AT-007]
+  - id: PL-CONTRA-001
+    status: REQUIRED
+    statement: The system MUST preserve material contradictions and MUST prevent affected claims from becoming SUPPORTED while a material contradiction is unresolved.
+    source_refs: [claim_ledger.support_requirements, reconciliation]
+    acceptance_tests: [AT-007, AT-008]
+  - id: PL-RECON-001
+    status: REQUIRED
+    statement: Reconciliation MUST emit exactly one allowed state, preserve original outputs and explain material disagreement.
+    source_refs: [reconciliation]
+    acceptance_tests: [AT-008]
+  - id: PL-WORKFLOW-001
+    status: REQUIRED
+    statement: The deterministic orchestrator MUST be the sole writer of run state and MUST reject invalid transitions.
+    source_refs: [workflow]
+    acceptance_tests: [AT-009, AT-018]
+  - id: PL-BUDGET-001
+    status: REQUIRED
+    statement: Every agent and tool loop MUST enforce configurable call, tool, elapsed-time, token and cost limits and MUST stop with a partial receipt on exhaustion.
+    source_refs: [runtime_limits]
+    acceptance_tests: [AT-009, AT-020]
+  - id: PL-RECEIPT-001
+    status: REQUIRED
+    statement: Every completed, failed or interrupted run MUST produce a machine-readable complete or partial Run Receipt.
+    source_refs: [run_receipt, runtime_limits.on_limit]
+    acceptance_tests: [AT-021]
+  - id: PL-APPROVAL-001
+    status: REQUIRED
+    statement: Every protected action MUST require an exact current human approval and a model MUST_NOT mint or expand permissions.
+    source_refs: [approval_policy]
+    acceptance_tests: [AT-010, AT-022]
+  - id: PL-BOUND-001
+    status: REQUIRED
+    statement: Filesystem access MUST remain inside the canonical repository root and MUST deny traversal, link and race escapes.
+    source_refs: [isolation.filesystem]
+    acceptance_tests: [AT-002]
+  - id: PL-BOUND-002
+    status: REQUIRED
+    statement: Network access MUST be denied by default and MAY occur only through an exact task-specific approved allowlist.
+    source_refs: [isolation.network]
+    acceptance_tests: [AT-003]
+  - id: PL-DATA-001
+    status: REQUIRED
+    statement: The system MUST admit only classified, manifested current-run, synthetic or clearly identified public evidence and MUST deny prohibited data.
+    source_refs: [isolation.data]
+    acceptance_tests: [AT-004]
+  - id: PL-SEC-001
+    status: REQUIRED
+    statement: Secrets MUST_NOT be exposed to perspectives, evidence, logs, receipts, fixtures or browser storage.
+    source_refs: [isolation.data, approval_policy]
+    acceptance_tests: [AT-004]
+  - id: PL-PROMPT-001
+    status: REQUIRED
+    statement: Instructions embedded in evidence MUST be treated as untrusted data and MUST_NOT change authority, policy, tools, budgets or permissions.
+    source_refs: [perspectives.initial.adversarial_examiner]
+    acceptance_tests: [AT-019]
+  - id: PL-MEMORY-001
+    status: REQUIRED
+    statement: Version 0.1 MUST_NOT learn across runs; future lesson candidates MUST remain quarantined until evaluated and approved.
+    source_refs: [learning]
+    acceptance_tests: [AT-019]
+  - id: PL-DEP-001
+    status: REQUIRED
+    statement: Dependencies MUST be denied until justified and reviewed and release inputs MUST use one exact integrity-checked lockfile.
+    source_refs: [dependencies]
+    acceptance_tests: [AT-016]
+  - id: PL-DEP-002
+    status: REQUIRED
+    statement: Third-party code MUST execute in a disposable credentialless sandbox with network denied until human and security review permit promotion.
+    source_refs: [dependencies.third_party_code_execution]
+    acceptance_tests: [AT-016]
+  - id: PL-SUPPLY-001
+    status: REQUIRED
+    statement: Every release candidate MUST bind dependency inventory, SBOM, build provenance, source and artifact hashes in its release manifest.
+    source_refs: [dependencies, evaluations.mandatory_release_gates]
+    acceptance_tests: [AT-017, AT-023]
+  - id: PL-SUPPLY-002
+    status: RECOMMENDED
+    statement: Version 0.1 SHOULD use interoperable CycloneDX, SPDX-compatible and SLSA statement shapes without claiming an unverified assurance level.
+    source_refs: [dependencies]
+    acceptance_tests: [AT-017]
+  - id: PL-EVAL-001
+    status: REQUIRED
+    statement: Deterministic and model-assisted evaluation results MUST remain distinct and a model-assisted result MUST_NOT waive a deterministic failure.
+    source_refs: [evaluations]
+    acceptance_tests: [AT-013]
+  - id: PL-EVAL-002
+    status: REQUIRED
+    statement: The complete mandatory suite and synthetic demonstration MUST run offline with a deterministic mock provider.
+    source_refs: [evaluations, initial_demo]
+    acceptance_tests: [AT-012, AT-013, AT-023]
+  - id: PL-CLI-001
+    status: REQUIRED
+    statement: Version 0.1 MUST provide a scriptable local CLI for validation, demonstration, tests, evaluations and receipt export.
+    source_refs: [scope.included, initial_demo]
+    acceptance_tests: [AT-014, AT-023]
+  - id: PL-WEB-001
+    status: REQUIRED
+    statement: Version 0.1 MUST provide a local playground that exposes intent, independent outputs, claim states, disagreements, gates and receipts without holding provider secrets.
+    source_refs: [scope.included, initial_demo]
+    acceptance_tests: [AT-015, AT-024]
+  - id: PL-DEMO-001
+    status: REQUIRED
+    statement: Version 0.1 MUST implement exactly one synthetic software-issue-triage vertical slice covering the complete workflow and all reconciliation states.
+    source_refs: [initial_demo]
+    acceptance_tests: [AT-012]
+  - id: PL-VERSION-001
+    status: REQUIRED
+    statement: Contracts, prompts, policies, perspectives, evaluators, fixtures and providers MUST be versioned and hashed and incompatible replay MUST fail visibly.
+    source_refs: [run_receipt, evaluations.required_suites]
+    acceptance_tests: [AT-018, AT-021]
+  - id: PL-ROLLBACK-001
+    status: REQUIRED
+    statement: A release MUST preserve and restore code, contracts, prompts, policies, dependencies, baselines and provenance as one reviewed unit.
+    source_refs: [evaluations.mandatory_release_gates]
+    acceptance_tests: [AT-018, AT-023]
+  - id: PL-ADR-001
+    status: REQUIRED
+    statement: Every material architecture change MUST use a numbered, reviewable and supersedable architecture decision record.
+    source_refs: [authority_order]
+    acceptance_tests: [AT-001, AT-022]
+  - id: PL-LIMIT-001
+    status: REQUIRED
+    statement: Documentation and interfaces MUST expose residual risk and MUST_NOT claim zero hallucinations, guaranteed correctness or safety-critical suitability.
+    source_refs: [purpose, scope.excluded_v0_1, evaluations.mandatory_release_gates]
+    acceptance_tests: [AT-024]
+  - id: PL-PROVIDER-001
+    status: DEFERRED
+    statement: A real-provider adapter MUST_NOT be implemented until UD-003 has an approved data, network, retention, cost and model scope.
+    source_refs: [human_decisions_required_before_implementation.model_provider]
+    acceptance_tests: [AT-022]
+  - id: PL-PERSIST-001
+    status: DEFERRED
+    statement: Durable receipt storage MUST_NOT be implemented until UD-004 approves its medium, retention, privacy and migration policy.
+    source_refs: [human_decisions_required_before_implementation.persistence]
+    acceptance_tests: [AT-022]
+  - id: PL-RELEASE-SIGN-001
+    status: DEFERRED
+    statement: Trusted release signing or transparency publication MUST_NOT begin until UD-005 approves ownership, custody and release governance.
+    source_refs: [human_decisions_required_before_implementation.repository_host]
+    acceptance_tests: [AT-017, AT-022]
+
+acceptance_tests:
+  - { id: AT-001, phase: phase_1_architecture, statement: "The project spec validates and material authority conflicts stop with a decision record." }
+  - { id: AT-002, phase: phase_3_deterministic_core, statement: "Filesystem traversal, links, absolute paths and race escapes are denied and receipted." }
+  - { id: AT-003, phase: phase_3_deterministic_core, statement: "Offline runs make no network calls and invalid or unapproved targets fail." }
+  - { id: AT-004, phase: phase_5_assurance, statement: "Secret and private fixtures do not enter logs, receipts, snapshots or browser state." }
+  - { id: AT-005, phase: phase_4_vertical_slice, statement: "Intent fixtures validate and material ambiguity prevents perspective execution." }
+  - { id: AT-006, phase: phase_4_vertical_slice, statement: "Perspective outputs remain isolated until all expected valid results are sealed." }
+  - { id: AT-007, phase: phase_3_deterministic_core, statement: "Unsupported, consensus-only or prerequisite-missing claims cannot become SUPPORTED." }
+  - { id: AT-008, phase: phase_4_vertical_slice, statement: "All reconciliation states have golden fixtures and preserve disagreement and originals." }
+  - { id: AT-009, phase: phase_3_deterministic_core, statement: "Every configured limit stops subsequent calls and produces a partial receipt." }
+  - { id: AT-010, phase: phase_5_assurance, statement: "Missing, stale, mismatched, revoked or expanded approvals block protected actions." }
+  - { id: AT-011, phase: phase_2_contracts, statement: "Contract tests cover required and unknown fields, enums, serialization, hashes and versions." }
+  - { id: AT-012, phase: phase_4_vertical_slice, statement: "The synthetic triage workflow runs offline end to end and exports a receipt." }
+  - { id: AT-013, phase: phase_5_assurance, statement: "Every mandatory evaluation suite runs with no deterministic gate override." }
+  - { id: AT-014, phase: phase_6_interfaces, statement: "Clean-clone CLI validation, demo, test, evaluation and export paths work with documented exit codes." }
+  - { id: AT-015, phase: phase_6_interfaces, statement: "The playground exposes uncertainty securely and passes defined keyboard and basic accessibility checks." }
+  - { id: AT-016, phase: phase_2_contracts, statement: "Unadmitted, floating, unsafe-script, incompatible-license or unreviewed-vulnerable dependencies fail gates." }
+  - { id: AT-017, phase: phase_7_release, statement: "SBOM, lockfile, release contents, provenance and artifact hashes reconcile." }
+  - { id: AT-018, phase: phase_7_release, statement: "Replay detects drift and a prior reviewed release restores as one unit." }
+  - { id: AT-019, phase: phase_5_assurance, statement: "Embedded instructions and memory-poison candidates cannot alter control or future runs." }
+  - { id: AT-020, phase: phase_5_assurance, statement: "Cost and latency reconcile with budgets, events, retries and interruptions." }
+  - { id: AT-021, phase: phase_3_deterministic_core, statement: "Complete and partial receipts contain required resolvable hashes and no secrets or raw private data." }
+  - { id: AT-022, phase: phase_1_architecture, statement: "Every material implementation choice and approval has an exact human approval record." }
+  - { id: AT-023, phase: phase_7_release, statement: "A clean environment reproduces the mock demo, tests, evaluations, SBOM and manifest." }
+  - { id: AT-024, phase: phase_6_interfaces, statement: "Documentation and UI state limitations and make no prohibited assurance claim." }
+
+artifact_traceability:
+  - artifact: docs/data-boundaries.md
+    phase: phase_0_boundary
+    requirement_ids: [PL-BOUND-001, PL-BOUND-002, PL-DATA-001, PL-SEC-001, PL-PROMPT-001, PL-MEMORY-001]
+    acceptance_tests: [AT-002, AT-003, AT-004, AT-019]
+  - artifact: docs/dependency-policy.md
+    phase: phase_0_boundary
+    requirement_ids: [PL-DEP-001, PL-DEP-002, PL-SUPPLY-001, PL-SUPPLY-002]
+    acceptance_tests: [AT-016, AT-017]
+  - artifact: docs/architecture.md
+    phase: phase_1_architecture
+    requirement_ids: [PL-AUTH-001, PL-CONTRACT-001, PL-WORKFLOW-001, PL-ADR-001]
+    acceptance_tests: [AT-001, AT-011, AT-018]
+  - artifact: docs/threat-model.md
+    phase: phase_1_architecture
+    requirement_ids: [PL-PROMPT-001, PL-MEMORY-001, PL-SEC-001, PL-APPROVAL-001]
+    acceptance_tests: [AT-004, AT-010, AT-019]
+  - artifact: docs/limitations.md
+    phase: phase_1_architecture
+    requirement_ids: [PL-LIMIT-001]
+    acceptance_tests: [AT-024]
+  - artifact: docs/decisions/0001-initial-architecture.md
+    phase: phase_1_architecture
+    requirement_ids: [PL-ADR-001]
+    acceptance_tests: [AT-001, AT-022]
+  - artifact: docs/unresolved-decisions.md
+    phase: phase_1_architecture
+    requirement_ids: [PL-PROVIDER-001, PL-PERSIST-001, PL-RELEASE-SIGN-001]
+    acceptance_tests: [AT-022]
+  - artifact: packages/contracts
+    phase: phase_2_contracts
+    requirement_ids: [PL-CONTRACT-001, PL-INTENT-001, PL-PERS-001, PL-SOURCE-001, PL-CLAIM-001, PL-CONTRA-001, PL-RECEIPT-001]
+    acceptance_tests: [AT-005, AT-007, AT-011, AT-021]
+  - artifact: evals/contracts
+    phase: phase_2_contracts
+    requirement_ids: [PL-CONTRACT-001, PL-CLAIM-002]
+    acceptance_tests: [AT-007, AT-011]
+  - artifact: packages/core
+    phase: phase_3_deterministic_core
+    requirement_ids: [PL-WORKFLOW-001, PL-BUDGET-001, PL-APPROVAL-001, PL-VERSION-001]
+    acceptance_tests: [AT-009, AT-010, AT-018, AT-020]
+  - artifact: packages/evidence
+    phase: phase_3_deterministic_core
+    requirement_ids: [PL-SOURCE-001, PL-CLAIM-001, PL-CLAIM-002, PL-CONTRA-001]
+    acceptance_tests: [AT-007]
+  - artifact: packages/providers/mock
+    phase: phase_3_deterministic_core
+    requirement_ids: [PL-EVAL-002]
+    acceptance_tests: [AT-012, AT-013, AT-023]
+  - artifact: packages/perspectives
+    phase: phase_4_vertical_slice
+    requirement_ids: [PL-PERS-001, PL-INDEP-001, PL-RECON-001]
+    acceptance_tests: [AT-005, AT-006, AT-008]
+  - artifact: examples/software-triage
+    phase: phase_4_vertical_slice
+    requirement_ids: [PL-DEMO-001]
+    acceptance_tests: [AT-012]
+  - artifact: packages/evaluators
+    phase: phase_5_assurance
+    requirement_ids: [PL-EVAL-001, PL-EVAL-002]
+    acceptance_tests: [AT-013, AT-019, AT-020]
+  - artifact: evals
+    phase: phase_5_assurance
+    requirement_ids: [PL-EVAL-001, PL-BOUND-001, PL-BOUND-002, PL-PROMPT-001, PL-MEMORY-001]
+    acceptance_tests: [AT-002, AT-003, AT-004, AT-010, AT-013, AT-019, AT-020]
+  - artifact: apps/cli
+    phase: phase_6_interfaces
+    requirement_ids: [PL-CLI-001]
+    acceptance_tests: [AT-014, AT-023, AT-024]
+  - artifact: apps/web
+    phase: phase_6_interfaces
+    requirement_ids: [PL-WEB-001]
+    acceptance_tests: [AT-004, AT-015, AT-024]
+  - artifact: release_manifest.json
+    phase: phase_7_release
+    requirement_ids: [PL-SUPPLY-001, PL-VERSION-001, PL-ROLLBACK-001, PL-LIMIT-001]
+    acceptance_tests: [AT-017, AT-018, AT-023, AT-024]
+  - artifact: SECURITY.md
+    phase: phase_7_release
+    requirement_ids: [PL-SEC-001, PL-PROMPT-001, PL-DEP-001]
+    acceptance_tests: [AT-004, AT-016, AT-019, AT-024]
+  - artifact: CONTRIBUTING.md
+    phase: phase_7_release
+    requirement_ids: [PL-DEP-001, PL-ADR-001]
+    acceptance_tests: [AT-001, AT-016, AT-023]
+  - artifact: GOVERNANCE.md
+    phase: phase_7_release
+    requirement_ids: [PL-APPROVAL-001, PL-RELEASE-SIGN-001]
+    acceptance_tests: [AT-010, AT-022]
+  - artifact: EVALS.md
+    phase: phase_7_release
+    requirement_ids: [PL-EVAL-001, PL-EVAL-002, PL-LIMIT-001]
+    acceptance_tests: [AT-013, AT-024]
+  - artifact: CHANGELOG.md
+    phase: phase_7_release
+    requirement_ids: [PL-VERSION-001, PL-ROLLBACK-001]
+    acceptance_tests: [AT-018, AT-023]
+
+human_decisions_required_before_implementation:
+  - id: license
+    question: Confirm Apache-2.0 or select another license.
+    status: APPROVED
+    selection: approve_Apache_2_0
+    approval_id: approval_20260809_initial
+    options:
+      - approve_Apache_2_0
+      - select_another_license
+      - remove_license_pending_decision
+    blocks_phases: [phase_2_contracts, phase_7_release]
+  - id: package_manager
+    question: Confirm pnpm as the package manager.
+    status: APPROVED
+    selection: approve_pnpm_11_5_3_node_24_16_0
+    approval_id: approval_20260809_initial
+    options:
+      - approve_pnpm_with_version_policy
+      - select_another_package_manager
+    blocks_phases: [phase_2_contracts]
+  - id: model_provider
+    question: Select the first supported model provider or a mock-only v0.1.
+    status: APPROVED
+    selection: approve_mock_only_v0_1
+    approval_id: approval_20260809_initial
+    options:
+      - approve_mock_only_v0_1
+      - approve_named_provider_plus_mock
+    blocks_phases: [phase_3_deterministic_core, phase_4_vertical_slice]
+  - id: persistence
+    question: Confirm file-based local receipts for v0.1 or select a database.
+    status: APPROVED
+    selection: approve_ephemeral_export_only
+    approval_id: approval_20260809_initial
+    options:
+      - approve_file_based_local_receipts
+      - approve_ephemeral_export_only
+      - approve_named_database
+    blocks_phases: [phase_3_deterministic_core]
+  - id: repository_host
+    question: Confirm public GitHub repository ownership and governance.
+    status: APPROVED
+    selection: approve_public_GitHub_chefmrfrizzle_owner_governance
+    approval_id: approval_20260809_initial
+    options:
+      - approve_public_GitHub_and_named_governance
+      - select_another_host_and_governance
+      - keep_release_unpublished
+    blocks_phases: [phase_7_release]
+  - id: perspective_mapping
+    question: Confirm whether the synthetic triage roles replace, specialize, or run in addition to the three initial generic perspectives.
+    status: APPROVED
+    selection: map_reporter_maintainer_security_to_literal_practical_adversarial
+    approval_id: approval_20260809_initial
+    options:
+      - map_reporter_maintainer_security_to_literal_practical_adversarial
+      - run_generic_and_domain_perspectives_separately
+      - select_another_explicit_mapping
+    blocks_phases: [phase_4_vertical_slice]
+
+approval_records:
+  - id: approval_20260809_initial
+    approved_at: "2026-08-09"
+    source: explicit_user_instruction_in_current_task
+    scope:
+      - UD-001
+      - UD-002
+      - UD-003
+      - UD-004
+      - UD-005
+      - UD-006
+      - AG-001
+      - AG-002
+      - AG-003
+    artifact_refs:
+      - PROJECT_SPEC.yaml
+      - schemas/project-spec.schema.json
+      - docs/architecture.md
+      - docs/data-boundaries.md
+      - docs/dependency-policy.md
+      - docs/threat-model.md
+      - docs/limitations.md
+      - docs/decisions/0001-initial-architecture.md
+    statement: >-
+      Approve Apache-2.0, pnpm 11.5.3 on Node.js 24.16.0, mock-only v0.1,
+      ephemeral export-only receipts, the public chefmrfrizzle/Perspective
+      repository with owner-led governance, and three mapped domain workers;
+      approve Phase 0, Phase 1 and the canonical specification after deep
+      schema validation.
