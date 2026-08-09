@@ -96,7 +96,7 @@ phases:
 
   - id: phase_3_deterministic_core
     title: Build deterministic state machine and receipt pipeline
-    status: READY
+    status: COMPLETE
     depends_on:
       - phase_2_contracts
     actions:
@@ -114,10 +114,17 @@ phases:
       - interrupted_run_produces_partial_receipt
       - unsupported_claim_cannot_become_supported
     approval_required: false
+    evidence:
+      - all_tests_10_pass_0_fail
+      - deterministic_replay_and_hash_chain_verified
+      - duplicate_and_mutated_events_rejected
+      - interrupted_limit_run_produces_partial_receipt
+      - generative_and_consensus_support_promotion_rejected
+      - mock_provider_deterministic_credentialless_zero_cost
 
   - id: phase_4_vertical_slice
     title: Build one complete synthetic demonstration
-    status: BLOCKED
+    status: READY
     depends_on:
       - phase_3_deterministic_core
     actions:

@@ -27,6 +27,12 @@ importers:
 
   packages/contracts: {}
 
+  packages/core: {}
+
+  packages/evidence: {}
+
+  packages/providers/mock: {}
+
 packages:
 
   '@types/node@24.13.3':
