@@ -94,6 +94,7 @@ const artifacts = [
   "release/dependency-inventory.json",
   "release/sbom.cdx.json",
   "release/sample-run-receipt.json",
+  "apps/web/dist/.openai/hosting.json",
   "apps/web/dist/client/index.html",
   "apps/web/dist/server/index.js",
 ];

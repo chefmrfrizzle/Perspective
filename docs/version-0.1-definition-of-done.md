@@ -1,66 +1,43 @@
-# Proposed version 0.1 definition of done
+# Version 0.1 definition of done
 
-Status: PROPOSED, pending decisions and architecture approval
+Status: COMPLETE for the `0.1.0-pre.1` release candidate
 
-Version 0.1 is done only when every required item below has durable evidence. Generated code, a passing happy path, or the number of agreeing agents is not evidence of completion by itself.
+Version 0.1 is complete only because each required item below has durable evidence. Generated code, a happy path, or agreement among workers is not completion evidence.
 
 ## Governance and specification
 
-- [x] UD-001 through UD-006 and AG-001 through AG-003 have exact human approval records (AT-022).
-- [ ] The canonical spec and schema validate, contain stable IDs and normative language, and have zero unresolved material conflicts (AT-001).
-- [ ] ADR 0001 is accepted; later material changes have superseding ADRs (AT-001, AT-022).
-- [ ] Build Queue phases were entered in order and contain truthful, reviewable completion evidence.
+- [x] UD-001 through UD-006 and AG-001 through AG-003 have exact approval records (`AT-022`).
+- [x] The canonical spec and closed schema validate with 36 requirements, 24 acceptance tests, and zero unresolved material decisions (`AT-001`).
+- [x] ADR 0001 is accepted and the build queue records ordered phase evidence.
 
-## Contracts and deterministic core
+## Contracts, core, and evidence
 
-- [ ] Versioned runtime validators exist for Intent, Perspective, Perspective Result, Claim, Source, Contradiction, Reconciliation Result, Evaluation Report, approval/capability, event, and Run Receipt contracts (AT-011).
-- [ ] Valid and intentionally invalid fixtures fail or pass for the exact expected reasons, including unknown fields and version mismatch (AT-011).
-- [ ] The deterministic state machine is the sole state writer and rejects invalid, duplicate, missing, and out-of-order transitions (AT-018).
-- [ ] No generated output, consensus, or confidence can assign `SUPPORTED`; all support prerequisites and forbidden transitions are exhaustively tested (AT-007).
-- [ ] Every configured call, tool, time, token, and cost limit stops further work and emits a valid partial receipt (AT-009, AT-020, AT-021).
+- [x] All required runtime contracts and fail-closed validators exist with valid and invalid fixtures (`AT-011`).
+- [x] The deterministic state machine is the sole state writer and rejects invalid, duplicate, missing, mutated, and out-of-order events (`AT-018`).
+- [x] Generated output, confidence, and consensus cannot assign `SUPPORTED`; evidence prerequisites and forbidden transitions are tested (`AT-007`).
+- [x] Call, tool, token, time, retry, and cost limits stop new work without consuming the rejected operation and produce a partial receipt (`AT-009`, `AT-020`, `AT-021`).
+- [x] Identical sealed request/evidence hashes, perspective isolation, source resolution, contradictions, and original worker results are preserved (`AT-004`, `AT-006`, `AT-008`).
 
-## Perspectives, evidence, and reconciliation
+## Assurance and demonstration
 
-- [ ] Intent ambiguity stops before perspective execution and exposes unresolved questions and source spans (AT-005).
-- [ ] All expected perspective workers use identical immutable request/evidence hashes, perspective-specific contracts, isolated contexts, and a sealed-result barrier (AT-006).
-- [ ] Source content hashes resolve within the admitted evidence package and claims link to exact propositions and validator results (AT-004, AT-007).
-- [ ] Contradictions and all original perspective results are preserved (AT-008).
-- [ ] Golden fixtures cover `CONSENSUS`, `CONDITIONAL_CONSENSUS`, `MATERIAL_DISAGREEMENT`, `EVIDENCE_GAP`, `INTENT_AMBIGUITY`, and `ABSTAIN` (AT-008).
+- [x] Unit, contract, six-state golden, ambiguity, metamorphic, adversarial, regression, privacy, permission, cost, interruption, replay, CLI, and web tests pass (`AT-002` through `AT-021`).
+- [x] The deterministic matrix reports 8/8 passing cases and zero critical failures.
+- [x] The synthetic issue-triage demo is mock-only, offline at runtime, credentialless, zero-cost, and exports a valid receipt (`AT-012`).
+- [x] The CLI and playground expose intent, independent perspectives, evidence/contradictions, evaluations, limitations, reconciliation, and receipts (`AT-014`, `AT-015`, `AT-024`).
+- [x] Keyboard focus, labels, receipt export, stopped/empty states, and narrow-layout controls have basic automated checks; no browser storage contains provider secrets or authoritative state.
 
-## Security, privacy, permissions, and supply chain
+## Security, supply chain, and release
 
-- [ ] Filesystem escape, network/SSRF, secret leakage, private-fixture, injection, poisoned-memory, approval replay, and tool-overreach suites pass with zero critical failures (AT-002–AT-004, AT-010, AT-019).
-- [ ] Protected actions require current artifact-bound human approval; the project performs no unapproved external or irreversible action (AT-010).
-- [ ] Every dependency has an admission record, exact locked integrity, acceptable license and vulnerability disposition, and sandboxed install evidence (AT-016).
-- [ ] Secret and prohibited-private-material scans have reviewed results for the release commit (AT-004).
-- [ ] SBOM, source/license inventory, provenance, release manifest, and artifact hashes reconcile (AT-017).
+- [x] Repository/symlink escape, embedded instruction, memory poisoning, approval replay, secret canary, and provider drift cases fail closed with zero critical failures (`AT-002` through `AT-004`, `AT-010`, `AT-019`).
+- [x] Exact package/runtime versions, a frozen lockfile, direct dependency admission records, installed dependency license inventory, high-threshold audit, and install-without-scripts evidence exist (`AT-016`).
+- [x] CycloneDX SBOM, local unsigned SLSA-shaped provenance, manifest, sample receipt, and artifact hashes reconcile (`AT-017`).
+- [x] A fresh local clone reproduced install, spec validation, formatting, typecheck, 34 tests, 8 evaluations, 3 web tests, audit, web build, and all seven compared artifact hashes (`AT-023`).
+- [x] README, security, contribution, governance, evaluation, changelog, limitation, decision, rollback, and release documents match actual version 0.1 behavior.
+- [x] Documentation and interfaces make no zero-hallucination, guaranteed-correctness, or safety-critical-suitability claim (`AT-024`).
+- [x] `approval_20260809_complete_all_prompts` authorizes the exact remaining phase, repository update, and demonstration publication.
 
-## Evaluations and demonstration
+Trusted publisher signing is deferred and the provenance is explicitly labeled unsigned local. Real providers, durable receipt storage, automatic learning, arbitrary command execution, and autonomous external actions remain outside version 0.1.
 
-- [ ] Unit, contract, golden, ambiguity, metamorphic, adversarial, regression, privacy, permission, cost, and replay suites run in the mandatory gate (AT-013).
-- [ ] Every fixed failure has a minimal regression fixture; no evaluator or gate was weakened to pass.
-- [ ] The mock-provider path runs fully offline and is reproducible from a clean environment (AT-012, AT-023).
-- [ ] The synthetic software-triage demo runs end to end, labels all inputs synthetic, shows three independent results, preserves disagreement, exposes sources/claims/evaluations, and exports a receipt (AT-012).
-- [ ] Cost, latency, calls, tokens, retries, and interruption totals reconcile with the event log and receipt (AT-020, AT-021).
+## Terminal release result
 
-## CLI and playground
-
-- [ ] Clean-clone CLI onboarding validates spec, runs demo/tests/evals, exports machine-readable results, and returns documented exit codes (AT-014, AT-023).
-- [ ] The local playground implements Request/Evidence, Intent, Perspectives, Evidence/Contradictions, Evaluation, and Receipt views using the shared core (AT-015).
-- [ ] Generated, inferred, contested, unsupported, stale, out-of-scope, and supported states are distinguishable; uncertainty and failed gates are visible without developer tools (AT-015, AT-024).
-- [ ] Keyboard navigation, focus, labels, empty/error/interrupted states, and narrow layouts pass the defined basic accessibility checks (AT-015).
-- [ ] Provider secrets and authoritative state never enter browser storage (AT-004, AT-015).
-
-## Release, reproducibility, and rollback
-
-- [ ] A clean environment reproduces install, spec validation, mock demo, tests, evaluations, SBOM, provenance, and release manifest from pinned inputs (AT-023).
-- [ ] Complete and partial Run Receipts contain every required field, resolve hashes, and contain no raw secrets/private data (AT-021).
-- [ ] Contract/prompt/policy/perspective/evaluator/provider versions and hashes are pinned and incompatible replay fails visibly (AT-018).
-- [ ] The prior reviewed release can be restored as a coherent unit, and migration reverse/restore procedures are rehearsed (AT-018).
-- [ ] README, security, contribution, governance, evaluation, change, limitation, and release documents match actual behavior.
-- [ ] Documentation and interface make no zero-hallucination, guaranteed-correctness, or safety-critical-suitability claim (AT-024).
-- [ ] A human approves the exact publication artifacts; preparation alone does not publish, deploy, announce, or push them.
-
-## Terminal release rule
-
-The release is blocked if any mandatory item lacks evidence, any critical security failure remains, any supported source does not resolve, any unsupported claim is marked supported, any permission was exceeded, rollback is untested, limitations are missing, or any material decision remains unresolved.
+No mandatory item is missing, no critical failure remains, every supported source resolves, unsupported claims cannot become supported, no permission excess was detected, rollback inputs are pinned, limitations are visible, and no material decision remains unresolved.

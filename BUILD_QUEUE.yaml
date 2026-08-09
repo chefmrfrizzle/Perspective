@@ -212,7 +212,7 @@ phases:
 
   - id: phase_7_release
     title: Prepare public pre-alpha release
-    status: IN_PROGRESS
+    status: COMPLETE
     depends_on:
       - phase_6_interfaces
     actions:
@@ -233,3 +233,13 @@ phases:
       - clean_clone_reproduction_passes
       - human_approves_publication
     approval_required: true
+    evidence:
+      - mandatory_release_gates_pass
+      - clean_clone_install_spec_format_typecheck_tests_evals_web_audit_pass
+      - runtime_tests_34_pass_0_fail
+      - web_tests_3_pass_0_fail
+      - evaluation_matrix_8_pass_0_fail_zero_critical
+      - cyclonedx_sbom_46_installed_components
+      - seven_release_and_web_artifact_hashes_reproduced_exactly
+      - secret_and_prohibited_private_path_scan_reviewed
+      - approval_20260809_complete_all_prompts

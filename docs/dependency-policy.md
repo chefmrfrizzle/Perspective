@@ -1,6 +1,6 @@
 # Dependency, SBOM, and build-provenance policy
 
-Status: Phase 0 proposal for human review
+Status: APPROVED for version 0.1 by `approval_20260809_initial`
 
 ## Policy
 
@@ -41,13 +41,13 @@ Automated updates may propose changes but may not merge them. Each update repeat
 
 ## SBOM
 
-Version 0.1 SHOULD publish a CycloneDX JSON SBOM for application dependencies and an SPDX-compatible source/license inventory. The final generator is selected only after the package manager decision and receives its own admission review. The release gate verifies that the SBOM is generated from the locked dependency graph, includes transitive components and hashes where available, and matches the release manifest.
+Version 0.1 publishes a CycloneDX JSON SBOM for the installed release-candidate dependency graph and a machine-readable source/license inventory. The local generator is versioned in `scripts/generate-release-artifacts.mjs`. The release gate verifies that the SBOM is generated from the locked dependency graph, includes transitive components and hashes where available, and matches the release manifest.
 
 ## Build provenance
 
 Each release candidate MUST produce an attestation containing source commit, dirty-worktree state, builder identity class, build definition version, commands, inputs and their hashes, lockfile hash, produced artifact hashes, start/end time, and test/evaluation summaries. Version 0.1 SHOULD use the SLSA provenance statement shape without claiming a SLSA level that the build process has not independently achieved.
 
-Signing infrastructure and public transparency-log publication are DEFERRED until ownership and release governance are approved. Unsigned local provenance remains useful but MUST be labeled unattested by a trusted publisher.
+Signing infrastructure and public transparency-log publication are DEFERRED pending a later custody- and identity-specific approval. Owner-led release governance is approved, but it does not silently authorize signing keys or transparency publication. Unsigned local provenance remains useful but MUST be labeled unattested by a trusted publisher.
 
 ## Continuous checks
 
@@ -78,4 +78,4 @@ The complete metadata is in [`architecture.md`](architecture.md#recommendation-c
 
 ## Current conclusion
 
-No application dependencies are present or approved. No dependency installation is authorized by Phase 0. Package-manager selection (`UD-002`) and release signing/governance (`UD-005`) remain unresolved.
+The exact version 0.1 dependency graph is locked in `pnpm-lock.yaml`. Direct core and web dependencies have admission records under `docs/dependencies/`; the generated inventory and CycloneDX SBOM are under `release/`. The clean release-candidate build installed with scripts disabled and the high-severity audit reported no known vulnerabilities. Package-manager selection and owner-led release governance are approved; trusted signing and transparency publication remain explicitly deferred.

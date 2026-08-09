@@ -1,6 +1,6 @@
 # Data and execution boundaries
 
-Status: Phase 0 proposal for human review  
+Status: APPROVED for version 0.1 by `approval_20260809_initial`
 Canonical authority: `PROJECT_SPEC.yaml`  
 Applies to: local development, automated tests, the CLI, the playground, and the synthetic demonstration
 
@@ -75,11 +75,11 @@ The complete metadata for each recommendation is in the catalog in [`architectur
 | PL-MEMORY-001 | REQUIRED | Disable learning; quarantine any future lesson candidates | AT-019 |
 | PL-APPROVAL-001 | REQUIRED | Enforce approval at permission and release boundaries | AT-010 |
 
-## Phase 0 evidence and open gate
+## Phase 0 evidence and completed gate
 
 - Repository root used for the audit: `C:\Perspective`.
 - Canonical spec validation result: `PROJECT_SPEC_VALID`.
 - Local pattern scan result: `NO_SECRET_PATTERNS_DETECTED`.
-- No dependencies were installed and no application code was written.
-- The user described the project as a new public open-source project, satisfying the public-scope intent at proposal level.
-- Phase 0 cannot be treated as finally approved until the repository owner approves this document and resolves repository ownership/governance in `UD-005`.
+- The initial architecture pass installed no dependencies and wrote no application code; later phases installed only the approved locked graph.
+- The repository is the approved public `chefmrfrizzle/Perspective` project with owner-led governance.
+- Phase 0 was approved by `approval_20260809_initial`; the release-candidate secret/private-path scan and clean reproduction are recorded in `BUILD_QUEUE.yaml`.

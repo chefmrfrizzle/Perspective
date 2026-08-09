@@ -4,13 +4,13 @@
     {
       "name": "PROJECT_SPEC.yaml",
       "digest": {
-        "sha256": "4e165820369f75a66e205d2383d0f85b96005ea1997ac7aeb5e4b764e1359955"
+        "sha256": "dee108d5e46069867984ccfb8ea76404662f1a51078056f49eca7e9766bf597b"
       }
     },
     {
       "name": "schemas/project-spec.schema.json",
       "digest": {
-        "sha256": "7709a4bc5d550d769eea443838cf6da0860f1e9b9be6dffe8291ee1176cf7b27"
+        "sha256": "52693fbef7cdded2561f0858da76496aae235f667c22b2e7a4d36307bd689a69"
       }
     },
     {
@@ -22,13 +22,13 @@
     {
       "name": "release/dependency-inventory.json",
       "digest": {
-        "sha256": "a311f73ca898fd7655de4901ae4c3f5a4b044707db9db929b660625e0e4fb2ea"
+        "sha256": "0717ec39f60cfc76c3db1de0babb7b2c1c2d045761db18a26da7271780a83aa2"
       }
     },
     {
       "name": "release/sbom.cdx.json",
       "digest": {
-        "sha256": "0bf896f2e9d150d993682ac24b66e25c3973ee7f68f4a0551fac1ef07d1ee5be"
+        "sha256": "5f0aa957886ce47c6772a6c177805151888682da61ac30060b2e78b7d1712d60"
       }
     },
     {
@@ -55,7 +55,7 @@
     "buildDefinition": {
       "buildType": "https://github.com/chefmrfrizzle/Perspective/blob/main/docs/dependency-policy.md",
       "externalParameters": {
-        "sourceCommit": "904900a7ab3021b77c4c75723c363646f9dd279c",
+        "sourceCommit": "8501ebaa1a571fe455554db32a08b3a519e627c9",
         "node": "24.16.0",
         "pnpm": "11.5.3",
         "provider": "mock"
@@ -78,7 +78,7 @@
         "id": "https://github.com/chefmrfrizzle/Perspective#local-release-generator"
       },
       "metadata": {
-        "invocationId": "perspective-904900a7ab30",
+        "invocationId": "perspective-8501ebaa1a57",
         "startedOn": "2026-08-09T12:00:00.000Z",
         "finishedOn": "2026-08-09T12:00:00.000Z"
       },
