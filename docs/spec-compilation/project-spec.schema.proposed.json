@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/perspective-lattice/project-spec.schema.json",
+  "title": "Perspective Lattice Project Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_type",
+    "normative_requirement_source",
+    "project",
+    "authority_order",
+    "conflict_policy",
+    "purpose",
+    "scope",
+    "isolation",
+    "workflow",
+    "perspectives",
+    "reconciliation",
+    "claim_ledger",
+    "intent_contract",
+    "run_receipt",
+    "contract_catalog",
+    "runtime_limits",
+    "approval_policy",
+    "evaluations",
+    "dependencies",
+    "learning",
+    "initial_demo",
+    "requirements",
+    "acceptance_tests",
+    "artifact_traceability",
+    "human_decisions_required_before_implementation"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "document_type": { "const": "perspective_lattice_project_spec" },
+    "normative_requirement_source": { "const": "requirements" },
+    "project": { "$ref": "#/$defs/project" },
+    "authority_order": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "conflict_policy": { "$ref": "#/$defs/openObject" },
+    "purpose": { "$ref": "#/$defs/openObject" },
+    "scope": { "$ref": "#/$defs/openObject" },
+    "isolation": { "$ref": "#/$defs/openObject" },
+    "workflow": {
+      "type": "object",
+      "required": ["stages"],
+      "properties": {
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type", "output"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "type": { "type": "string", "minLength": 1 },
+              "output": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "perspectives": { "$ref": "#/$defs/openObject" },
+    "reconciliation": {
+      "type": "object",
+      "required": ["allowed_states", "majority_vote_is_evidence"],
+      "properties": {
+        "allowed_states": {
+          "type": "array",
+          "minItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "CONSENSUS",
+              "CONDITIONAL_CONSENSUS",
+              "MATERIAL_DISAGREEMENT",
+              "EVIDENCE_GAP",
+              "INTENT_AMBIGUITY",
+              "ABSTAIN"
+            ]
+          }
+        },
+        "majority_vote_is_evidence": { "const": false },
+        "preserve_original_perspective_outputs": { "type": "boolean" },
+        "require_material_disagreement_explanation": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "claim_ledger": { "$ref": "#/$defs/openObject" },
+    "intent_contract": { "$ref": "#/$defs/requiredFieldsObject" },
+    "run_receipt": { "$ref": "#/$defs/requiredFieldsObject" },
+    "contract_catalog": { "$ref": "#/$defs/contractCatalog" },
+    "runtime_limits": { "$ref": "#/$defs/openObject" },
+    "approval_policy": { "$ref": "#/$defs/openObject" },
+    "evaluations": { "$ref": "#/$defs/openObject" },
+    "dependencies": { "$ref": "#/$defs/openObject" },
+    "learning": { "$ref": "#/$defs/openObject" },
+    "initial_demo": { "$ref": "#/$defs/openObject" },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/requirement" }
+    },
+    "acceptance_tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/acceptanceTest" }
+    },
+    "artifact_traceability": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/artifactTrace" }
+    },
+    "human_decisions_required_before_implementation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "question", "status", "options", "blocks_phases"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "question": { "type": "string", "minLength": 1 },
+          "status": { "const": "DECISION_REQUIRED" },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "blocks_phases": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/phaseId" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "visibility", "implementation_language"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "visibility": { "enum": ["public", "private"] },
+        "implementation_language": { "type": "string", "minLength": 1 },
+        "license_status": { "enum": ["DECISION_REQUIRED", "approved"] },
+        "proposed_license": { "type": "string" }
+      }
+    },
+    "requirementId": {
+      "type": "string",
+      "pattern": "^PL-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]{3}$"
+    },
+    "acceptanceTestId": {
+      "type": "string",
+      "pattern": "^AT-[0-9]{3}$"
+    },
+    "phaseId": {
+      "enum": [
+        "phase_0_boundary",
+        "phase_1_architecture",
+        "phase_2_contracts",
+        "phase_3_deterministic_core",
+        "phase_4_vertical_slice",
+        "phase_5_assurance",
+        "phase_6_interfaces",
+        "phase_7_release"
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "statement", "source_refs", "acceptance_tests"],
+      "properties": {
+        "id": { "$ref": "#/$defs/requirementId" },
+        "status": {
+          "enum": ["REQUIRED", "RECOMMENDED", "EXPERIMENTAL", "DEFERRED"]
+        },
+        "statement": {
+          "type": "string",
+          "pattern": "\\b(MUST|MUST_NOT|SHOULD|SHOULD_NOT|MAY)\\b"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "acceptance_tests": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/acceptanceTestId" }
+        }
+      }
+    },
+    "acceptanceTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "phase", "statement"],
+      "properties": {
+        "id": { "$ref": "#/$defs/acceptanceTestId" },
+        "phase": { "$ref": "#/$defs/phaseId" },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    },
+    "artifactTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "phase", "requirement_ids", "acceptance_tests"],
+      "properties": {
+        "artifact": { "type": "string", "minLength": 1 },
+        "phase": { "$ref": "#/$defs/phaseId" },
+        "requirement_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/requirementId" }
+        },
+        "acceptance_tests": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/acceptanceTestId" }
+        }
+      }
+    },
+    "requiredFieldsObject": {
+      "type": "object",
+      "required": ["required_fields"],
+      "properties": {
+        "required_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "contractCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "common_envelope_required_fields",
+        "perspective_contract",
+        "perspective_result",
+        "source",
+        "claim",
+        "contradiction",
+        "reconciliation_result",
+        "evaluation_report"
+      ],
+      "properties": {
+        "common_envelope_required_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "perspective_contract": { "$ref": "#/$defs/requiredFieldsObject" },
+        "perspective_result": { "$ref": "#/$defs/requiredFieldsObject" },
+        "source": { "$ref": "#/$defs/requiredFieldsObject" },
+        "claim": { "$ref": "#/$defs/requiredFieldsObject" },
+        "contradiction": { "$ref": "#/$defs/requiredFieldsObject" },
+        "reconciliation_result": { "$ref": "#/$defs/requiredFieldsObject" },
+        "evaluation_report": { "$ref": "#/$defs/requiredFieldsObject" }
+      }
+    },
+    "openObject": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    }
+  }
+}

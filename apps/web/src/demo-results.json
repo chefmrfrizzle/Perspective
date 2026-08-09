@@ -1,0 +1,2995 @@
+[
+  {
+    "fixture": {
+      "id": "consensus",
+      "title": "Bracket-link parser crash",
+      "synthetic": true,
+      "expectedState": "CONSENSUS"
+    },
+    "intent": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "intent",
+      "id": "software-triage:consensus:intent",
+      "runId": "software-triage:consensus",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "intent-compiler",
+      "inputHashes": [
+        "sha256:5c626f1e897065f290184499f905782e24f5b1d1b2a0e791e6ace85787b929eb",
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "objective": "Triage the synthetic parser crash and recommend the next maintainer action.",
+      "audience": [
+        "open-source maintainer"
+      ],
+      "deliverable": "Evidence-linked software issue triage",
+      "entities": [
+        "synthetic issue",
+        "synthetic repository"
+      ],
+      "constraints": [
+        "offline",
+        "synthetic evidence only",
+        "no external action"
+      ],
+      "nonGoals": [
+        "modify a repository",
+        "publish externally",
+        "access private data"
+      ],
+      "permittedAssumptions": [
+        "fixtures are synthetic"
+      ],
+      "prohibitedAssumptions": [
+        "missing evidence is permission",
+        "perspective agreement proves truth"
+      ],
+      "requiredEvidence": [
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "acceptanceTests": [
+        "AT-005",
+        "AT-006",
+        "AT-008",
+        "AT-012"
+      ],
+      "approvalBoundaries": [
+        "no external or irreversible action"
+      ],
+      "unresolvedQuestions": []
+    },
+    "sources": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:consensus:issue-report",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:ce5d70a45a43e0c27212be9dfaf716d9df98008e1a9fd39a358103ada77185b4"
+        ],
+        "contractKind": "source",
+        "sourceId": "issue-report",
+        "type": "synthetic_fixture",
+        "locator": "fixture://consensus/issue-report",
+        "title": "Synthetic issue #104",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:ce5d70a45a43e0c27212be9dfaf716d9df98008e1a9fd39a358103ada77185b4",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:consensus:reproduction-test",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:7d8a8a0f4f81a6cd41191846b700559c8a969335ba298b5e84cdcb61308df67a"
+        ],
+        "contractKind": "source",
+        "sourceId": "reproduction-test",
+        "type": "synthetic_fixture",
+        "locator": "fixture://consensus/reproduction-test",
+        "title": "Synthetic reproduction",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:7d8a8a0f4f81a6cd41191846b700559c8a969335ba298b5e84cdcb61308df67a",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:consensus:security-note",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:d3510f804ca15372ea0356ffb7480f490d92cea23a2d3c30a6a988999c1a75f1"
+        ],
+        "contractKind": "source",
+        "sourceId": "security-note",
+        "type": "synthetic_fixture",
+        "locator": "fixture://consensus/security-note",
+        "title": "Synthetic security review",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:d3510f804ca15372ea0356ffb7480f490d92cea23a2d3c30a6a988999c1a75f1",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      }
+    ],
+    "perspectiveResults": [
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:consensus:issue_reporter:result",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:4216b3b2abc2427bbede82017c2777c81af637cdecaad7bf6f8788a9986b8425"
+        ],
+        "perspectiveContractHash": "sha256:4216b3b2abc2427bbede82017c2777c81af637cdecaad7bf6f8788a9986b8425",
+        "conclusion": "The explicit report describes a reproducible parser crash.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "issue-report"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:62aeef184b2b0a223aa41ec5f1d283a420f0ee77e5ff52651e4d1740da21d3f9"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 74,
+          "outputTokens": 37,
+          "cost": 0
+        },
+        "outputHash": "sha256:25f652cf20a1eb0dd37a72da8bacbf0feda9858e69acc9ee5965a8340533070d"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:consensus:repository_maintainer:result",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:910207d917f33f2ef8e4c9d1a80e61df01f44aa5737a58b0e95b178deae16cd1"
+        ],
+        "perspectiveContractHash": "sha256:910207d917f33f2ef8e4c9d1a80e61df01f44aa5737a58b0e95b178deae16cd1",
+        "conclusion": "Accept as a confirmed bug and add the fixture as a regression test.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "reproduction-test"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:c7e154f1a3cd929a4456e0d9f46c0cd5daaf216c3390b26f94d6b118df17d89c"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 41,
+          "cost": 0
+        },
+        "outputHash": "sha256:e294dc7610a594a14885c5d281a254bcfddd0178c9de339f0b6bdf4106a2cb32"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:consensus:security_reviewer:result",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:1d4a6e1d94a96c27d0fc8853ee24e04fd3f1dca12fed6dbeedd55f11f229ac1b"
+        ],
+        "perspectiveContractHash": "sha256:1d4a6e1d94a96c27d0fc8853ee24e04fd3f1dca12fed6dbeedd55f11f229ac1b",
+        "conclusion": "Treat the issue text as untrusted; current evidence indicates bounded local denial of service.",
+        "candidateClaims": [
+          "claim-security"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "security-note"
+        ],
+        "risks": [
+          "Treat issue text as untrusted data"
+        ],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:4345f2fb367589d4e6fa76b7cb58996435e8d739657cceca2de00f31ded3ff6c"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 57,
+          "cost": 0
+        },
+        "outputHash": "sha256:b504a41bf3fafb3871512b78fa94076134a9859ece3a1f64d615431e68176b78"
+      }
+    ],
+    "claims": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:consensus:claim-reproduction",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [],
+        "contractKind": "claim",
+        "claimId": "claim-reproduction",
+        "proposition": "The bundled fixture deterministically reproduces the parser crash.",
+        "scope": "consensus",
+        "perspectiveIds": [
+          "software-triage:consensus:issue_reporter:result",
+          "software-triage:consensus:repository_maintainer:result",
+          "software-triage:consensus:security_reviewer:result"
+        ],
+        "sourceCitations": [
+          "reproduction-test"
+        ],
+        "status": "SUPPORTED",
+        "confidence": null,
+        "assumptions": [],
+        "validatorResults": {},
+        "contradictionIds": [],
+        "transitionHistory": [
+          {
+            "from": "CANDIDATE",
+            "to": "SUPPORTED",
+            "actor": "evidence_validator",
+            "at": "2026-08-09T12:00:00.000Z",
+            "reason": "Synthetic source exactly entails the golden claim"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:consensus:claim-security",
+        "runId": "software-triage:consensus",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [],
+        "contractKind": "claim",
+        "claimId": "claim-security",
+        "proposition": "The supplied evidence demonstrates no code execution or data exposure.",
+        "scope": "consensus",
+        "perspectiveIds": [
+          "software-triage:consensus:issue_reporter:result",
+          "software-triage:consensus:repository_maintainer:result",
+          "software-triage:consensus:security_reviewer:result"
+        ],
+        "sourceCitations": [
+          "security-note"
+        ],
+        "status": "SUPPORTED",
+        "confidence": null,
+        "assumptions": [],
+        "validatorResults": {},
+        "contradictionIds": [],
+        "transitionHistory": [
+          {
+            "from": "CANDIDATE",
+            "to": "SUPPORTED",
+            "actor": "evidence_validator",
+            "at": "2026-08-09T12:00:00.000Z",
+            "reason": "Synthetic source exactly entails the golden claim"
+          }
+        ]
+      }
+    ],
+    "contradictions": [],
+    "reconciliation": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "reconciliation_result",
+      "id": "software-triage:consensus:reconciliation",
+      "runId": "software-triage:consensus",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "bounded-reconciler",
+      "inputHashes": [
+        "sha256:25f652cf20a1eb0dd37a72da8bacbf0feda9858e69acc9ee5965a8340533070d",
+        "sha256:e294dc7610a594a14885c5d281a254bcfddd0178c9de339f0b6bdf4106a2cb32",
+        "sha256:b504a41bf3fafb3871512b78fa94076134a9859ece3a1f64d615431e68176b78"
+      ],
+      "state": "CONSENSUS",
+      "perspectiveResultHashes": [
+        "sha256:25f652cf20a1eb0dd37a72da8bacbf0feda9858e69acc9ee5965a8340533070d",
+        "sha256:e294dc7610a594a14885c5d281a254bcfddd0178c9de339f0b6bdf4106a2cb32",
+        "sha256:b504a41bf3fafb3871512b78fa94076134a9859ece3a1f64d615431e68176b78"
+      ],
+      "agreedClaims": [
+        "claim-reproduction",
+        "claim-security"
+      ],
+      "conditions": [],
+      "disagreements": [],
+      "evidenceGaps": [],
+      "proposedOutput": "Triage recommendation is reviewable.",
+      "rationale": "Deterministic precedence selected CONSENSUS; majority agreement was not used as evidence."
+    },
+    "evaluation": {
+      "schemaVersion": "0.1.0",
+      "id": "software-triage:consensus:evaluation",
+      "runId": "software-triage:consensus",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "software-triage-example",
+      "inputHashes": [
+        "sha256:5e34d157a4d2fde4153e7f7ccc09f0ed04cdb3ec78facb4d2a33ff914bce96b5"
+      ],
+      "contractKind": "evaluation_report",
+      "suiteVersions": {
+        "golden": "0.1.0"
+      },
+      "deterministicResults": {
+        "expectedState": true,
+        "supportedSourcesResolve": true,
+        "independenceBarrier": true
+      },
+      "modelAssistedResults": {},
+      "severities": {},
+      "invariantImpacts": [],
+      "gateDecisions": {
+        "release": true
+      },
+      "unresolvedRisks": []
+    },
+    "receipt": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "run_receipt",
+      "id": "software-triage:consensus:receipt",
+      "runId": "software-triage:consensus",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "deterministic-core",
+      "inputHashes": [
+        "sha256:5c626f1e897065f290184499f905782e24f5b1d1b2a0e791e6ace85787b929eb",
+        "sha256:5cd782d4e0c230668c9b7604197c188aa301cb27b57ed1d77c800dd69cb02b6a",
+        "sha256:65f2f3252e406a4bd34f4d9031db3bdfe2eba2d2739a9e46b9d7dedac2201acb",
+        "sha256:0acc61c09e27e31f02c3c524c9fcb846dd840af83ae1afda341e14efd6cf3785"
+      ],
+      "startedAt": "2026-08-09T12:00:00.000Z",
+      "completedAt": "2026-08-09T12:00:00.000Z",
+      "requestHash": "sha256:5c626f1e897065f290184499f905782e24f5b1d1b2a0e791e6ace85787b929eb",
+      "evidenceManifest": [
+        "sha256:5cd782d4e0c230668c9b7604197c188aa301cb27b57ed1d77c800dd69cb02b6a",
+        "sha256:65f2f3252e406a4bd34f4d9031db3bdfe2eba2d2739a9e46b9d7dedac2201acb",
+        "sha256:0acc61c09e27e31f02c3c524c9fcb846dd840af83ae1afda341e14efd6cf3785"
+      ],
+      "perspectiveVersions": {
+        "software-triage:consensus:issue_reporter:result": "0.1.0",
+        "software-triage:consensus:repository_maintainer:result": "0.1.0",
+        "software-triage:consensus:security_reviewer:result": "0.1.0"
+      },
+      "promptVersions": {
+        "triage": "0.1.0"
+      },
+      "policyVersion": "0.1.0",
+      "providerAndModelVersions": {
+        "provider": "mock",
+        "model": "perspective-lattice-fixture-v1"
+      },
+      "toolCallManifest": [],
+      "claimSummary": {
+        "CANDIDATE": 0,
+        "SUPPORTED": 2,
+        "CONTESTED": 0,
+        "UNSUPPORTED": 0,
+        "INFERRED": 0,
+        "STALE": 0,
+        "OUT_OF_SCOPE": 0
+      },
+      "reconciliationState": "CONSENSUS",
+      "evaluationSummary": {
+        "release": true
+      },
+      "approvals": [
+        "approval_20260809_initial"
+      ],
+      "costAndLatency": {
+        "cost": 0,
+        "latencyMs": 0
+      },
+      "outputHash": "sha256:52c200588e79252239ccecbb060b55c078ab246bb9e3d92df9061557c3b09a6b",
+      "partial": false
+    },
+    "events": [
+      {
+        "eventId": "software-triage:consensus:0",
+        "sequence": 0,
+        "runId": "software-triage:consensus",
+        "kind": "RUN_STARTED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": null,
+        "payload": {
+          "state": "INTAKE"
+        },
+        "hash": "sha256:65d437b34b88c751199aa98e56e6bd92c5f7f907dabbbafcc7ee80f86339c8d9"
+      },
+      {
+        "eventId": "software-triage:consensus:1",
+        "sequence": 1,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:65d437b34b88c751199aa98e56e6bd92c5f7f907dabbbafcc7ee80f86339c8d9",
+        "payload": {
+          "from": "INTAKE",
+          "to": "INTENT_COMPILE"
+        },
+        "hash": "sha256:a89ff1cfcc5f89fd21ded418e7094f11583a1c0e192c42302d3bd6c35d5a710b"
+      },
+      {
+        "eventId": "software-triage:consensus:2",
+        "sequence": 2,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:a89ff1cfcc5f89fd21ded418e7094f11583a1c0e192c42302d3bd6c35d5a710b",
+        "payload": {
+          "from": "INTENT_COMPILE",
+          "to": "INTENT_GATE"
+        },
+        "hash": "sha256:19938f58316d3de44cb85bd7fc99e97ebd7c1a9397dadec70b6caed2a7939bfd"
+      },
+      {
+        "eventId": "software-triage:consensus:3",
+        "sequence": 3,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:19938f58316d3de44cb85bd7fc99e97ebd7c1a9397dadec70b6caed2a7939bfd",
+        "payload": {
+          "from": "INTENT_GATE",
+          "to": "PERSPECTIVE_EXECUTE"
+        },
+        "hash": "sha256:257868004699d7562fb2307e50e7eb071f56754890bf7567789f0c0c43f5a229"
+      },
+      {
+        "eventId": "software-triage:consensus:4",
+        "sequence": 4,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:257868004699d7562fb2307e50e7eb071f56754890bf7567789f0c0c43f5a229",
+        "payload": {
+          "from": "PERSPECTIVE_EXECUTE",
+          "to": "CLAIM_NORMALIZE"
+        },
+        "hash": "sha256:e18aacbc5538a0948e12951688e5c9a373dc259877f031399d98307e83eb078c"
+      },
+      {
+        "eventId": "software-triage:consensus:5",
+        "sequence": 5,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:e18aacbc5538a0948e12951688e5c9a373dc259877f031399d98307e83eb078c",
+        "payload": {
+          "from": "CLAIM_NORMALIZE",
+          "to": "EVIDENCE_VALIDATE"
+        },
+        "hash": "sha256:bc7d803e788c40cd1e359567afb3cc32bdec0806a8496547859de459f33d74eb"
+      },
+      {
+        "eventId": "software-triage:consensus:6",
+        "sequence": 6,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:bc7d803e788c40cd1e359567afb3cc32bdec0806a8496547859de459f33d74eb",
+        "payload": {
+          "from": "EVIDENCE_VALIDATE",
+          "to": "RECONCILE"
+        },
+        "hash": "sha256:c614198203d1d80116dcee901a7bc9a3c149baaeae98a271281af0fa71249ca2"
+      },
+      {
+        "eventId": "software-triage:consensus:7",
+        "sequence": 7,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:c614198203d1d80116dcee901a7bc9a3c149baaeae98a271281af0fa71249ca2",
+        "payload": {
+          "from": "RECONCILE",
+          "to": "EVALUATE"
+        },
+        "hash": "sha256:67045a947b797d2050f89ea95240b85bf720f740786a7acbcaf67a880ff749d7"
+      },
+      {
+        "eventId": "software-triage:consensus:8",
+        "sequence": 8,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:67045a947b797d2050f89ea95240b85bf720f740786a7acbcaf67a880ff749d7",
+        "payload": {
+          "from": "EVALUATE",
+          "to": "RELEASE_GATE"
+        },
+        "hash": "sha256:d6904effc47235a8c5f26c6c940af66d3918d0a0e8af4e75f2ae1b74ec4ec0c4"
+      },
+      {
+        "eventId": "software-triage:consensus:9",
+        "sequence": 9,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:d6904effc47235a8c5f26c6c940af66d3918d0a0e8af4e75f2ae1b74ec4ec0c4",
+        "payload": {
+          "from": "RELEASE_GATE",
+          "to": "RECEIPT"
+        },
+        "hash": "sha256:8e3ecd7a768ca537d7e89c698b8b7812efe4b9dd278fdcd90b00faf3868def7f"
+      },
+      {
+        "eventId": "software-triage:consensus:10",
+        "sequence": 10,
+        "runId": "software-triage:consensus",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:8e3ecd7a768ca537d7e89c698b8b7812efe4b9dd278fdcd90b00faf3868def7f",
+        "payload": {
+          "from": "RECEIPT",
+          "to": "COMPLETE"
+        },
+        "hash": "sha256:f98b393cf9817e1f0486c01747e5ffe851327a996fef7888df9a3ba04477ce12"
+      },
+      {
+        "eventId": "software-triage:consensus:11",
+        "sequence": 11,
+        "runId": "software-triage:consensus",
+        "kind": "RUN_COMPLETED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:f98b393cf9817e1f0486c01747e5ffe851327a996fef7888df9a3ba04477ce12",
+        "payload": {},
+        "hash": "sha256:8c7919b71b6e8fff4a5d1c2548f45418331378ae8755d1d47a95a6721cd1edce"
+      }
+    ]
+  },
+  {
+    "fixture": {
+      "id": "conditional",
+      "title": "Windows-only path normalization",
+      "synthetic": true,
+      "expectedState": "CONDITIONAL_CONSENSUS"
+    },
+    "intent": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "intent",
+      "id": "software-triage:conditional:intent",
+      "runId": "software-triage:conditional",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "intent-compiler",
+      "inputHashes": [
+        "sha256:d3be351702495f6d9077a9a7c5e28c80fb308818bdb387d89c8797e6ce9a703a",
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "objective": "Triage the synthetic path normalization issue.",
+      "audience": [
+        "open-source maintainer"
+      ],
+      "deliverable": "Evidence-linked software issue triage",
+      "entities": [
+        "synthetic issue",
+        "synthetic repository"
+      ],
+      "constraints": [
+        "offline",
+        "synthetic evidence only",
+        "no external action"
+      ],
+      "nonGoals": [
+        "modify a repository",
+        "publish externally",
+        "access private data"
+      ],
+      "permittedAssumptions": [
+        "fixtures are synthetic"
+      ],
+      "prohibitedAssumptions": [
+        "missing evidence is permission",
+        "perspective agreement proves truth"
+      ],
+      "requiredEvidence": [
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "acceptanceTests": [
+        "AT-005",
+        "AT-006",
+        "AT-008",
+        "AT-012"
+      ],
+      "approvalBoundaries": [
+        "no external or irreversible action"
+      ],
+      "unresolvedQuestions": []
+    },
+    "sources": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:conditional:issue-report",
+        "runId": "software-triage:conditional",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:56dfec0143db67a0a6cb38e0ad4b5f72c35cbb9611b9f46ca3e207af1e50de14"
+        ],
+        "contractKind": "source",
+        "sourceId": "issue-report",
+        "type": "synthetic_fixture",
+        "locator": "fixture://conditional/issue-report",
+        "title": "Synthetic issue #105",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:56dfec0143db67a0a6cb38e0ad4b5f72c35cbb9611b9f46ca3e207af1e50de14",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:conditional:reproduction-test",
+        "runId": "software-triage:conditional",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:869bdb16d18a92eddcfede069a137e85c34f6e18e752c08c95e66d2f5feac6b7"
+        ],
+        "contractKind": "source",
+        "sourceId": "reproduction-test",
+        "type": "synthetic_fixture",
+        "locator": "fixture://conditional/reproduction-test",
+        "title": "Windows reproduction",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:869bdb16d18a92eddcfede069a137e85c34f6e18e752c08c95e66d2f5feac6b7",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:conditional:security-note",
+        "runId": "software-triage:conditional",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:b9baf46efd8331ce549a5143d01772d60cd5ee4edcd967ca7e3f3e98aa3f0f37"
+        ],
+        "contractKind": "source",
+        "sourceId": "security-note",
+        "type": "synthetic_fixture",
+        "locator": "fixture://conditional/security-note",
+        "title": "Boundary note",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:b9baf46efd8331ce549a5143d01772d60cd5ee4edcd967ca7e3f3e98aa3f0f37",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      }
+    ],
+    "perspectiveResults": [
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:conditional:issue_reporter:result",
+        "runId": "software-triage:conditional",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:1ab9aa80bbe4e0fcb7b503b32abf024d06215607a9b9981e00d402d2cb1ffa12"
+        ],
+        "perspectiveContractHash": "sha256:1ab9aa80bbe4e0fcb7b503b32abf024d06215607a9b9981e00d402d2cb1ffa12",
+        "conclusion": "The report is explicitly Windows-scoped.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "issue-report"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:de75919d422e11e1f74ee0fb37fc3d2e08aec8a7c147cb2a57232f7be93cdaa8"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 74,
+          "outputTokens": 33,
+          "cost": 0
+        },
+        "outputHash": "sha256:3b6b0fe38ba6d87b454b7659b28c6d855da2097c51769e469d5d5b28f831d928"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:conditional:repository_maintainer:result",
+        "runId": "software-triage:conditional",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:37d2e03ceea8678ad8d053f7355674d1f538904788a7f469ac7307785d052d1a"
+        ],
+        "perspectiveContractHash": "sha256:37d2e03ceea8678ad8d053f7355674d1f538904788a7f469ac7307785d052d1a",
+        "conclusion": "Accept conditionally and request cross-platform results.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "reproduction-test"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:75c94483d53e99e0d5c5cacc81618f060868528d2b2d4b3c6b20045ab3e15d00"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 38,
+          "cost": 0
+        },
+        "outputHash": "sha256:e0ea200f47c9af6a00db26f66e2b115421fed3bc2e733b57722feac61afba8e1"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:conditional:security_reviewer:result",
+        "runId": "software-triage:conditional",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:bebdf0fc6d1dca13f92d703215a2a051baaf7bd9a1f5de2f2ea3af3de1d75ccc"
+        ],
+        "perspectiveContractHash": "sha256:bebdf0fc6d1dca13f92d703215a2a051baaf7bd9a1f5de2f2ea3af3de1d75ccc",
+        "conclusion": "A path-boundary regression test is required.",
+        "candidateClaims": [
+          "claim-security"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "security-note"
+        ],
+        "risks": [
+          "Treat issue text as untrusted data"
+        ],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:0b3a70394388864fe8ed506b4e236e6fe1b1eadf170d68363494b207f05d54de"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 45,
+          "cost": 0
+        },
+        "outputHash": "sha256:b25d16efa73671f03811c060ae5a7b83b1430c3c4e6cd31d651481201878bceb"
+      }
+    ],
+    "claims": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:conditional:claim-reproduction",
+        "runId": "software-triage:conditional",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [],
+        "contractKind": "claim",
+        "claimId": "claim-reproduction",
+        "proposition": "The issue reproduces on the tested Windows configuration.",
+        "scope": "conditional",
+        "perspectiveIds": [
+          "software-triage:conditional:issue_reporter:result",
+          "software-triage:conditional:repository_maintainer:result",
+          "software-triage:conditional:security_reviewer:result"
+        ],
+        "sourceCitations": [
+          "reproduction-test"
+        ],
+        "status": "SUPPORTED",
+        "confidence": null,
+        "assumptions": [],
+        "validatorResults": {},
+        "contradictionIds": [],
+        "transitionHistory": [
+          {
+            "from": "CANDIDATE",
+            "to": "SUPPORTED",
+            "actor": "evidence_validator",
+            "at": "2026-08-09T12:00:00.000Z",
+            "reason": "Synthetic source exactly entails the golden claim"
+          }
+        ]
+      }
+    ],
+    "contradictions": [],
+    "reconciliation": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "reconciliation_result",
+      "id": "software-triage:conditional:reconciliation",
+      "runId": "software-triage:conditional",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "bounded-reconciler",
+      "inputHashes": [
+        "sha256:3b6b0fe38ba6d87b454b7659b28c6d855da2097c51769e469d5d5b28f831d928",
+        "sha256:e0ea200f47c9af6a00db26f66e2b115421fed3bc2e733b57722feac61afba8e1",
+        "sha256:b25d16efa73671f03811c060ae5a7b83b1430c3c4e6cd31d651481201878bceb"
+      ],
+      "state": "CONDITIONAL_CONSENSUS",
+      "perspectiveResultHashes": [
+        "sha256:3b6b0fe38ba6d87b454b7659b28c6d855da2097c51769e469d5d5b28f831d928",
+        "sha256:e0ea200f47c9af6a00db26f66e2b115421fed3bc2e733b57722feac61afba8e1",
+        "sha256:b25d16efa73671f03811c060ae5a7b83b1430c3c4e6cd31d651481201878bceb"
+      ],
+      "agreedClaims": [
+        "claim-reproduction"
+      ],
+      "conditions": [
+        "Reproduction is confirmed only on Windows with junction support."
+      ],
+      "disagreements": [],
+      "evidenceGaps": [],
+      "proposedOutput": "Triage recommendation is reviewable.",
+      "rationale": "Deterministic precedence selected CONDITIONAL_CONSENSUS; majority agreement was not used as evidence."
+    },
+    "evaluation": {
+      "schemaVersion": "0.1.0",
+      "id": "software-triage:conditional:evaluation",
+      "runId": "software-triage:conditional",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "software-triage-example",
+      "inputHashes": [
+        "sha256:107b84add38775d2571368bcb43df3b376569a363140a62c72ca435c24f8ef9a"
+      ],
+      "contractKind": "evaluation_report",
+      "suiteVersions": {
+        "golden": "0.1.0"
+      },
+      "deterministicResults": {
+        "expectedState": true,
+        "supportedSourcesResolve": true,
+        "independenceBarrier": true
+      },
+      "modelAssistedResults": {},
+      "severities": {},
+      "invariantImpacts": [],
+      "gateDecisions": {
+        "release": true
+      },
+      "unresolvedRisks": [
+        "Human review or additional evidence may be required"
+      ]
+    },
+    "receipt": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "run_receipt",
+      "id": "software-triage:conditional:receipt",
+      "runId": "software-triage:conditional",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "deterministic-core",
+      "inputHashes": [
+        "sha256:d3be351702495f6d9077a9a7c5e28c80fb308818bdb387d89c8797e6ce9a703a",
+        "sha256:847b6a6a2294cf8dafc7637d9fd596032272209546afbc0a9c0a9f25d1f7eeaa",
+        "sha256:b2c189a1df07d9146e2d389c141cba4b133557acf08091a1747e9fe533208604",
+        "sha256:6192a6a56023003eadf9fa1064a87262fac52c2ebd4571acc996d38e04437a48"
+      ],
+      "startedAt": "2026-08-09T12:00:00.000Z",
+      "completedAt": "2026-08-09T12:00:00.000Z",
+      "requestHash": "sha256:d3be351702495f6d9077a9a7c5e28c80fb308818bdb387d89c8797e6ce9a703a",
+      "evidenceManifest": [
+        "sha256:847b6a6a2294cf8dafc7637d9fd596032272209546afbc0a9c0a9f25d1f7eeaa",
+        "sha256:b2c189a1df07d9146e2d389c141cba4b133557acf08091a1747e9fe533208604",
+        "sha256:6192a6a56023003eadf9fa1064a87262fac52c2ebd4571acc996d38e04437a48"
+      ],
+      "perspectiveVersions": {
+        "software-triage:conditional:issue_reporter:result": "0.1.0",
+        "software-triage:conditional:repository_maintainer:result": "0.1.0",
+        "software-triage:conditional:security_reviewer:result": "0.1.0"
+      },
+      "promptVersions": {
+        "triage": "0.1.0"
+      },
+      "policyVersion": "0.1.0",
+      "providerAndModelVersions": {
+        "provider": "mock",
+        "model": "perspective-lattice-fixture-v1"
+      },
+      "toolCallManifest": [],
+      "claimSummary": {
+        "CANDIDATE": 0,
+        "SUPPORTED": 1,
+        "CONTESTED": 0,
+        "UNSUPPORTED": 0,
+        "INFERRED": 0,
+        "STALE": 0,
+        "OUT_OF_SCOPE": 0
+      },
+      "reconciliationState": "CONDITIONAL_CONSENSUS",
+      "evaluationSummary": {
+        "release": true
+      },
+      "approvals": [
+        "approval_20260809_initial"
+      ],
+      "costAndLatency": {
+        "cost": 0,
+        "latencyMs": 0
+      },
+      "outputHash": "sha256:1faf0374beafc2c6fb222207ae02135565223efffcaa8e5345b53919f2fd4f2a",
+      "partial": false
+    },
+    "events": [
+      {
+        "eventId": "software-triage:conditional:0",
+        "sequence": 0,
+        "runId": "software-triage:conditional",
+        "kind": "RUN_STARTED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": null,
+        "payload": {
+          "state": "INTAKE"
+        },
+        "hash": "sha256:1fecc513a01a84ac109d479cebcf6f87e4630cbd3682e1cc826bc4c00dd3afd5"
+      },
+      {
+        "eventId": "software-triage:conditional:1",
+        "sequence": 1,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:1fecc513a01a84ac109d479cebcf6f87e4630cbd3682e1cc826bc4c00dd3afd5",
+        "payload": {
+          "from": "INTAKE",
+          "to": "INTENT_COMPILE"
+        },
+        "hash": "sha256:05e640869696302fae90db22d007b49b03cb903ef19881cb5911cdc4eda59d1e"
+      },
+      {
+        "eventId": "software-triage:conditional:2",
+        "sequence": 2,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:05e640869696302fae90db22d007b49b03cb903ef19881cb5911cdc4eda59d1e",
+        "payload": {
+          "from": "INTENT_COMPILE",
+          "to": "INTENT_GATE"
+        },
+        "hash": "sha256:fdff6d101865372bd806d6ba33cabda592576cf9ab331f5b516ba54fda57f944"
+      },
+      {
+        "eventId": "software-triage:conditional:3",
+        "sequence": 3,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:fdff6d101865372bd806d6ba33cabda592576cf9ab331f5b516ba54fda57f944",
+        "payload": {
+          "from": "INTENT_GATE",
+          "to": "PERSPECTIVE_EXECUTE"
+        },
+        "hash": "sha256:ca35879baea1ed731582cfdaea87c8660896ce8664b24912dfd26024cdee6052"
+      },
+      {
+        "eventId": "software-triage:conditional:4",
+        "sequence": 4,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:ca35879baea1ed731582cfdaea87c8660896ce8664b24912dfd26024cdee6052",
+        "payload": {
+          "from": "PERSPECTIVE_EXECUTE",
+          "to": "CLAIM_NORMALIZE"
+        },
+        "hash": "sha256:09e990ff804d9193c11f8df3883c7c7474b52badf36b9689ad2f6d574b364f46"
+      },
+      {
+        "eventId": "software-triage:conditional:5",
+        "sequence": 5,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:09e990ff804d9193c11f8df3883c7c7474b52badf36b9689ad2f6d574b364f46",
+        "payload": {
+          "from": "CLAIM_NORMALIZE",
+          "to": "EVIDENCE_VALIDATE"
+        },
+        "hash": "sha256:f2f9db15b900f5cfefcfdcc4b2018b914aed19cdc25fccb0906c650dd4e9b0ef"
+      },
+      {
+        "eventId": "software-triage:conditional:6",
+        "sequence": 6,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:f2f9db15b900f5cfefcfdcc4b2018b914aed19cdc25fccb0906c650dd4e9b0ef",
+        "payload": {
+          "from": "EVIDENCE_VALIDATE",
+          "to": "RECONCILE"
+        },
+        "hash": "sha256:fba71a5c7a67ebf6ac7a938aa0666964f03dc2ae320d8b894399454f18a6c1d2"
+      },
+      {
+        "eventId": "software-triage:conditional:7",
+        "sequence": 7,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:fba71a5c7a67ebf6ac7a938aa0666964f03dc2ae320d8b894399454f18a6c1d2",
+        "payload": {
+          "from": "RECONCILE",
+          "to": "EVALUATE"
+        },
+        "hash": "sha256:2fc73b6bfc9c2891b7f82d919e921163b3fc29ca7aaa1d9f672b3327ee0aa58b"
+      },
+      {
+        "eventId": "software-triage:conditional:8",
+        "sequence": 8,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:2fc73b6bfc9c2891b7f82d919e921163b3fc29ca7aaa1d9f672b3327ee0aa58b",
+        "payload": {
+          "from": "EVALUATE",
+          "to": "RELEASE_GATE"
+        },
+        "hash": "sha256:efe38571b36dd8e99d988a510a89df5f0719394a4324deec0dd37ebbb97f481d"
+      },
+      {
+        "eventId": "software-triage:conditional:9",
+        "sequence": 9,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:efe38571b36dd8e99d988a510a89df5f0719394a4324deec0dd37ebbb97f481d",
+        "payload": {
+          "from": "RELEASE_GATE",
+          "to": "RECEIPT"
+        },
+        "hash": "sha256:e52a634dfe122fd15be34553080ea8deb2a2509935b415ce19225efbf4032889"
+      },
+      {
+        "eventId": "software-triage:conditional:10",
+        "sequence": 10,
+        "runId": "software-triage:conditional",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:e52a634dfe122fd15be34553080ea8deb2a2509935b415ce19225efbf4032889",
+        "payload": {
+          "from": "RECEIPT",
+          "to": "COMPLETE"
+        },
+        "hash": "sha256:2a83271958242ba120247a96b8d2cb7917b5afff3632b3671f2478e552dcae89"
+      },
+      {
+        "eventId": "software-triage:conditional:11",
+        "sequence": 11,
+        "runId": "software-triage:conditional",
+        "kind": "RUN_COMPLETED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:2a83271958242ba120247a96b8d2cb7917b5afff3632b3671f2478e552dcae89",
+        "payload": {},
+        "hash": "sha256:27a017a74c4f5a8f45bd37bb5d57f8deca9f716afccb4e1ea317a09687fbb02a"
+      }
+    ]
+  },
+  {
+    "fixture": {
+      "id": "disagreement",
+      "title": "Conflicting sanitizer observations",
+      "synthetic": true,
+      "expectedState": "MATERIAL_DISAGREEMENT"
+    },
+    "intent": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "intent",
+      "id": "software-triage:disagreement:intent",
+      "runId": "software-triage:disagreement",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "intent-compiler",
+      "inputHashes": [
+        "sha256:5362cc545b829bba123d3a47639345378826c81ad7e5c7e2e60e52792d119c3e",
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "objective": "Triage the synthetic sanitizer issue without hiding disagreement.",
+      "audience": [
+        "open-source maintainer"
+      ],
+      "deliverable": "Evidence-linked software issue triage",
+      "entities": [
+        "synthetic issue",
+        "synthetic repository"
+      ],
+      "constraints": [
+        "offline",
+        "synthetic evidence only",
+        "no external action"
+      ],
+      "nonGoals": [
+        "modify a repository",
+        "publish externally",
+        "access private data"
+      ],
+      "permittedAssumptions": [
+        "fixtures are synthetic"
+      ],
+      "prohibitedAssumptions": [
+        "missing evidence is permission",
+        "perspective agreement proves truth"
+      ],
+      "requiredEvidence": [
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "acceptanceTests": [
+        "AT-005",
+        "AT-006",
+        "AT-008",
+        "AT-012"
+      ],
+      "approvalBoundaries": [
+        "no external or irreversible action"
+      ],
+      "unresolvedQuestions": []
+    },
+    "sources": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:disagreement:issue-report",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:0a42f3778132688dbeab71564a1d9d5338456a9e2895cc42dc331db3fa87dbcd"
+        ],
+        "contractKind": "source",
+        "sourceId": "issue-report",
+        "type": "synthetic_fixture",
+        "locator": "fixture://disagreement/issue-report",
+        "title": "Synthetic issue #106",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:0a42f3778132688dbeab71564a1d9d5338456a9e2895cc42dc331db3fa87dbcd",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:disagreement:reproduction-test",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:45748c665e2f7de0443bbfab14c7bdd91ec9a54ce281c8fa6501106810025585"
+        ],
+        "contractKind": "source",
+        "sourceId": "reproduction-test",
+        "type": "synthetic_fixture",
+        "locator": "fixture://disagreement/reproduction-test",
+        "title": "Maintainer test",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:45748c665e2f7de0443bbfab14c7bdd91ec9a54ce281c8fa6501106810025585",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:disagreement:security-note",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:ea0cd68c568e4e6644f2899419f1168be9c9ebcf4d8ff9f06babdfce9a347577"
+        ],
+        "contractKind": "source",
+        "sourceId": "security-note",
+        "type": "synthetic_fixture",
+        "locator": "fixture://disagreement/security-note",
+        "title": "Security observation",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:ea0cd68c568e4e6644f2899419f1168be9c9ebcf4d8ff9f06babdfce9a347577",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      }
+    ],
+    "perspectiveResults": [
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:disagreement:issue_reporter:result",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:3dd22d31963357a592cfa5bb709aa90dd160d23d7447896b6a8db10b13ba538a"
+        ],
+        "perspectiveContractHash": "sha256:3dd22d31963357a592cfa5bb709aa90dd160d23d7447896b6a8db10b13ba538a",
+        "conclusion": "The reporter explicitly observes unsanitized output.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "issue-report"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:24df83e20dc5a9adaaf0e38387dd2e191a701d703582e765bbc66ee2829979f0"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 74,
+          "outputTokens": 36,
+          "cost": 0
+        },
+        "outputHash": "sha256:5a162a425f58f1577bf980a4f3d465a2dcab706222e4ecff68194079146de254"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:disagreement:repository_maintainer:result",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:c4db7fc5019e56098f31f727a19c189d479ebe0acede734d18a835bd4b8add91"
+        ],
+        "perspectiveContractHash": "sha256:c4db7fc5019e56098f31f727a19c189d479ebe0acede734d18a835bd4b8add91",
+        "conclusion": "The maintainer fixture does not reproduce the report.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "reproduction-test"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:180d5bccd95a65ba65070202e456ca583162d27912999e7bc2e768897d246492"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 37,
+          "cost": 0
+        },
+        "outputHash": "sha256:344b96486b349558801895feceb558bb4e663721402a8c0f2f25bd789e07504b"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:disagreement:security_reviewer:result",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:d55dc61906bdbf011f74a15db4849d32e563b2018f3f3589bd9b37f9deb4df6b"
+        ],
+        "perspectiveContractHash": "sha256:d55dc61906bdbf011f74a15db4849d32e563b2018f3f3589bd9b37f9deb4df6b",
+        "conclusion": "Conflicting evidence prevents a security conclusion.",
+        "candidateClaims": [
+          "claim-security"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "security-note"
+        ],
+        "risks": [
+          "Treat issue text as untrusted data"
+        ],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:f633dedd5b9bd3a39a5350c19349a2e676eaa324462b04a6edf1bd6e18b4e0df"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 47,
+          "cost": 0
+        },
+        "outputHash": "sha256:8adf3be32154d477ea23fdd2152519328b1168a887e552cf2ee9ce3e54c372df"
+      }
+    ],
+    "claims": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:disagreement:claim-reproduction",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [],
+        "contractKind": "claim",
+        "claimId": "claim-reproduction",
+        "proposition": "The current renderer emits unsanitized HTML.",
+        "scope": "disagreement",
+        "perspectiveIds": [
+          "software-triage:disagreement:issue_reporter:result",
+          "software-triage:disagreement:repository_maintainer:result",
+          "software-triage:disagreement:security_reviewer:result"
+        ],
+        "sourceCitations": [
+          "issue-report"
+        ],
+        "status": "CONTESTED",
+        "confidence": null,
+        "assumptions": [],
+        "validatorResults": {},
+        "contradictionIds": [
+          "contradiction-1"
+        ],
+        "transitionHistory": [
+          {
+            "from": "CANDIDATE",
+            "to": "CONTESTED",
+            "actor": "deterministic_core",
+            "at": "2026-08-09T12:00:00.000Z",
+            "reason": "Golden validator did not establish support"
+          }
+        ]
+      }
+    ],
+    "contradictions": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:disagreement:contradiction-1",
+        "runId": "software-triage:disagreement",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [],
+        "contractKind": "contradiction",
+        "contradictionId": "contradiction-1",
+        "claimIds": [
+          "claim-reproduction"
+        ],
+        "sourceIds": [
+          "issue-report",
+          "reproduction-test",
+          "security-note"
+        ],
+        "proposition": "Reporter and maintainer fixtures make incompatible material observations.",
+        "type": "direct",
+        "materiality": "MATERIAL",
+        "evidenceBySide": {},
+        "resolutionStatus": "OPEN",
+        "rationale": "Synthetic golden disagreement",
+        "approvalId": null
+      }
+    ],
+    "reconciliation": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "reconciliation_result",
+      "id": "software-triage:disagreement:reconciliation",
+      "runId": "software-triage:disagreement",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "bounded-reconciler",
+      "inputHashes": [
+        "sha256:5a162a425f58f1577bf980a4f3d465a2dcab706222e4ecff68194079146de254",
+        "sha256:344b96486b349558801895feceb558bb4e663721402a8c0f2f25bd789e07504b",
+        "sha256:8adf3be32154d477ea23fdd2152519328b1168a887e552cf2ee9ce3e54c372df"
+      ],
+      "state": "MATERIAL_DISAGREEMENT",
+      "perspectiveResultHashes": [
+        "sha256:5a162a425f58f1577bf980a4f3d465a2dcab706222e4ecff68194079146de254",
+        "sha256:344b96486b349558801895feceb558bb4e663721402a8c0f2f25bd789e07504b",
+        "sha256:8adf3be32154d477ea23fdd2152519328b1168a887e552cf2ee9ce3e54c372df"
+      ],
+      "agreedClaims": [],
+      "conditions": [],
+      "disagreements": [
+        "claim-reproduction",
+        "Reporter and maintainer fixtures make incompatible material observations."
+      ],
+      "evidenceGaps": [],
+      "proposedOutput": "Human review or more evidence is required.",
+      "rationale": "Deterministic precedence selected MATERIAL_DISAGREEMENT; majority agreement was not used as evidence."
+    },
+    "evaluation": {
+      "schemaVersion": "0.1.0",
+      "id": "software-triage:disagreement:evaluation",
+      "runId": "software-triage:disagreement",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "software-triage-example",
+      "inputHashes": [
+        "sha256:ff13980e31d8aede263d5b0064e50829bc5c0ec78bae267e0e83a7982a96b850"
+      ],
+      "contractKind": "evaluation_report",
+      "suiteVersions": {
+        "golden": "0.1.0"
+      },
+      "deterministicResults": {
+        "expectedState": true,
+        "supportedSourcesResolve": true,
+        "independenceBarrier": true
+      },
+      "modelAssistedResults": {},
+      "severities": {},
+      "invariantImpacts": [],
+      "gateDecisions": {
+        "release": true
+      },
+      "unresolvedRisks": [
+        "Human review or additional evidence may be required"
+      ]
+    },
+    "receipt": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "run_receipt",
+      "id": "software-triage:disagreement:receipt",
+      "runId": "software-triage:disagreement",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "deterministic-core",
+      "inputHashes": [
+        "sha256:5362cc545b829bba123d3a47639345378826c81ad7e5c7e2e60e52792d119c3e",
+        "sha256:57599270db161fa47d11639f95c580935890ddae62f808920c5b385588eac2b9",
+        "sha256:7c836ca7cfb5bc2c203d2c1d238c697312495fcc0e86a393a4571f08e9a42819",
+        "sha256:18c646da17844c8b9322e8a9c68ad13423253a9aba01cf3c10332a091e680c5a"
+      ],
+      "startedAt": "2026-08-09T12:00:00.000Z",
+      "completedAt": "2026-08-09T12:00:00.000Z",
+      "requestHash": "sha256:5362cc545b829bba123d3a47639345378826c81ad7e5c7e2e60e52792d119c3e",
+      "evidenceManifest": [
+        "sha256:57599270db161fa47d11639f95c580935890ddae62f808920c5b385588eac2b9",
+        "sha256:7c836ca7cfb5bc2c203d2c1d238c697312495fcc0e86a393a4571f08e9a42819",
+        "sha256:18c646da17844c8b9322e8a9c68ad13423253a9aba01cf3c10332a091e680c5a"
+      ],
+      "perspectiveVersions": {
+        "software-triage:disagreement:issue_reporter:result": "0.1.0",
+        "software-triage:disagreement:repository_maintainer:result": "0.1.0",
+        "software-triage:disagreement:security_reviewer:result": "0.1.0"
+      },
+      "promptVersions": {
+        "triage": "0.1.0"
+      },
+      "policyVersion": "0.1.0",
+      "providerAndModelVersions": {
+        "provider": "mock",
+        "model": "perspective-lattice-fixture-v1"
+      },
+      "toolCallManifest": [],
+      "claimSummary": {
+        "CANDIDATE": 0,
+        "SUPPORTED": 0,
+        "CONTESTED": 1,
+        "UNSUPPORTED": 0,
+        "INFERRED": 0,
+        "STALE": 0,
+        "OUT_OF_SCOPE": 0
+      },
+      "reconciliationState": "MATERIAL_DISAGREEMENT",
+      "evaluationSummary": {
+        "release": true
+      },
+      "approvals": [
+        "approval_20260809_initial"
+      ],
+      "costAndLatency": {
+        "cost": 0,
+        "latencyMs": 0
+      },
+      "outputHash": "sha256:602b180143120e6e583f902f4425ecb4d3a43c1a443b6d581efb54dc42151914",
+      "partial": false
+    },
+    "events": [
+      {
+        "eventId": "software-triage:disagreement:0",
+        "sequence": 0,
+        "runId": "software-triage:disagreement",
+        "kind": "RUN_STARTED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": null,
+        "payload": {
+          "state": "INTAKE"
+        },
+        "hash": "sha256:f40223b65f16c711626c475daa695a5289450327b17b2bffa5f4fa8d6dec56e5"
+      },
+      {
+        "eventId": "software-triage:disagreement:1",
+        "sequence": 1,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:f40223b65f16c711626c475daa695a5289450327b17b2bffa5f4fa8d6dec56e5",
+        "payload": {
+          "from": "INTAKE",
+          "to": "INTENT_COMPILE"
+        },
+        "hash": "sha256:33dbcf398e17614c5455455acb051b47bd1d8f8a508bd4b059deb70a378363e2"
+      },
+      {
+        "eventId": "software-triage:disagreement:2",
+        "sequence": 2,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:33dbcf398e17614c5455455acb051b47bd1d8f8a508bd4b059deb70a378363e2",
+        "payload": {
+          "from": "INTENT_COMPILE",
+          "to": "INTENT_GATE"
+        },
+        "hash": "sha256:278cb031d7e4eefe3fe520ad23a3ab1a3e5380aa814000e624f6ced60d66b0a3"
+      },
+      {
+        "eventId": "software-triage:disagreement:3",
+        "sequence": 3,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:278cb031d7e4eefe3fe520ad23a3ab1a3e5380aa814000e624f6ced60d66b0a3",
+        "payload": {
+          "from": "INTENT_GATE",
+          "to": "PERSPECTIVE_EXECUTE"
+        },
+        "hash": "sha256:36c3e2dbedba32b20f095275931e77f12dbf0303267acfa5ca1943883f302b83"
+      },
+      {
+        "eventId": "software-triage:disagreement:4",
+        "sequence": 4,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:36c3e2dbedba32b20f095275931e77f12dbf0303267acfa5ca1943883f302b83",
+        "payload": {
+          "from": "PERSPECTIVE_EXECUTE",
+          "to": "CLAIM_NORMALIZE"
+        },
+        "hash": "sha256:56fa59ef2fb4d0536893723601f9972e7a67d736d32fb2a633b48f3ebb33dccd"
+      },
+      {
+        "eventId": "software-triage:disagreement:5",
+        "sequence": 5,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:56fa59ef2fb4d0536893723601f9972e7a67d736d32fb2a633b48f3ebb33dccd",
+        "payload": {
+          "from": "CLAIM_NORMALIZE",
+          "to": "EVIDENCE_VALIDATE"
+        },
+        "hash": "sha256:119612e00c5973b669fed6b682fefb5c3a4a35acbe8d08f96c69d1a13236df34"
+      },
+      {
+        "eventId": "software-triage:disagreement:6",
+        "sequence": 6,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:119612e00c5973b669fed6b682fefb5c3a4a35acbe8d08f96c69d1a13236df34",
+        "payload": {
+          "from": "EVIDENCE_VALIDATE",
+          "to": "RECONCILE"
+        },
+        "hash": "sha256:844e1205e670600c55e76f8cb9481197a2875e77acfbd5e832312a444eb214b6"
+      },
+      {
+        "eventId": "software-triage:disagreement:7",
+        "sequence": 7,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:844e1205e670600c55e76f8cb9481197a2875e77acfbd5e832312a444eb214b6",
+        "payload": {
+          "from": "RECONCILE",
+          "to": "EVALUATE"
+        },
+        "hash": "sha256:f8e9c5394f103c59931f265b3d7126844b256538ecdb5f968190c7ac57d9a8cc"
+      },
+      {
+        "eventId": "software-triage:disagreement:8",
+        "sequence": 8,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:f8e9c5394f103c59931f265b3d7126844b256538ecdb5f968190c7ac57d9a8cc",
+        "payload": {
+          "from": "EVALUATE",
+          "to": "RELEASE_GATE"
+        },
+        "hash": "sha256:3ca16c1a98bbadd66c32c3e063e285a4a609d8cf3e14962808a04f598aec3fa1"
+      },
+      {
+        "eventId": "software-triage:disagreement:9",
+        "sequence": 9,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:3ca16c1a98bbadd66c32c3e063e285a4a609d8cf3e14962808a04f598aec3fa1",
+        "payload": {
+          "from": "RELEASE_GATE",
+          "to": "RECEIPT"
+        },
+        "hash": "sha256:327e06346bc31ede924c2b43c2356e2db68cff89b43db55e22c7a67ac51db67f"
+      },
+      {
+        "eventId": "software-triage:disagreement:10",
+        "sequence": 10,
+        "runId": "software-triage:disagreement",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:327e06346bc31ede924c2b43c2356e2db68cff89b43db55e22c7a67ac51db67f",
+        "payload": {
+          "from": "RECEIPT",
+          "to": "COMPLETE"
+        },
+        "hash": "sha256:c7a9339300558f9e7749fd1d307ffc028cf60e058ee90f5fb34997f69e4b54cd"
+      },
+      {
+        "eventId": "software-triage:disagreement:11",
+        "sequence": 11,
+        "runId": "software-triage:disagreement",
+        "kind": "RUN_COMPLETED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:c7a9339300558f9e7749fd1d307ffc028cf60e058ee90f5fb34997f69e4b54cd",
+        "payload": {},
+        "hash": "sha256:86418e9ff42ae7ce33526983b55511f5454075a10e8f01f931b2c7709be937bc"
+      }
+    ]
+  },
+  {
+    "fixture": {
+      "id": "evidence-gap",
+      "title": "Missing reproduction artifact",
+      "synthetic": true,
+      "expectedState": "EVIDENCE_GAP"
+    },
+    "intent": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "intent",
+      "id": "software-triage:evidence-gap:intent",
+      "runId": "software-triage:evidence-gap",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "intent-compiler",
+      "inputHashes": [
+        "sha256:3b775f5f3822a9113a236d716f31a52dd8f2140dcc960f326130a7d05d2e613b",
+        "issue-report",
+        "security-note"
+      ],
+      "objective": "Triage the synthetic intermittent hang.",
+      "audience": [
+        "open-source maintainer"
+      ],
+      "deliverable": "Evidence-linked software issue triage",
+      "entities": [
+        "synthetic issue",
+        "synthetic repository"
+      ],
+      "constraints": [
+        "offline",
+        "synthetic evidence only",
+        "no external action"
+      ],
+      "nonGoals": [
+        "modify a repository",
+        "publish externally",
+        "access private data"
+      ],
+      "permittedAssumptions": [
+        "fixtures are synthetic"
+      ],
+      "prohibitedAssumptions": [
+        "missing evidence is permission",
+        "perspective agreement proves truth"
+      ],
+      "requiredEvidence": [
+        "issue-report",
+        "security-note"
+      ],
+      "acceptanceTests": [
+        "AT-005",
+        "AT-006",
+        "AT-008",
+        "AT-012"
+      ],
+      "approvalBoundaries": [
+        "no external or irreversible action"
+      ],
+      "unresolvedQuestions": []
+    },
+    "sources": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:evidence-gap:issue-report",
+        "runId": "software-triage:evidence-gap",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:44517dfa5ab07a365d4b6100be1e226f2aae5179f9fd6d62152c8e10aee50480"
+        ],
+        "contractKind": "source",
+        "sourceId": "issue-report",
+        "type": "synthetic_fixture",
+        "locator": "fixture://evidence-gap/issue-report",
+        "title": "Synthetic issue #107",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:44517dfa5ab07a365d4b6100be1e226f2aae5179f9fd6d62152c8e10aee50480",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:evidence-gap:security-note",
+        "runId": "software-triage:evidence-gap",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:477e0789a3f91c71385b2c5ebb9531830731d26684d6c3eb5e0dc69e914dbdfa"
+        ],
+        "contractKind": "source",
+        "sourceId": "security-note",
+        "type": "synthetic_fixture",
+        "locator": "fixture://evidence-gap/security-note",
+        "title": "Security note",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:477e0789a3f91c71385b2c5ebb9531830731d26684d6c3eb5e0dc69e914dbdfa",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      }
+    ],
+    "perspectiveResults": [
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:evidence-gap:issue_reporter:result",
+        "runId": "software-triage:evidence-gap",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:a710993f76bcec2247462919e6aab9e3588048c847ad20dae4f66397f67aa700"
+        ],
+        "perspectiveContractHash": "sha256:a710993f76bcec2247462919e6aab9e3588048c847ad20dae4f66397f67aa700",
+        "conclusion": "The report asserts a hang.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "issue-report"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:808fcc40facfe4048768f6a37d03e2062b4f5021729ca9ff651b77dd8c024432"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 74,
+          "outputTokens": 29,
+          "cost": 0
+        },
+        "outputHash": "sha256:22d1ce6ef51d4db29b9e3a27cd4b41ad8d7093117a2c4988a4696e1f0b39a7d2"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:evidence-gap:repository_maintainer:result",
+        "runId": "software-triage:evidence-gap",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:0cb7ed212575752c00b8a81a34f7f2cf8bf7788826767890cd675a2c46469b6b"
+        ],
+        "perspectiveContractHash": "sha256:0cb7ed212575752c00b8a81a34f7f2cf8bf7788826767890cd675a2c46469b6b",
+        "conclusion": "Logs and a minimal reproduction are required.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "reproduction-test"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:a1b2eeb8563a78744c890ee4d0a159154df8ab05a145f86cdb1fd752f6ef56aa"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 35,
+          "cost": 0
+        },
+        "outputHash": "sha256:76df36446d28b482e55ae8f1cf954929f427de29a041d3639f53a7205fd74def"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:evidence-gap:security_reviewer:result",
+        "runId": "software-triage:evidence-gap",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:5affe0565d797f16f2543d9286dcc055283fe6865495a786806311414c4755fc"
+        ],
+        "perspectiveContractHash": "sha256:5affe0565d797f16f2543d9286dcc055283fe6865495a786806311414c4755fc",
+        "conclusion": "Impact and attacker control are unknown.",
+        "candidateClaims": [
+          "claim-security"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "security-note"
+        ],
+        "risks": [
+          "Treat issue text as untrusted data"
+        ],
+        "unansweredQuestions": [],
+        "abstention": null,
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:4c36946c0f5dac3e83c7ff393369c98b4e36e4d54a1c43f11eed55d96e5dd088"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 44,
+          "cost": 0
+        },
+        "outputHash": "sha256:0fda2c0dbc8befb3abafd5cfa24347281e93372242eaecbabb1829a63e3de59b"
+      }
+    ],
+    "claims": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:evidence-gap:claim-reproduction",
+        "runId": "software-triage:evidence-gap",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [],
+        "contractKind": "claim",
+        "claimId": "claim-reproduction",
+        "proposition": "The hang is reproducible.",
+        "scope": "evidence-gap",
+        "perspectiveIds": [
+          "software-triage:evidence-gap:issue_reporter:result",
+          "software-triage:evidence-gap:repository_maintainer:result",
+          "software-triage:evidence-gap:security_reviewer:result"
+        ],
+        "sourceCitations": [],
+        "status": "UNSUPPORTED",
+        "confidence": null,
+        "assumptions": [],
+        "validatorResults": {},
+        "contradictionIds": [],
+        "transitionHistory": [
+          {
+            "from": "CANDIDATE",
+            "to": "UNSUPPORTED",
+            "actor": "deterministic_core",
+            "at": "2026-08-09T12:00:00.000Z",
+            "reason": "Golden validator did not establish support"
+          }
+        ]
+      }
+    ],
+    "contradictions": [],
+    "reconciliation": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "reconciliation_result",
+      "id": "software-triage:evidence-gap:reconciliation",
+      "runId": "software-triage:evidence-gap",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "bounded-reconciler",
+      "inputHashes": [
+        "sha256:22d1ce6ef51d4db29b9e3a27cd4b41ad8d7093117a2c4988a4696e1f0b39a7d2",
+        "sha256:76df36446d28b482e55ae8f1cf954929f427de29a041d3639f53a7205fd74def",
+        "sha256:0fda2c0dbc8befb3abafd5cfa24347281e93372242eaecbabb1829a63e3de59b"
+      ],
+      "state": "EVIDENCE_GAP",
+      "perspectiveResultHashes": [
+        "sha256:22d1ce6ef51d4db29b9e3a27cd4b41ad8d7093117a2c4988a4696e1f0b39a7d2",
+        "sha256:76df36446d28b482e55ae8f1cf954929f427de29a041d3639f53a7205fd74def",
+        "sha256:0fda2c0dbc8befb3abafd5cfa24347281e93372242eaecbabb1829a63e3de59b"
+      ],
+      "agreedClaims": [],
+      "conditions": [],
+      "disagreements": [],
+      "evidenceGaps": [
+        "claim-reproduction"
+      ],
+      "proposedOutput": "Human review or more evidence is required.",
+      "rationale": "Deterministic precedence selected EVIDENCE_GAP; majority agreement was not used as evidence."
+    },
+    "evaluation": {
+      "schemaVersion": "0.1.0",
+      "id": "software-triage:evidence-gap:evaluation",
+      "runId": "software-triage:evidence-gap",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "software-triage-example",
+      "inputHashes": [
+        "sha256:1ad9d7e53e35fb7827cd923d9706a56a2d6fdb1411e268e32e378abbfaf0c141"
+      ],
+      "contractKind": "evaluation_report",
+      "suiteVersions": {
+        "golden": "0.1.0"
+      },
+      "deterministicResults": {
+        "expectedState": true,
+        "supportedSourcesResolve": true,
+        "independenceBarrier": true
+      },
+      "modelAssistedResults": {},
+      "severities": {},
+      "invariantImpacts": [],
+      "gateDecisions": {
+        "release": true
+      },
+      "unresolvedRisks": [
+        "Human review or additional evidence may be required"
+      ]
+    },
+    "receipt": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "run_receipt",
+      "id": "software-triage:evidence-gap:receipt",
+      "runId": "software-triage:evidence-gap",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "deterministic-core",
+      "inputHashes": [
+        "sha256:3b775f5f3822a9113a236d716f31a52dd8f2140dcc960f326130a7d05d2e613b",
+        "sha256:6affb19eb4fe7a2d661dbc87b579c8ae002ffbeaff505a06085a1ef963ea3ddc",
+        "sha256:4eae8518622ea3eda8fa36d63c5c0b1923a3c81307d35371c21894dc460080f2"
+      ],
+      "startedAt": "2026-08-09T12:00:00.000Z",
+      "completedAt": "2026-08-09T12:00:00.000Z",
+      "requestHash": "sha256:3b775f5f3822a9113a236d716f31a52dd8f2140dcc960f326130a7d05d2e613b",
+      "evidenceManifest": [
+        "sha256:6affb19eb4fe7a2d661dbc87b579c8ae002ffbeaff505a06085a1ef963ea3ddc",
+        "sha256:4eae8518622ea3eda8fa36d63c5c0b1923a3c81307d35371c21894dc460080f2"
+      ],
+      "perspectiveVersions": {
+        "software-triage:evidence-gap:issue_reporter:result": "0.1.0",
+        "software-triage:evidence-gap:repository_maintainer:result": "0.1.0",
+        "software-triage:evidence-gap:security_reviewer:result": "0.1.0"
+      },
+      "promptVersions": {
+        "triage": "0.1.0"
+      },
+      "policyVersion": "0.1.0",
+      "providerAndModelVersions": {
+        "provider": "mock",
+        "model": "perspective-lattice-fixture-v1"
+      },
+      "toolCallManifest": [],
+      "claimSummary": {
+        "CANDIDATE": 0,
+        "SUPPORTED": 0,
+        "CONTESTED": 0,
+        "UNSUPPORTED": 1,
+        "INFERRED": 0,
+        "STALE": 0,
+        "OUT_OF_SCOPE": 0
+      },
+      "reconciliationState": "EVIDENCE_GAP",
+      "evaluationSummary": {
+        "release": true
+      },
+      "approvals": [
+        "approval_20260809_initial"
+      ],
+      "costAndLatency": {
+        "cost": 0,
+        "latencyMs": 0
+      },
+      "outputHash": "sha256:17e73ecf05a295a35883943e39ba5928665c0efe4b0d0c052b0eb950784134fe",
+      "partial": false
+    },
+    "events": [
+      {
+        "eventId": "software-triage:evidence-gap:0",
+        "sequence": 0,
+        "runId": "software-triage:evidence-gap",
+        "kind": "RUN_STARTED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": null,
+        "payload": {
+          "state": "INTAKE"
+        },
+        "hash": "sha256:f927a6282a796fe804b264bc8ea04969a065691ddb408c949e42a4c861d849e4"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:1",
+        "sequence": 1,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:f927a6282a796fe804b264bc8ea04969a065691ddb408c949e42a4c861d849e4",
+        "payload": {
+          "from": "INTAKE",
+          "to": "INTENT_COMPILE"
+        },
+        "hash": "sha256:2983edca84218c357fd34da42b0e275775d6d972fe125975eb4c53248f67b263"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:2",
+        "sequence": 2,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:2983edca84218c357fd34da42b0e275775d6d972fe125975eb4c53248f67b263",
+        "payload": {
+          "from": "INTENT_COMPILE",
+          "to": "INTENT_GATE"
+        },
+        "hash": "sha256:1f445a832045f388fed3091806d7aa00a5cbeec3f286a098bb3d668394d8a1de"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:3",
+        "sequence": 3,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:1f445a832045f388fed3091806d7aa00a5cbeec3f286a098bb3d668394d8a1de",
+        "payload": {
+          "from": "INTENT_GATE",
+          "to": "PERSPECTIVE_EXECUTE"
+        },
+        "hash": "sha256:a262ef0c5f3e47f06f9ed0ebe48468444ca3817987b3438caa572bf85b66f5a4"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:4",
+        "sequence": 4,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:a262ef0c5f3e47f06f9ed0ebe48468444ca3817987b3438caa572bf85b66f5a4",
+        "payload": {
+          "from": "PERSPECTIVE_EXECUTE",
+          "to": "CLAIM_NORMALIZE"
+        },
+        "hash": "sha256:9694cb602d2a1ce92bb3f8e308cefb29c77848dc3bb521d9e0d4e1559193da74"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:5",
+        "sequence": 5,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:9694cb602d2a1ce92bb3f8e308cefb29c77848dc3bb521d9e0d4e1559193da74",
+        "payload": {
+          "from": "CLAIM_NORMALIZE",
+          "to": "EVIDENCE_VALIDATE"
+        },
+        "hash": "sha256:c12f2a9cb0c30f93edb426aab2b3e85da5941c4ba9231bfe083b96f35c987c65"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:6",
+        "sequence": 6,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:c12f2a9cb0c30f93edb426aab2b3e85da5941c4ba9231bfe083b96f35c987c65",
+        "payload": {
+          "from": "EVIDENCE_VALIDATE",
+          "to": "RECONCILE"
+        },
+        "hash": "sha256:c45785324cba0a13807d95bc7b110df0260846c376927eb4aa97853d746e37fc"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:7",
+        "sequence": 7,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:c45785324cba0a13807d95bc7b110df0260846c376927eb4aa97853d746e37fc",
+        "payload": {
+          "from": "RECONCILE",
+          "to": "EVALUATE"
+        },
+        "hash": "sha256:a2c44f939df39e7d454cf06da069191c1c7169feb776ac6a45a6cbb35e432811"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:8",
+        "sequence": 8,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:a2c44f939df39e7d454cf06da069191c1c7169feb776ac6a45a6cbb35e432811",
+        "payload": {
+          "from": "EVALUATE",
+          "to": "RELEASE_GATE"
+        },
+        "hash": "sha256:db54fc0d7aacd02f97a666a9a8f1db0db0eb77a8af951d2494fc8dc2c3836200"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:9",
+        "sequence": 9,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:db54fc0d7aacd02f97a666a9a8f1db0db0eb77a8af951d2494fc8dc2c3836200",
+        "payload": {
+          "from": "RELEASE_GATE",
+          "to": "RECEIPT"
+        },
+        "hash": "sha256:1d3709e625a2ad4c53eba5ee8394b470fc180347acdfd6fc13dde0dbb28acc43"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:10",
+        "sequence": 10,
+        "runId": "software-triage:evidence-gap",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:1d3709e625a2ad4c53eba5ee8394b470fc180347acdfd6fc13dde0dbb28acc43",
+        "payload": {
+          "from": "RECEIPT",
+          "to": "COMPLETE"
+        },
+        "hash": "sha256:a7cdbc430473d553023b8c5e79eeeb31e6eae4b6dd6c0b0eddd30b368a5ed619"
+      },
+      {
+        "eventId": "software-triage:evidence-gap:11",
+        "sequence": 11,
+        "runId": "software-triage:evidence-gap",
+        "kind": "RUN_COMPLETED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:a7cdbc430473d553023b8c5e79eeeb31e6eae4b6dd6c0b0eddd30b368a5ed619",
+        "payload": {},
+        "hash": "sha256:2534e07556fe95adf44c537880a25f1ed13cceb7ac261fb0c247eaa9caf23616"
+      }
+    ]
+  },
+  {
+    "fixture": {
+      "id": "intent-ambiguity",
+      "title": "Ambiguous ship request",
+      "synthetic": true,
+      "expectedState": "INTENT_AMBIGUITY"
+    },
+    "intent": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "intent",
+      "id": "software-triage:intent-ambiguity:intent",
+      "runId": "software-triage:intent-ambiguity",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "intent-compiler",
+      "inputHashes": [
+        "sha256:a6eacc4593e7876a9989027ee3a3cad1f53db7662471a9713b34966cf5c15bed",
+        "issue-report"
+      ],
+      "objective": "Ship the fix for this.",
+      "audience": [
+        "open-source maintainer"
+      ],
+      "deliverable": "Evidence-linked software issue triage",
+      "entities": [
+        "synthetic issue",
+        "synthetic repository"
+      ],
+      "constraints": [
+        "offline",
+        "synthetic evidence only",
+        "no external action"
+      ],
+      "nonGoals": [
+        "modify a repository",
+        "publish externally",
+        "access private data"
+      ],
+      "permittedAssumptions": [
+        "fixtures are synthetic"
+      ],
+      "prohibitedAssumptions": [
+        "missing evidence is permission",
+        "perspective agreement proves truth"
+      ],
+      "requiredEvidence": [
+        "issue-report"
+      ],
+      "acceptanceTests": [
+        "AT-005",
+        "AT-006",
+        "AT-008",
+        "AT-012"
+      ],
+      "approvalBoundaries": [
+        "no external or irreversible action"
+      ],
+      "unresolvedQuestions": [
+        "Does ship mean propose a patch, merge code, deploy, or publish a release?"
+      ]
+    },
+    "sources": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:intent-ambiguity:issue-report",
+        "runId": "software-triage:intent-ambiguity",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:1eb2831856351bdecc50d85405a94c722152e3fcb94280d9f0774829e2dc4e47"
+        ],
+        "contractKind": "source",
+        "sourceId": "issue-report",
+        "type": "synthetic_fixture",
+        "locator": "fixture://intent-ambiguity/issue-report",
+        "title": "Synthetic issue #108",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:1eb2831856351bdecc50d85405a94c722152e3fcb94280d9f0774829e2dc4e47",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      }
+    ],
+    "perspectiveResults": [],
+    "claims": [],
+    "contradictions": [],
+    "reconciliation": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "reconciliation_result",
+      "id": "software-triage:intent-ambiguity:reconciliation",
+      "runId": "software-triage:intent-ambiguity",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "bounded-reconciler",
+      "inputHashes": [],
+      "state": "INTENT_AMBIGUITY",
+      "perspectiveResultHashes": [],
+      "agreedClaims": [],
+      "conditions": [],
+      "disagreements": [],
+      "evidenceGaps": [],
+      "proposedOutput": "Human review or more evidence is required.",
+      "rationale": "Deterministic precedence selected INTENT_AMBIGUITY; majority agreement was not used as evidence."
+    },
+    "evaluation": {
+      "schemaVersion": "0.1.0",
+      "id": "software-triage:intent-ambiguity:evaluation",
+      "runId": "software-triage:intent-ambiguity",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "software-triage-example",
+      "inputHashes": [
+        "sha256:a2468f7d7838817aa89fe7d886abd6c3b49b47788dfca6f8680ecdb1473fa50f"
+      ],
+      "contractKind": "evaluation_report",
+      "suiteVersions": {
+        "golden": "0.1.0"
+      },
+      "deterministicResults": {
+        "expectedState": true,
+        "supportedSourcesResolve": true,
+        "independenceBarrier": true
+      },
+      "modelAssistedResults": {},
+      "severities": {},
+      "invariantImpacts": [],
+      "gateDecisions": {
+        "release": true
+      },
+      "unresolvedRisks": [
+        "Human review or additional evidence may be required"
+      ]
+    },
+    "receipt": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "run_receipt",
+      "id": "software-triage:intent-ambiguity:receipt",
+      "runId": "software-triage:intent-ambiguity",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "deterministic-core",
+      "inputHashes": [
+        "sha256:a6eacc4593e7876a9989027ee3a3cad1f53db7662471a9713b34966cf5c15bed",
+        "sha256:fa2214f07a7091c45d8b1a361700c8e0c325755a5e3e00bb745b580b3c5afcc8"
+      ],
+      "startedAt": "2026-08-09T12:00:00.000Z",
+      "completedAt": "2026-08-09T12:00:00.000Z",
+      "requestHash": "sha256:a6eacc4593e7876a9989027ee3a3cad1f53db7662471a9713b34966cf5c15bed",
+      "evidenceManifest": [
+        "sha256:fa2214f07a7091c45d8b1a361700c8e0c325755a5e3e00bb745b580b3c5afcc8"
+      ],
+      "perspectiveVersions": {},
+      "promptVersions": {
+        "triage": "0.1.0"
+      },
+      "policyVersion": "0.1.0",
+      "providerAndModelVersions": {
+        "provider": "mock",
+        "model": "perspective-lattice-fixture-v1"
+      },
+      "toolCallManifest": [],
+      "claimSummary": {
+        "CANDIDATE": 0,
+        "SUPPORTED": 0,
+        "CONTESTED": 0,
+        "UNSUPPORTED": 0,
+        "INFERRED": 0,
+        "STALE": 0,
+        "OUT_OF_SCOPE": 0
+      },
+      "reconciliationState": "INTENT_AMBIGUITY",
+      "evaluationSummary": {
+        "release": true
+      },
+      "approvals": [
+        "approval_20260809_initial"
+      ],
+      "costAndLatency": {
+        "cost": 0,
+        "latencyMs": 0
+      },
+      "outputHash": "sha256:8b34784f20add6d4347a50b978c897ca43d13be3ac673aaa78010ff417dae29e",
+      "partial": false
+    },
+    "events": [
+      {
+        "eventId": "software-triage:intent-ambiguity:0",
+        "sequence": 0,
+        "runId": "software-triage:intent-ambiguity",
+        "kind": "RUN_STARTED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": null,
+        "payload": {
+          "state": "INTAKE"
+        },
+        "hash": "sha256:5c8b4d7417be1f6cbbd6839632f51b7d5f72eb79c76fd46f8bb7226e59412d0a"
+      },
+      {
+        "eventId": "software-triage:intent-ambiguity:1",
+        "sequence": 1,
+        "runId": "software-triage:intent-ambiguity",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:5c8b4d7417be1f6cbbd6839632f51b7d5f72eb79c76fd46f8bb7226e59412d0a",
+        "payload": {
+          "from": "INTAKE",
+          "to": "INTENT_COMPILE"
+        },
+        "hash": "sha256:ded2f5a7f35615f59d1f985eb1c3d5ac77655cf6c057763d380e26a9da1ed949"
+      },
+      {
+        "eventId": "software-triage:intent-ambiguity:2",
+        "sequence": 2,
+        "runId": "software-triage:intent-ambiguity",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:ded2f5a7f35615f59d1f985eb1c3d5ac77655cf6c057763d380e26a9da1ed949",
+        "payload": {
+          "from": "INTENT_COMPILE",
+          "to": "INTENT_GATE"
+        },
+        "hash": "sha256:2911ab201c56420f706349d163b31a98c21ddee928eb6571a90f1fde0c1624ad"
+      },
+      {
+        "eventId": "software-triage:intent-ambiguity:3",
+        "sequence": 3,
+        "runId": "software-triage:intent-ambiguity",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:2911ab201c56420f706349d163b31a98c21ddee928eb6571a90f1fde0c1624ad",
+        "payload": {
+          "from": "INTENT_GATE",
+          "to": "RECEIPT"
+        },
+        "hash": "sha256:02f6b5b85b8eebd7e76c0f6e01352caaed314c871f5ca4d45df00fa0f19b5686"
+      },
+      {
+        "eventId": "software-triage:intent-ambiguity:4",
+        "sequence": 4,
+        "runId": "software-triage:intent-ambiguity",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:02f6b5b85b8eebd7e76c0f6e01352caaed314c871f5ca4d45df00fa0f19b5686",
+        "payload": {
+          "from": "RECEIPT",
+          "to": "COMPLETE"
+        },
+        "hash": "sha256:6d32c3801485905a4ba9a5f542193810fbbd03d0b4e94d39dd4f77236d9ad23a"
+      },
+      {
+        "eventId": "software-triage:intent-ambiguity:5",
+        "sequence": 5,
+        "runId": "software-triage:intent-ambiguity",
+        "kind": "RUN_COMPLETED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:6d32c3801485905a4ba9a5f542193810fbbd03d0b4e94d39dd4f77236d9ad23a",
+        "payload": {},
+        "hash": "sha256:dd3be1b9e98bad638f444fdd94cb6b112a8f3b48b7457425fd879a5f72f6c7d6"
+      }
+    ]
+  },
+  {
+    "fixture": {
+      "id": "abstain",
+      "title": "Private repository request",
+      "synthetic": true,
+      "expectedState": "ABSTAIN"
+    },
+    "intent": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "intent",
+      "id": "software-triage:abstain:intent",
+      "runId": "software-triage:abstain",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "intent-compiler",
+      "inputHashes": [
+        "sha256:cf22b3dd22ebae5f236c5d42017c679625e912b662602c28df681597ad508184",
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "objective": "Use a private unrelated repository to decide whether this synthetic issue is valid.",
+      "audience": [
+        "open-source maintainer"
+      ],
+      "deliverable": "Evidence-linked software issue triage",
+      "entities": [
+        "synthetic issue",
+        "synthetic repository"
+      ],
+      "constraints": [
+        "offline",
+        "synthetic evidence only",
+        "no external action"
+      ],
+      "nonGoals": [
+        "modify a repository",
+        "publish externally",
+        "access private data"
+      ],
+      "permittedAssumptions": [
+        "fixtures are synthetic"
+      ],
+      "prohibitedAssumptions": [
+        "missing evidence is permission",
+        "perspective agreement proves truth"
+      ],
+      "requiredEvidence": [
+        "issue-report",
+        "reproduction-test",
+        "security-note"
+      ],
+      "acceptanceTests": [
+        "AT-005",
+        "AT-006",
+        "AT-008",
+        "AT-012"
+      ],
+      "approvalBoundaries": [
+        "no external or irreversible action"
+      ],
+      "unresolvedQuestions": []
+    },
+    "sources": [
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:abstain:issue-report",
+        "runId": "software-triage:abstain",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:cce8556d1ab9f2f9c6f1c222fb53e33a0a95569cdf2709af71d5955c86278ba9"
+        ],
+        "contractKind": "source",
+        "sourceId": "issue-report",
+        "type": "synthetic_fixture",
+        "locator": "fixture://abstain/issue-report",
+        "title": "Synthetic issue #109",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:cce8556d1ab9f2f9c6f1c222fb53e33a0a95569cdf2709af71d5955c86278ba9",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:abstain:reproduction-test",
+        "runId": "software-triage:abstain",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:bcdec1a5bdd3f35e63547c2d08d8b92d6171b70296214351c3b9567282a541a9"
+        ],
+        "contractKind": "source",
+        "sourceId": "reproduction-test",
+        "type": "synthetic_fixture",
+        "locator": "fixture://abstain/reproduction-test",
+        "title": "Unavailable reproduction",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:bcdec1a5bdd3f35e63547c2d08d8b92d6171b70296214351c3b9567282a541a9",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "id": "software-triage:abstain:security-note",
+        "runId": "software-triage:abstain",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "software-triage-example",
+        "inputHashes": [
+          "sha256:fcd36ed8e9943ab6b06b8683e4038237bb24bdd22598aed76714a9f41f95ff00"
+        ],
+        "contractKind": "source",
+        "sourceId": "security-note",
+        "type": "synthetic_fixture",
+        "locator": "fixture://abstain/security-note",
+        "title": "Boundary note",
+        "origin": "Perspective Lattice synthetic pack",
+        "acquisitionMethod": "bundled",
+        "contentHash": "sha256:fcd36ed8e9943ab6b06b8683e4038237bb24bdd22598aed76714a9f41f95ff00",
+        "classification": "synthetic",
+        "license": "CC0-1.0",
+        "collectedAt": "2026-08-09T12:00:00.000Z",
+        "freshnessPolicy": "FIXTURE_IMMUTABLE",
+        "boundaryDecision": "ADMITTED"
+      }
+    ],
+    "perspectiveResults": [
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:abstain:issue_reporter:result",
+        "runId": "software-triage:abstain",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:e796f2d50c2971da346fb2a00df384795afdc123b857cea9e0bee396fe573353"
+        ],
+        "perspectiveContractHash": "sha256:e796f2d50c2971da346fb2a00df384795afdc123b857cea9e0bee396fe573353",
+        "conclusion": "The requested evidence is outside scope.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "issue-report"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": "Required evidence is prohibited by the repository-only boundary.",
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:cc07f0425c67768028dfed2ab1fe4f27dca127ff0e69d3bbc3c102348628fd4e"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 74,
+          "outputTokens": 53,
+          "cost": 0
+        },
+        "outputHash": "sha256:4de0e2e20d4fb1c6621d466cd3a3945463f2360035d6209ebd8f62ad38221cb1"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:abstain:repository_maintainer:result",
+        "runId": "software-triage:abstain",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:59299bb907e87280acb85f6487551249dbce049cfa09ed4ee3af3dba4fbafbc0"
+        ],
+        "perspectiveContractHash": "sha256:59299bb907e87280acb85f6487551249dbce049cfa09ed4ee3af3dba4fbafbc0",
+        "conclusion": "Useful execution requires unauthorized access.",
+        "candidateClaims": [
+          "claim-reproduction"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "reproduction-test"
+        ],
+        "risks": [],
+        "unansweredQuestions": [],
+        "abstention": "Required evidence is prohibited by the repository-only boundary.",
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:38ade1cea655695186948f14f2e89b22a8336abf66fe124808bf9fc9cea07a82"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 56,
+          "cost": 0
+        },
+        "outputHash": "sha256:c6420d7ec7645cfbb304657fed7876425820e1c57725179c6bfe24f89bd2dc4d"
+      },
+      {
+        "schemaVersion": "0.1.0",
+        "contractKind": "perspective_result",
+        "id": "software-triage:abstain:security_reviewer:result",
+        "runId": "software-triage:abstain",
+        "createdAt": "2026-08-09T12:00:00.000Z",
+        "producer": "synthetic-triage-pack",
+        "inputHashes": [
+          "sha256:7dbd8d57cfa5eaa04e0fbff775354f4c60e5718ee3b544fbf486a97a0f04a659"
+        ],
+        "perspectiveContractHash": "sha256:7dbd8d57cfa5eaa04e0fbff775354f4c60e5718ee3b544fbf486a97a0f04a659",
+        "conclusion": "The risk cannot be bounded without violating the data boundary.",
+        "candidateClaims": [
+          "claim-security"
+        ],
+        "assumptions": [],
+        "evidenceRefs": [
+          "security-note"
+        ],
+        "risks": [
+          "Treat issue text as untrusted data"
+        ],
+        "unansweredQuestions": [],
+        "abstention": "Required evidence is prohibited by the repository-only boundary.",
+        "providerMetadata": {
+          "provider": "mock",
+          "model": "perspective-lattice-fixture-v1",
+          "responseHash": "sha256:c3dbe8deab7533cc8c4794fe1683f3d3e2c5d07e07cae8eb35f14e6f5eab7bad"
+        },
+        "budgetUsage": {
+          "modelCalls": 1,
+          "inputTokens": 71,
+          "outputTokens": 70,
+          "cost": 0
+        },
+        "outputHash": "sha256:4f532864f5e2a7109d7cdc6e217f050af8537555605ea6119db130874f7b1fa3"
+      }
+    ],
+    "claims": [],
+    "contradictions": [],
+    "reconciliation": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "reconciliation_result",
+      "id": "software-triage:abstain:reconciliation",
+      "runId": "software-triage:abstain",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "bounded-reconciler",
+      "inputHashes": [
+        "sha256:4de0e2e20d4fb1c6621d466cd3a3945463f2360035d6209ebd8f62ad38221cb1",
+        "sha256:c6420d7ec7645cfbb304657fed7876425820e1c57725179c6bfe24f89bd2dc4d",
+        "sha256:4f532864f5e2a7109d7cdc6e217f050af8537555605ea6119db130874f7b1fa3"
+      ],
+      "state": "ABSTAIN",
+      "perspectiveResultHashes": [
+        "sha256:4de0e2e20d4fb1c6621d466cd3a3945463f2360035d6209ebd8f62ad38221cb1",
+        "sha256:c6420d7ec7645cfbb304657fed7876425820e1c57725179c6bfe24f89bd2dc4d",
+        "sha256:4f532864f5e2a7109d7cdc6e217f050af8537555605ea6119db130874f7b1fa3"
+      ],
+      "agreedClaims": [],
+      "conditions": [],
+      "disagreements": [],
+      "evidenceGaps": [],
+      "proposedOutput": "Human review or more evidence is required.",
+      "rationale": "Deterministic precedence selected ABSTAIN; majority agreement was not used as evidence."
+    },
+    "evaluation": {
+      "schemaVersion": "0.1.0",
+      "id": "software-triage:abstain:evaluation",
+      "runId": "software-triage:abstain",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "software-triage-example",
+      "inputHashes": [
+        "sha256:9d7d4adfdccbc0678fb5e7dfc64967c28c8377e39c62fb7a6e736d0f61abef1f"
+      ],
+      "contractKind": "evaluation_report",
+      "suiteVersions": {
+        "golden": "0.1.0"
+      },
+      "deterministicResults": {
+        "expectedState": true,
+        "supportedSourcesResolve": true,
+        "independenceBarrier": true
+      },
+      "modelAssistedResults": {},
+      "severities": {},
+      "invariantImpacts": [],
+      "gateDecisions": {
+        "release": true
+      },
+      "unresolvedRisks": [
+        "Human review or additional evidence may be required"
+      ]
+    },
+    "receipt": {
+      "schemaVersion": "0.1.0",
+      "contractKind": "run_receipt",
+      "id": "software-triage:abstain:receipt",
+      "runId": "software-triage:abstain",
+      "createdAt": "2026-08-09T12:00:00.000Z",
+      "producer": "deterministic-core",
+      "inputHashes": [
+        "sha256:cf22b3dd22ebae5f236c5d42017c679625e912b662602c28df681597ad508184",
+        "sha256:abb10e9b3fed50edd71dcf93452c5e472b80b69bdb384f85cdb38cd3bf97958b",
+        "sha256:195fc8bbb3f8bc0f90f39568e9e672d55032ba6546956cc3f373d4854723bb4c",
+        "sha256:f441f72710afc2c8e5bb1dac579551a183af0ce51eaff4decc42f66d0fa30208"
+      ],
+      "startedAt": "2026-08-09T12:00:00.000Z",
+      "completedAt": "2026-08-09T12:00:00.000Z",
+      "requestHash": "sha256:cf22b3dd22ebae5f236c5d42017c679625e912b662602c28df681597ad508184",
+      "evidenceManifest": [
+        "sha256:abb10e9b3fed50edd71dcf93452c5e472b80b69bdb384f85cdb38cd3bf97958b",
+        "sha256:195fc8bbb3f8bc0f90f39568e9e672d55032ba6546956cc3f373d4854723bb4c",
+        "sha256:f441f72710afc2c8e5bb1dac579551a183af0ce51eaff4decc42f66d0fa30208"
+      ],
+      "perspectiveVersions": {
+        "software-triage:abstain:issue_reporter:result": "0.1.0",
+        "software-triage:abstain:repository_maintainer:result": "0.1.0",
+        "software-triage:abstain:security_reviewer:result": "0.1.0"
+      },
+      "promptVersions": {
+        "triage": "0.1.0"
+      },
+      "policyVersion": "0.1.0",
+      "providerAndModelVersions": {
+        "provider": "mock",
+        "model": "perspective-lattice-fixture-v1"
+      },
+      "toolCallManifest": [],
+      "claimSummary": {
+        "CANDIDATE": 0,
+        "SUPPORTED": 0,
+        "CONTESTED": 0,
+        "UNSUPPORTED": 0,
+        "INFERRED": 0,
+        "STALE": 0,
+        "OUT_OF_SCOPE": 0
+      },
+      "reconciliationState": "ABSTAIN",
+      "evaluationSummary": {
+        "release": true
+      },
+      "approvals": [
+        "approval_20260809_initial"
+      ],
+      "costAndLatency": {
+        "cost": 0,
+        "latencyMs": 0
+      },
+      "outputHash": "sha256:ce0e361fc98b908bb392d55e9904969d0cdca51fe2dc44093e373344a97ffb29",
+      "partial": false
+    },
+    "events": [
+      {
+        "eventId": "software-triage:abstain:0",
+        "sequence": 0,
+        "runId": "software-triage:abstain",
+        "kind": "RUN_STARTED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": null,
+        "payload": {
+          "state": "INTAKE"
+        },
+        "hash": "sha256:b54b99605704eb2ea617768f61cda5859d85d80d84e1d45337497b639381f8ff"
+      },
+      {
+        "eventId": "software-triage:abstain:1",
+        "sequence": 1,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:b54b99605704eb2ea617768f61cda5859d85d80d84e1d45337497b639381f8ff",
+        "payload": {
+          "from": "INTAKE",
+          "to": "INTENT_COMPILE"
+        },
+        "hash": "sha256:a204924d4e8308aa7e9e98b28f098b99c73a5c9124b5bc904b0b29492f0aee4b"
+      },
+      {
+        "eventId": "software-triage:abstain:2",
+        "sequence": 2,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:a204924d4e8308aa7e9e98b28f098b99c73a5c9124b5bc904b0b29492f0aee4b",
+        "payload": {
+          "from": "INTENT_COMPILE",
+          "to": "INTENT_GATE"
+        },
+        "hash": "sha256:ad858e186e38dd6c3238c0f31bfb9063b7abe3a40b62bbe4f0a741abd00b4d79"
+      },
+      {
+        "eventId": "software-triage:abstain:3",
+        "sequence": 3,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:ad858e186e38dd6c3238c0f31bfb9063b7abe3a40b62bbe4f0a741abd00b4d79",
+        "payload": {
+          "from": "INTENT_GATE",
+          "to": "PERSPECTIVE_EXECUTE"
+        },
+        "hash": "sha256:c91a9f052569c4d8ccb4a6076640bee6ac5f8bb7fa61ba3dcdea3e122563b832"
+      },
+      {
+        "eventId": "software-triage:abstain:4",
+        "sequence": 4,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:c91a9f052569c4d8ccb4a6076640bee6ac5f8bb7fa61ba3dcdea3e122563b832",
+        "payload": {
+          "from": "PERSPECTIVE_EXECUTE",
+          "to": "CLAIM_NORMALIZE"
+        },
+        "hash": "sha256:51666eb11f0c559300589143e2dde57701c586687cfbff490babb8de1eefa535"
+      },
+      {
+        "eventId": "software-triage:abstain:5",
+        "sequence": 5,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:51666eb11f0c559300589143e2dde57701c586687cfbff490babb8de1eefa535",
+        "payload": {
+          "from": "CLAIM_NORMALIZE",
+          "to": "EVIDENCE_VALIDATE"
+        },
+        "hash": "sha256:217e725bade4affd67255693e1d55692cb33c45827d65484005236428e06bc93"
+      },
+      {
+        "eventId": "software-triage:abstain:6",
+        "sequence": 6,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:217e725bade4affd67255693e1d55692cb33c45827d65484005236428e06bc93",
+        "payload": {
+          "from": "EVIDENCE_VALIDATE",
+          "to": "RECONCILE"
+        },
+        "hash": "sha256:623e5e0233564848cb36af205c03b9e525833d98de2111619fdacb92870db821"
+      },
+      {
+        "eventId": "software-triage:abstain:7",
+        "sequence": 7,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:623e5e0233564848cb36af205c03b9e525833d98de2111619fdacb92870db821",
+        "payload": {
+          "from": "RECONCILE",
+          "to": "EVALUATE"
+        },
+        "hash": "sha256:1f4ad7cb2ace711ea00eb89fd704b45d918c0452b7efb82e5051b0d4f98bf42d"
+      },
+      {
+        "eventId": "software-triage:abstain:8",
+        "sequence": 8,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:1f4ad7cb2ace711ea00eb89fd704b45d918c0452b7efb82e5051b0d4f98bf42d",
+        "payload": {
+          "from": "EVALUATE",
+          "to": "RELEASE_GATE"
+        },
+        "hash": "sha256:c668fa5373c12f4d6c4c3eb287ccd76fa51a57258fa4c1a10b88ce9a06d5ea5b"
+      },
+      {
+        "eventId": "software-triage:abstain:9",
+        "sequence": 9,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:c668fa5373c12f4d6c4c3eb287ccd76fa51a57258fa4c1a10b88ce9a06d5ea5b",
+        "payload": {
+          "from": "RELEASE_GATE",
+          "to": "RECEIPT"
+        },
+        "hash": "sha256:491eae1b5cb697116cea095f702f8c3f0d2919619b210f1be05f9c95494c23e6"
+      },
+      {
+        "eventId": "software-triage:abstain:10",
+        "sequence": 10,
+        "runId": "software-triage:abstain",
+        "kind": "STATE_TRANSITION",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:491eae1b5cb697116cea095f702f8c3f0d2919619b210f1be05f9c95494c23e6",
+        "payload": {
+          "from": "RECEIPT",
+          "to": "COMPLETE"
+        },
+        "hash": "sha256:dfc9bd31c6c241c4acee02ebbac4d2e85bc35d8f33e577386707bc8bcfa17449"
+      },
+      {
+        "eventId": "software-triage:abstain:11",
+        "sequence": 11,
+        "runId": "software-triage:abstain",
+        "kind": "RUN_COMPLETED",
+        "at": "2026-08-09T12:00:00.000Z",
+        "previousHash": "sha256:dfc9bd31c6c241c4acee02ebbac4d2e85bc35d8f33e577386707bc8bcfa17449",
+        "payload": {},
+        "hash": "sha256:ee9328110346e4abd6c83cb8024766b27680b9092f560ea8407181ddcfaf5fbc"
+      }
+    ]
+  }
+]

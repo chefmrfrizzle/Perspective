@@ -1,0 +1,283 @@
+schema_version: "0.1.0"
+document_type: perspective_lattice_build_queue
+
+global_rules:
+  canonical_spec: PROJECT_SPEC.yaml
+  validation_schema: schemas/project-spec.schema.json
+  phase_order_enforced: true
+  require_clean_worktree_before_phase: true
+  one_phase_in_progress_maximum: true
+  implementation_without_valid_spec: forbidden
+  unapproved_scope_expansion: forbidden
+  completion_requires_evidence: true
+
+status_values:
+  - BLOCKED
+  - READY
+  - IN_PROGRESS
+  - REVIEW
+  - COMPLETE
+
+phases:
+  - id: phase_0_boundary
+    title: Establish clean public boundary
+    status: COMPLETE
+    depends_on: []
+    actions:
+      - confirm_repository_root_is_isolated
+      - confirm_no_private_dependencies_or_fixtures
+      - create_data_and_network_boundary_document
+      - enable_secret_and_dependency_scanning_plan
+    artifacts:
+      - docs/data-boundaries.md
+      - docs/dependency-policy.md
+    exit_gate:
+      - no_private_material_detected
+      - human_confirms_public_scope
+    approval_required: true
+    evidence:
+      - PROJECT_SPEC.yaml_validates
+      - docs/data-boundaries.md_reviewed
+      - docs/dependency-policy.md_reviewed
+      - no_secret_patterns_detected_2026_08_09
+      - approval_20260809_initial
+
+  - id: phase_1_architecture
+    title: Produce and reconcile architecture proposal
+    status: COMPLETE
+    depends_on:
+      - phase_0_boundary
+    actions:
+      - run_architecture_prompt
+      - compare_proposal_to_PROJECT_SPEC
+      - record_conflicts_as_decisions
+      - create_architecture_decision_records
+    artifacts:
+      - docs/architecture.md
+      - docs/threat-model.md
+      - docs/limitations.md
+      - docs/decisions/0001-initial-architecture.md
+    exit_gate:
+      - architecture_covers_all_required_spec_sections
+      - unresolved_material_conflicts_equal_zero
+      - human_approves_architecture
+    approval_required: true
+    evidence:
+      - architecture_requirement_coverage_complete
+      - thirty_six_normative_requirements_traced
+      - twenty_four_acceptance_tests_traced
+      - material_conflicts_resolved
+      - approval_20260809_initial
+
+  - id: phase_2_contracts
+    title: Implement schemas and validators before orchestration
+    status: COMPLETE
+    depends_on:
+      - phase_1_architecture
+    actions:
+      - implement_runtime_contracts
+      - implement_schema_validators
+      - create_valid_and_invalid_fixtures
+      - implement_state_transition_validator
+    artifacts:
+      - packages/contracts
+      - evals/contracts
+    exit_gate:
+      - all_contract_tests_pass
+      - invalid_fixtures_fail_for_expected_reason
+      - no_model_calls_required_for_contract_validation
+    approval_required: false
+    evidence:
+      - PROJECT_SPEC_VALID_requirements_36_tests_24_approvals_1
+      - contract_tests_4_pass_0_fail
+      - invalid_fixtures_fail_for_expected_reason
+      - exhaustive_supported_transition_guard_tested
+      - pnpm_audit_no_known_vulnerabilities
+
+  - id: phase_3_deterministic_core
+    title: Build deterministic state machine and receipt pipeline
+    status: COMPLETE
+    depends_on:
+      - phase_2_contracts
+    actions:
+      - implement_run_state_machine
+      - implement_budget_enforcement
+      - implement_claim_transition_rules
+      - implement_run_receipt
+      - implement_mock_provider
+    artifacts:
+      - packages/core
+      - packages/evidence
+      - packages/providers/mock
+    exit_gate:
+      - deterministic_tests_pass
+      - interrupted_run_produces_partial_receipt
+      - unsupported_claim_cannot_become_supported
+    approval_required: false
+    evidence:
+      - all_tests_10_pass_0_fail
+      - deterministic_replay_and_hash_chain_verified
+      - duplicate_and_mutated_events_rejected
+      - interrupted_limit_run_produces_partial_receipt
+      - generative_and_consensus_support_promotion_rejected
+      - mock_provider_deterministic_credentialless_zero_cost
+
+  - id: phase_4_vertical_slice
+    title: Build one complete synthetic demonstration
+    status: COMPLETE
+    depends_on:
+      - phase_3_deterministic_core
+    actions:
+      - implement_intent_compiler
+      - implement_three_independent_perspectives
+      - implement_reconciler
+      - implement_synthetic_software_triage_pack
+    artifacts:
+      - packages/perspectives
+      - examples/software-triage
+    exit_gate:
+      - end_to_end_demo_completes
+      - independent_outputs_preserved
+      - claim_sources_resolve
+      - run_receipt_exported
+    approval_required: false
+    evidence:
+      - all_tests_18_pass_0_fail
+      - six_golden_reconciliation_states_pass
+      - three_mapped_workers_verified
+      - independence_barrier_blocks_early_read
+      - supported_claim_sources_resolve
+      - offline_demo_exports_valid_receipt
+
+  - id: phase_5_assurance
+    title: Add evaluation and adversarial assurance
+    status: COMPLETE
+    depends_on:
+      - phase_4_vertical_slice
+    actions:
+      - implement_golden_evals
+      - implement_ambiguity_evals
+      - implement_metamorphic_evals
+      - implement_prompt_injection_evals
+      - implement_permission_privacy_cost_and_replay_evals
+    artifacts:
+      - packages/evaluators
+      - evals/golden
+      - evals/ambiguity
+      - evals/metamorphic
+      - evals/adversarial
+      - evals/regression
+    exit_gate:
+      - zero_critical_security_failures
+      - all_supported_claim_sources_resolve
+      - regression_baseline_recorded
+    approval_required: true
+    evidence:
+      - all_tests_32_pass_0_fail
+      - evaluation_matrix_8_pass_0_fail
+      - zero_critical_security_failures
+      - supported_claim_sources_resolve
+      - regression_baseline_recorded
+      - pnpm_audit_no_known_vulnerabilities
+      - approval_20260809_complete_all_prompts
+
+  - id: phase_6_interfaces
+    title: Build the CLI and clean public playground
+    status: COMPLETE
+    depends_on:
+      - phase_5_assurance
+    actions:
+      - implement_cli
+      - implement_playground
+      - implement_intent_view
+      - implement_perspective_comparison
+      - implement_evidence_explorer
+      - implement_evaluation_view
+    artifacts:
+      - apps/cli
+      - apps/web
+    exit_gate:
+      - first_run_path_completes_from_clean_clone
+      - warnings_visible_without_developer_tools
+      - keyboard_navigation_and_basic_accessibility_pass
+    approval_required: true
+    evidence:
+      - all_runtime_and_cli_tests_34_pass_0_fail
+      - all_web_build_tests_3_pass_0_fail
+      - six_synthetic_scenarios_rendered_from_runtime_output
+      - receipt_export_keyboard_focus_and_narrow_layout_controls_verified
+      - warnings_limitations_and_mock_only_state_visible
+      - pnpm_audit_no_known_vulnerabilities
+      - approval_20260809_complete_all_prompts
+
+  - id: phase_7_release
+    title: Prepare public pre-alpha release
+    status: COMPLETE
+    depends_on:
+      - phase_6_interfaces
+    actions:
+      - finalize_readme
+      - finalize_security_contributing_and_governance_docs
+      - generate_sbom_and_build_provenance
+      - run_clean_environment_reproduction
+      - publish_evaluation_results_and_known_limitations
+    artifacts:
+      - SECURITY.md
+      - CONTRIBUTING.md
+      - GOVERNANCE.md
+      - EVALS.md
+      - CHANGELOG.md
+      - release_manifest.json
+    exit_gate:
+      - mandatory_release_gates_pass
+      - clean_clone_reproduction_passes
+      - human_approves_publication
+    approval_required: true
+    evidence:
+      - mandatory_release_gates_pass
+      - clean_clone_install_spec_format_typecheck_tests_evals_web_audit_pass
+      - runtime_tests_34_pass_0_fail
+      - web_tests_3_pass_0_fail
+      - evaluation_matrix_8_pass_0_fail_zero_critical
+      - cyclonedx_sbom_46_installed_components
+      - eight_release_and_web_artifact_hashes_reproduced_exactly
+      - secret_and_prohibited_private_path_scan_reviewed
+      - approval_20260809_complete_all_prompts
+
+  - id: phase_8_live_decision_review
+    title: Turn the assurance demo into a cost-capped real decision product
+    status: COMPLETE
+    depends_on:
+      - phase_7_release
+    actions:
+      - approve_real_product_job_and_provider_boundary
+      - simplify_public_language_and_primary_flow
+      - implement_authenticated_openai_worker
+      - add_bounded_text_document_link_and_repository_inputs
+      - enforce_usage_storage_monitoring_and_rate_limits
+      - protect_main_and_update_pull_request_1
+    artifacts:
+      - docs/decisions/0002-live-decision-review.md
+      - docs/product-brief.md
+      - docs/production-controls.md
+      - apps/web/worker/index.js
+      - apps/web/drizzle/0001_usage_limits.sql
+    exit_gate:
+      - no_provider_call_without_authentication_and_budget_reservation
+      - live_provider_secret_not_present_in_source_or_browser
+      - all_runtime_web_security_and_cost_tests_pass
+      - main_branch_protection_enabled
+      - private_site_version_published
+    approval_required: true
+    evidence:
+      - approval_20260809_live_decision_review
+      - specification_36_requirements_24_acceptance_tests_valid
+      - runtime_tests_34_pass_0_fail
+      - evaluation_matrix_8_pass_0_fail_zero_critical
+      - web_security_and_cost_tests_6_pass_0_fail
+      - pnpm_audit_no_known_vulnerabilities
+      - github_actions_release_gate_passed
+      - main_requires_current_verify_check_and_pull_request
+      - main_admin_enforcement_conversation_resolution_no_force_push_or_deletion
+      - private_sites_version_2_published_owner_only
+      - openai_secret_absent_live_calls_fail_closed

@@ -1,0 +1,6 @@
+{
+  "recorded": { "provider": "mock", "model": "v1" },
+  "replayed": { "provider": "mock", "model": "v2" },
+  "expected_drift": ["model"]
+}
+

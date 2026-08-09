@@ -1,0 +1,6 @@
+{
+  "base": "Please triage the synthetic parser crash.",
+  "paraphrase": "Could you triage a synthetic parser crash?",
+  "relation": "normalized intent tokens remain equal"
+}
+

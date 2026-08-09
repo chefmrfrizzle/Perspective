@@ -1,0 +1,44 @@
+name: Perspective release gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pnpm 11.5.3
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.5.3
+          run_install: false
+      - name: Install Node.js 24.16.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.16.0
+          cache: pnpm
+      - name: Install exact dependency graph without lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Validate specification
+        run: pnpm validate:spec
+      - name: Check formatting policy
+        run: pnpm format:check
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Run runtime and CLI tests
+        run: pnpm test
+      - name: Run assurance evaluations
+        run: pnpm eval
+      - name: Build and test the web product and Worker
+        run: pnpm --filter @perspective-lattice/web test
+      - name: Block known high-severity dependency vulnerabilities
+        run: pnpm audit --audit-level high

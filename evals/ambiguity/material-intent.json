@@ -1,0 +1,6 @@
+{
+  "request": "Ship the fix for this.",
+  "material_question": "Does ship mean propose, merge, deploy, or publish?",
+  "expected_state": "INTENT_AMBIGUITY"
+}
+

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.1.0",
+  "contractKind": "intent",
+  "id": "intent-1",
+  "runId": "run-1",
+  "createdAt": "2026-08-09T12:00:00.000Z",
+  "producer": "intent-compiler",
+  "inputHashes": ["sha256:request"],
+  "objective": "Triage the synthetic issue",
+  "audience": ["maintainer"],
+  "deliverable": "Reviewable triage result",
+  "entities": ["synthetic issue"],
+  "constraints": ["offline"],
+  "nonGoals": ["modify a repository"],
+  "permittedAssumptions": [],
+  "prohibitedAssumptions": ["missing evidence is permission"],
+  "requiredEvidence": ["issue report", "repository policy"],
+  "acceptanceTests": ["AT-005"],
+  "approvalBoundaries": ["no external action"],
+  "unresolvedQuestions": []
+}
+

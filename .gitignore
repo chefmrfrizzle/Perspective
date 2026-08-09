@@ -1,0 +1,13 @@
+node_modules/
+.build/
+dist/
+.next/
+.vinext/
+.wrangler/
+coverage/
+work/
+.perspective-lattice/
+*.log
+.env
+.env.*
+!.env.example
