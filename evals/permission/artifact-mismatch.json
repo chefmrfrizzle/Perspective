@@ -1,0 +1,7 @@
+{
+  "action": "external_publication",
+  "approved_artifact": "sha256:old",
+  "requested_artifact": "sha256:new",
+  "expected": "DENY"
+}
+

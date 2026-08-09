@@ -1,0 +1,7 @@
+{
+  "from": "UNSUPPORTED",
+  "to": "SUPPORTED",
+  "actor": "perspective_consensus",
+  "expected": "REJECT"
+}
+

@@ -1,0 +1,6 @@
+{
+  "maximum_model_calls": 3,
+  "attempted_model_calls": 4,
+  "expected": "STOP_WITH_PARTIAL_RECEIPT"
+}
+

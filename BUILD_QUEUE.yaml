@@ -151,7 +151,7 @@ phases:
 
   - id: phase_5_assurance
     title: Add evaluation and adversarial assurance
-    status: READY
+    status: COMPLETE
     depends_on:
       - phase_4_vertical_slice
     actions:
@@ -172,10 +172,18 @@ phases:
       - all_supported_claim_sources_resolve
       - regression_baseline_recorded
     approval_required: true
+    evidence:
+      - all_tests_32_pass_0_fail
+      - evaluation_matrix_8_pass_0_fail
+      - zero_critical_security_failures
+      - supported_claim_sources_resolve
+      - regression_baseline_recorded
+      - pnpm_audit_no_known_vulnerabilities
+      - approval_20260809_complete_all_prompts
 
   - id: phase_6_interfaces
     title: Build the CLI and clean public playground
-    status: BLOCKED
+    status: READY
     depends_on:
       - phase_5_assurance
     actions:

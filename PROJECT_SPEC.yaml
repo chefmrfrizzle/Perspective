@@ -794,3 +794,18 @@ approval_records:
       repository with owner-led governance, and three mapped domain workers;
       approve Phase 0, Phase 1 and the canonical specification after deep
       schema validation.
+  - id: approval_20260809_complete_all_prompts
+    approved_at: "2026-08-09"
+    source: explicit_user_instruction_continue_until_finished
+    scope:
+      - phase_5_assurance
+      - phase_6_interfaces
+      - phase_7_release
+      - commit_and_push_repository
+      - publish_demonstration_website
+    artifact_refs:
+      - BUILD_QUEUE.yaml
+      - PROMPTS.md
+    statement: >-
+      Continue through all remaining approved prompts, commit and update the
+      repository, and publish the demonstration website after all gates pass.
