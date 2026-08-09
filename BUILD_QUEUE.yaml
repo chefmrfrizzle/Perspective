@@ -240,6 +240,6 @@ phases:
       - web_tests_3_pass_0_fail
       - evaluation_matrix_8_pass_0_fail_zero_critical
       - cyclonedx_sbom_46_installed_components
-      - seven_release_and_web_artifact_hashes_reproduced_exactly
+      - eight_release_and_web_artifact_hashes_reproduced_exactly
       - secret_and_prohibited_private_path_scan_reviewed
       - approval_20260809_complete_all_prompts

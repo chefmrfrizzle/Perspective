@@ -31,7 +31,7 @@ Version 0.1 is complete only because each required item below has durable eviden
 - [x] Repository/symlink escape, embedded instruction, memory poisoning, approval replay, secret canary, and provider drift cases fail closed with zero critical failures (`AT-002` through `AT-004`, `AT-010`, `AT-019`).
 - [x] Exact package/runtime versions, a frozen lockfile, direct dependency admission records, installed dependency license inventory, high-threshold audit, and install-without-scripts evidence exist (`AT-016`).
 - [x] CycloneDX SBOM, local unsigned SLSA-shaped provenance, manifest, sample receipt, and artifact hashes reconcile (`AT-017`).
-- [x] A fresh local clone reproduced install, spec validation, formatting, typecheck, 34 tests, 8 evaluations, 3 web tests, audit, web build, and all seven compared artifact hashes (`AT-023`).
+- [x] A fresh local clone reproduced install, spec validation, formatting, typecheck, 34 tests, 8 evaluations, 3 web tests, audit, web build, and all eight compared release/web artifact hashes (`AT-023`).
 - [x] README, security, contribution, governance, evaluation, changelog, limitation, decision, rollback, and release documents match actual version 0.1 behavior.
 - [x] Documentation and interfaces make no zero-hallucination, guaranteed-correctness, or safety-critical-suitability claim (`AT-024`).
 - [x] `approval_20260809_complete_all_prompts` authorizes the exact remaining phase, repository update, and demonstration publication.
