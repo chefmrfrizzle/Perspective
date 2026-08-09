@@ -40,10 +40,10 @@ The initial repository audit on 2026-08-09 examined only files copied or cloned 
 
 ## Network policy
 
-- Deny outbound and inbound network access by default for builds, tests, the mock-provider path, fixtures, and document processing.
+- Deny outbound and inbound network access by default for builds, tests, the mock-provider path, fixtures, and local document decoding.
 - A network exception requires an exact scheme/host/port/purpose allowlist, a bounded duration and budget, an approval identifier, and receipt logging.
 - Redirects, DNS rebinding, link-local and private-address targets, credential forwarding, and arbitrary URL fetches remain denied.
-- The v0.1 clean-clone demo MUST run with the mock provider and no network after dependency acquisition. Real model-provider support is deferred beyond v0.1 and requires a new approval.
+- The v0.1 clean-clone demo MUST run with the mock provider and no network after dependency acquisition. ADR 0002 permits the authenticated product Worker to call only `api.openai.com` and exact approved public-source hosts; all other network access remains denied.
 
 ## Secret and private-data controls
 

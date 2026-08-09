@@ -65,7 +65,7 @@ const sbom = {
   version: 1,
   metadata: {
     timestamp: generatedAt,
-    component: { type: "application", name: "perspective-lattice", version: "0.1.0-pre.1", "bom-ref": "pkg:github/chefmrfrizzle/Perspective@0.1.0-pre.1" },
+    component: { type: "application", name: "perspective-lattice", version: "0.2.0-pre.1", "bom-ref": "pkg:github/chefmrfrizzle/Perspective@0.2.0-pre.1" },
     tools: { components: [{ type: "application", name: "perspective-release-generator", version: "0.1.0" }] },
   },
   components: dependencies.map((dependency) => ({
@@ -94,6 +94,7 @@ const artifacts = [
   "release/dependency-inventory.json",
   "release/sbom.cdx.json",
   "release/sample-run-receipt.json",
+  "apps/web/drizzle/0001_usage_limits.sql",
   "apps/web/dist/.openai/hosting.json",
   "apps/web/dist/client/index.html",
   "apps/web/dist/server/index.js",
@@ -122,12 +123,12 @@ await writeFile(new URL("build-provenance.json", releaseDir), json(provenance));
 const manifestSubjects = [...subjects, { path: "release/build-provenance.json", digest: await hashFile("release/build-provenance.json") }];
 const manifest = {
   schemaVersion: "0.1.0",
-  version: "0.1.0-pre.1",
+  version: "0.2.0-pre.1",
   status: "pre-alpha",
   generatedAt,
   source: { repository: "https://github.com/chefmrfrizzle/Perspective", commit: sourceCommit },
   environment: { node: "24.16.0", pnpm: "11.5.3", provider: "mock", installScripts: false },
-  gates: { specification: "pass", runtimeTests: { passed: 34, failed: 0 }, webTests: { passed: 3, failed: 0 }, evaluationCases: { passed: 8, failed: 0, criticalFailures: 0 }, dependencyAudit: "pass" },
+  gates: { specification: "pass", runtimeTests: { passed: 34, failed: 0 }, webTests: { passed: 6, failed: 0 }, evaluationCases: { passed: 8, failed: 0, criticalFailures: 0 }, dependencyAudit: "pass" },
   artifacts: manifestSubjects,
   limitations: "docs/limitations.md",
   provenanceTrust: "unsigned-local",

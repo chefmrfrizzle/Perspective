@@ -12,9 +12,11 @@ Do not open a public issue for an unpatched vulnerability, credential, private r
 
 If private reporting is unavailable, open a public issue containing only a request for a private contact channel; omit exploit details.
 
-## Version 0.1 boundaries
+## Version 0.1 baseline and version 0.2 product boundaries
 
 - The supported demonstration uses the deterministic mock provider and synthetic fixtures only.
+- The private product requires platform authentication, server-side quota reservation, and a hosted OpenAI secret before any live provider call.
+- Live requests use the pinned cost-sensitive model, three bounded calls, `store: false`, exact source allowlists, content-free logs, and usage-only D1 counters.
 - Network access is denied by default. Evidence cannot grant tools, network, filesystem, secret, or approval capabilities.
 - Filesystem operations must remain under the resolved repository root; parent, sibling, home, and symlink escapes are rejected.
 - Protected actions require current, exact, artifact-bound approval. Stale, replayed, widened, or mismatched approvals are denied.

@@ -728,11 +728,12 @@ human_decisions_required_before_implementation:
   - id: model_provider
     question: Select the first supported model provider or a mock-only v0.1.
     status: APPROVED
-    selection: approve_mock_only_v0_1
-    approval_id: approval_20260809_initial
+    selection: approve_openai_gpt_5_mini_cost_capped_plus_mock
+    approval_id: approval_20260809_live_decision_review
     options:
       - approve_mock_only_v0_1
       - approve_named_provider_plus_mock
+      - approve_openai_gpt_5_mini_cost_capped_plus_mock
     blocks_phases: [phase_3_deterministic_core, phase_4_vertical_slice]
   - id: persistence
     question: Confirm file-based local receipts for v0.1 or select a database.
@@ -809,3 +810,24 @@ approval_records:
     statement: >-
       Continue through all remaining approved prompts, commit and update the
       repository, and publish the demonstration website after all gates pass.
+  - id: approval_20260809_live_decision_review
+    approved_at: "2026-08-09"
+    source: explicit_user_instruction_connect_real_openai_cost_capped_product
+    scope:
+      - supersede_UD-003_mock_only_product_boundary
+      - openai_responses_api_provider
+      - authenticated_live_decision_review
+      - text_document_approved_link_and_public_github_inputs
+      - usage_only_D1_storage
+      - production_monitoring_and_rate_limits
+      - protect_main_and_update_pull_request_1
+    artifact_refs:
+      - docs/decisions/0002-live-decision-review.md
+      - docs/product-brief.md
+      - docs/production-controls.md
+      - apps/web/worker/index.js
+    statement: >-
+      Approve a real OpenAI provider and production decision-review workflow,
+      with cost as the primary constraint, real bounded inputs, authentication,
+      controlled execution, usage-only storage, monitoring, rate limits, main
+      branch protection, and an update to pull request 1 before merge review.

@@ -7,7 +7,7 @@ Approval record: `approval_20260809_initial` in `PROJECT_SPEC.yaml`.
 | --- | --- | --- | --- |
 | UD-001 | Apache-2.0 | Matches the existing license and provides permissive use with an explicit patent grant | APPROVED |
 | UD-002 | pnpm 11.5.3 on Node.js 24.16.0 with one frozen lockfile | Matches the documented workspace interface and makes dependency inputs exact | APPROVED |
-| UD-003 | Mock-only v0.1 | Keeps the complete demo offline, credentialless, private, deterministic, and reproducible | APPROVED |
+| UD-003 | Mock remains the required deterministic baseline; authenticated product runs may use `gpt-5-mini-2025-08-07` through the Responses API under the limits in ADR 0002 | Adds the requested real decision-review job while keeping cost, privacy, replay, and regression controls explicit | APPROVED / SUPERSEDED BY ADR 0002 |
 | UD-004 | Ephemeral/export-only receipts | Avoids retaining user data or adding database infrastructure; users explicitly download receipts | APPROVED |
 | UD-005 | Public `chefmrfrizzle/Perspective`; owner is initial maintainer and release approver | Gives the pre-alpha an accountable owner while keeping signing deferred until custody is established | APPROVED |
 | UD-006 | Three mapped workers: issue reporter→Literal, repository maintainer→Practical, security reviewer→Adversarial | Satisfies both role sets without doubling workers, budgets, or visible results | APPROVED |

@@ -1,98 +1,203 @@
-"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useMemo, useState } from "react";
-import type { runSoftwareTriage } from "../../../examples/software-triage/src/index";
-
-export type Scenario = Awaited<ReturnType<typeof runSoftwareTriage>>;
-type View = "intent" | "perspectives" | "evidence" | "evaluation" | "receipt";
-const views: { id: View; label: string }[] = [{ id: "intent", label: "Intent" }, { id: "perspectives", label: "Perspectives" }, { id: "evidence", label: "Evidence" }, { id: "evaluation", label: "Evaluation" }, { id: "receipt", label: "Run receipt" }];
-const roleLabels: Record<string, { title: string; lens: string; number: string }> = {
-  issue_reporter: { title: "Issue reporter", lens: "Literal interpreter", number: "01" },
-  repository_maintainer: { title: "Repository maintainer", lens: "Practical operator", number: "02" },
-  security_reviewer: { title: "Security reviewer", lens: "Adversarial examiner", number: "03" },
+type SourceKind = "text" | "document" | "link" | "repository";
+type SourceInput = { id: string; kind: SourceKind; label: string; content?: string; url?: string };
+type Perspective = {
+  role: "literal" | "practical" | "risk";
+  title: string;
+  position: "support" | "conditional" | "oppose" | "insufficient";
+  summary: string;
+  recommended_action: string;
+  key_points: string[];
+  evidence_refs: string[];
+  risks: string[];
+  open_questions: string[];
+  confidence: "low" | "medium" | "high";
+};
+type ReviewResult = {
+  runId: string;
+  question: string;
+  status: "complete" | "partial";
+  reconciliation: {
+    verdict: string;
+    label: string;
+    bottomLine: string;
+    agreements: string[];
+    risks: string[];
+    openQuestions: string[];
+    nextSteps: string[];
+    sourceCount: number;
+  };
+  perspectives: Perspective[];
+  sources: Array<{ kind: SourceKind; label: string; url: string | null; charactersUsed: number }>;
+  warnings: string[];
+  receipt: {
+    model: string;
+    reviewerCalls: number;
+    successfulCalls: number;
+    usage: { inputTokens: number; outputTokens: number };
+    estimatedCostUsd: number;
+    hardRunReservationUsd: number;
+    contentStoredByPerspectiveLattice: boolean;
+    openAIResponseStorage: boolean;
+    latencyMs: number;
+  };
 };
 
-const stateLabel = (state: string) => state.toLowerCase().replaceAll("_", " ");
-const perspectiveKey = (id: string) => Object.keys(roleLabels).find((key) => id.includes(key)) ?? "issue_reporter";
+const examples = [
+  "Should we launch our new feature next week, or delay for another round of testing?",
+  "Should I accept this partnership offer based on the terms and risks I have?",
+  "Which of these two implementation plans should our small team commit to?",
+];
 
-function StateBadge({ state }: { state: string }) {
-  return <span className={`state-badge state-${state.toLowerCase().replaceAll("_", "-")}`}>{stateLabel(state)}</span>;
-}
+const positionLabels = {
+  support: "Go",
+  conditional: "Proceed carefully",
+  oppose: "Pause",
+  insufficient: "Need more information",
+};
 
-export function Playground({ scenarios }: { scenarios: Scenario[] }) {
-  const [scenarioId, setScenarioId] = useState("consensus");
-  const [view, setView] = useState<View>("intent");
-  const scenario = useMemo(() => scenarios.find((item) => item.fixture.id === scenarioId) ?? scenarios[0]!, [scenarioId, scenarios]);
+const money = (value: number) => value < 0.01 ? `<$0.01` : `$${value.toFixed(2)}`;
 
-  const downloadReceipt = () => {
-    const blob = new Blob([JSON.stringify(scenario.receipt, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob); const link = document.createElement("a");
-    link.href = url; link.download = `${scenario.fixture.id}-run-receipt.json`; link.click(); URL.revokeObjectURL(url);
+export function DecisionReview() {
+  const [question, setQuestion] = useState("");
+  const [context, setContext] = useState("");
+  const [sources, setSources] = useState<SourceInput[]>([]);
+  const [note, setNote] = useState("");
+  const [url, setUrl] = useState("");
+  const [urlKind, setUrlKind] = useState<"link" | "repository">("link");
+  const [health, setHealth] = useState<"checking" | "ready" | "setup_required">("checking");
+  const [running, setRunning] = useState(false);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<ReviewResult | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    fetch("/api/health", { credentials: "same-origin" })
+      .then((response) => response.json())
+      .then((data) => setHealth(data.status === "ready" ? "ready" : "setup_required"))
+      .catch(() => setHealth("setup_required"));
+  }, []);
+
+  const inputCharacters = useMemo(() => question.length + context.length + sources.reduce((sum, source) => sum + (source.content?.length ?? source.url?.length ?? 0), 0), [question, context, sources]);
+
+  const addNote = () => {
+    const content = note.trim();
+    if (!content) return;
+    setSources((current) => [...current, { id: crypto.randomUUID(), kind: "text", label: `Notes ${current.length + 1}`, content: content.slice(0, 12_000) }].slice(0, 6));
+    setNote("");
   };
 
-  return (
-    <main>
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Perspective Lattice home"><span className="brand-mark">PL</span><span>Perspective Lattice</span></a>
-        <div className="topbar-meta"><span className="signal"><i /> offline / mock-only</span><a href="https://github.com/chefmrfrizzle/Perspective">View source ↗</a></div>
-      </header>
+  const addUrl = () => {
+    const value = url.trim();
+    if (!value) return;
+    setSources((current) => [...current, { id: crypto.randomUUID(), kind: urlKind, label: urlKind === "repository" ? "GitHub repository README" : `Public link ${current.length + 1}`, url: value }].slice(0, 6));
+    setUrl("");
+  };
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">Evidence-oriented agent assurance</p>
-          <h1>Three lenses.<br />One evidence trail.<br /><em>No fake consensus.</em></h1>
-          <p className="lede">Perspective Lattice turns ambiguous requests into inspectable intent, independent analyses, claim-level evidence, and a receipt you can replay.</p>
-          <div className="hero-actions"><a className="primary-action" href="#playground">Explore the run</a><span>100% synthetic · zero API keys · $0.00</span></div>
-        </div>
-        <aside className="run-card" aria-label="Selected run summary">
-          <div className="run-card-head"><span>RUN / {scenario.fixture.id.toUpperCase()}</span><span className="live-dot">complete</span></div>
-          <div className="run-state"><span>Reconciliation</span><StateBadge state={scenario.reconciliation.state} /></div>
-          <dl><div><dt>Perspectives</dt><dd>{scenario.perspectiveResults.length || "stopped"}</dd></div><div><dt>Claims</dt><dd>{scenario.claims.length}</dd></div><div><dt>Sources</dt><dd>{scenario.sources.length}</dd></div><div><dt>Cost</dt><dd>$0.00</dd></div></dl>
-          <div className="rail" aria-hidden="true"><span /><span /><span /><span /><span /></div>
-          <p>{scenario.reconciliation.rationale}</p>
-        </aside>
-      </section>
+  const addFiles = async (files: FileList | null) => {
+    if (!files) return;
+    setError("");
+    const accepted: SourceInput[] = [];
+    for (const file of [...files].slice(0, 3)) {
+      const extension = file.name.split(".").pop()?.toLowerCase();
+      if (file.size > 1_000_000 || !["txt", "md", "csv", "json", "log"].includes(extension ?? "")) {
+        setError("For privacy and predictable cost, upload text, Markdown, CSV, JSON, or log files under 1 MB. Export PDFs or Word files as text first.");
+        continue;
+      }
+      accepted.push({ id: crypto.randomUUID(), kind: "document", label: file.name, content: (await file.text()).slice(0, 12_000) });
+    }
+    setSources((current) => [...current, ...accepted].slice(0, 6));
+    if (fileRef.current) fileRef.current.value = "";
+  };
 
-      <section className="scenario-strip" aria-labelledby="scenario-heading">
-        <div><p className="eyebrow">Golden scenarios</p><h2 id="scenario-heading">Change the evidence. Watch the state change.</h2></div>
-        <label>Scenario<select value={scenarioId} onChange={(event) => { setScenarioId(event.target.value); setView("intent"); }}>{scenarios.map((item) => <option key={item.fixture.id} value={item.fixture.id}>{item.fixture.title} — {stateLabel(item.fixture.expectedState)}</option>)}</select></label>
-      </section>
+  const runReview = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(""); setResult(null);
+    if (question.trim().length < 10) { setError("Tell us the decision you are trying to make in a little more detail."); return; }
+    setRunning(true);
+    try {
+      const response = await fetch("/api/review", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ question, context, sources: sources.map(({ id: _id, ...source }) => source) }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "The review stopped safely before completing.");
+      setResult(data);
+      requestAnimationFrame(() => document.getElementById("result")?.focus());
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "The review stopped safely before completing.");
+    } finally { setRunning(false); }
+  };
 
-      <section className="playground" id="playground" aria-labelledby="playground-heading">
-        <div className="playground-heading"><div><p className="eyebrow">Interactive run viewer</p><h2 id="playground-heading">{scenario.fixture.title}</h2></div><StateBadge state={scenario.reconciliation.state} /></div>
-        <div className="tabs" role="tablist" aria-label="Run views">{views.map((item) => <button key={item.id} role="tab" aria-selected={view === item.id} className={view === item.id ? "active" : ""} onClick={() => setView(item.id)}>{item.label}</button>)}</div>
-        <div className="view-panel" role="tabpanel">
-          {view === "intent" && <IntentView scenario={scenario} />}
-          {view === "perspectives" && <PerspectivesView scenario={scenario} />}
-          {view === "evidence" && <EvidenceView scenario={scenario} />}
-          {view === "evaluation" && <EvaluationView scenario={scenario} />}
-          {view === "receipt" && <ReceiptView scenario={scenario} onDownload={downloadReceipt} />}
-        </div>
-      </section>
+  const downloadResult = () => {
+    if (!result) return;
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
+    const href = URL.createObjectURL(blob); const link = document.createElement("a");
+    link.href = href; link.download = `perspective-review-${result.runId}.json`; link.click(); URL.revokeObjectURL(href);
+  };
 
-      <section className="principle"><p className="eyebrow">The invariant</p><blockquote>Generated statements may become candidate claims. <strong>Only evidence and validators can change verification status.</strong></blockquote><p>Agreement is useful context. It is never proof.</p></section>
-      <footer><div className="brand"><span className="brand-mark">PL</span><span>Perspective Lattice</span></div><p>Pre-alpha · Apache-2.0 · Synthetic demonstration only</p><p>Does not eliminate hallucinations. Not for safety-critical or regulated decisions.</p></footer>
-    </main>
-  );
+  return <main>
+    <header className="topbar">
+      <a className="brand" href="#top" aria-label="Perspective Lattice home"><span className="brand-mark">PL</span><span>Perspective Lattice</span></a>
+      <div className="topbar-meta"><span className={`signal ${health}`}><i />{health === "ready" ? "Live AI ready" : health === "checking" ? "Checking connection" : "Live AI setup required"}</span><a href="https://github.com/chefmrfrizzle/Perspective">View source ↗</a></div>
+    </header>
+
+    <section className="hero" id="top">
+      <div className="hero-copy">
+        <p className="eyebrow">A second look before you commit</p>
+        <h1>Make a better decision.<br /><em>See what you may be missing.</em></h1>
+        <p className="lede">Describe a choice, plan, or problem. Three independent reviewers examine it from different angles, then give you one clear decision brief.</p>
+        <div className="plain-steps"><span><b>1</b> Bring a decision</span><span><b>2</b> Add what you know</span><span><b>3</b> Get a clear next move</span></div>
+      </div>
+      <aside className="promise-card" aria-label="What you receive">
+        <p className="eyebrow">What you get</p>
+        <h2>One decision brief</h2>
+        <ul><li>A plain-language bottom line</li><li>Three genuinely different takes</li><li>Risks and missing information</li><li>Recommended next actions</li><li>The exact AI cost and review record</li></ul>
+        <p className="privacy-note"><i /> Your question and files are not stored by Perspective Lattice.</p>
+      </aside>
+    </section>
+
+    <section className="review-shell" id="review" aria-labelledby="review-heading">
+      <div className="section-heading"><div><p className="eyebrow">Start here</p><h2 id="review-heading">What are you trying to decide?</h2></div><span className="cost-pill">Hard cap: $0.02 per run</span></div>
+      <form onSubmit={runReview}>
+        <label className="big-field"><span>Your decision or question <b>Required</b></span><textarea value={question} maxLength={2_000} onChange={(event) => setQuestion(event.target.value)} placeholder="Example: Should we launch our new feature next week, or delay for more testing?" /></label>
+        <div className="example-row"><span>Try an example:</span>{examples.map((example, index) => <button type="button" key={example} onClick={() => setQuestion(example)}>Example {index + 1}</button>)}</div>
+        <label className="context-field"><span>What should the reviewers know? <small>Optional</small></span><textarea value={context} maxLength={12_000} onChange={(event) => setContext(event.target.value)} placeholder="Add goals, constraints, deadlines, options, or anything that changes the decision." /></label>
+
+        <fieldset className="sources-fieldset"><legend>Add supporting material <small>Optional</small></legend><p>More context can improve the review. Documents are read in your browser and sent only for this run.</p>
+          <div className="source-tools">
+            <div className="source-tool"><h3>Paste notes</h3><textarea value={note} maxLength={12_000} onChange={(event) => setNote(event.target.value)} placeholder="Paste an email, proposal, requirements, or relevant excerpt." /><button type="button" onClick={addNote}>Add notes</button></div>
+            <div className="source-tool"><h3>Upload text documents</h3><p>TXT, Markdown, CSV, JSON, or logs. Up to 1 MB each.</p><input ref={fileRef} type="file" multiple accept=".txt,.md,.csv,.json,.log,text/plain,text/markdown,text/csv,application/json" onChange={(event) => void addFiles(event.target.files)} /><button type="button" onClick={() => fileRef.current?.click()}>Choose documents</button></div>
+            <div className="source-tool"><h3>Add an approved public source</h3><div className="url-row"><select value={urlKind} onChange={(event) => setUrlKind(event.target.value as "link" | "repository")} aria-label="Source type"><option value="link">Public link</option><option value="repository">GitHub repository</option></select><input type="url" value={url} onChange={(event) => setUrl(event.target.value)} placeholder={urlKind === "repository" ? "https://github.com/owner/repository" : "https://docs.github.com/..."} /></div><button type="button" onClick={addUrl}>Add source</button><small>For safety, live fetching starts with GitHub and approved documentation hosts.</small></div>
+          </div>
+          {sources.length > 0 && <div className="source-list" aria-label="Added supporting material">{sources.map((source) => <div key={source.id}><span className={`source-kind ${source.kind}`}>{source.kind}</span><b>{source.label}</b><small>{source.content ? `${source.content.length.toLocaleString()} characters` : source.url}</small><button type="button" aria-label={`Remove ${source.label}`} onClick={() => setSources((current) => current.filter((item) => item.id !== source.id))}>Remove</button></div>)}</div>}
+        </fieldset>
+
+        <div className="run-controls"><div><b>Cost protection is always on</b><span>3 reviewer calls · GPT-5 mini · $0.02 run cap · $0.25 daily cap · 3 runs per 10 minutes</span><small>{inputCharacters.toLocaleString()} input characters prepared</small></div><button className="primary-action" type="submit" disabled={running || health !== "ready"}>{running ? "Reviewing from three angles…" : health === "ready" ? "Review my decision" : "Live AI needs setup"}</button></div>
+        {error && <div className="error-banner" role="alert"><b>The review did not run</b><span>{error}</span></div>}
+      </form>
+    </section>
+
+    {result && <ReviewResultView result={result} onDownload={downloadResult} />}
+
+    <section className="how-it-works" aria-labelledby="how-heading"><p className="eyebrow">What happens behind the button</p><h2 id="how-heading">Three separate reviews. One honest summary.</h2><div><article><span>01</span><h3>Literal reading</h3><p>What did you actually ask, and what remains unclear?</p></article><article><span>02</span><h3>Practical view</h3><p>What is likely to work, and what is the smallest useful next move?</p></article><article><span>03</span><h3>Risk check</h3><p>What could be wrong, unsafe, expensive, or unsupported?</p></article></div><p className="explain-note">They cannot see one another’s answers. Agreement is useful, but it is never treated as proof.</p></section>
+
+    <footer><div className="brand"><span className="brand-mark">PL</span><span>Perspective Lattice</span></div><p>Private pre-alpha · Apache-2.0 · Cost capped</p><p>Decision support, not professional advice. It can still be wrong.</p></footer>
+  </main>;
 }
 
-function IntentView({ scenario }: { scenario: Scenario }) {
-  return <div className="intent-grid"><div className="panel-main"><span className="field-label">Compiled objective</span><h3>{scenario.intent.objective}</h3><p>{scenario.intent.deliverable}</p><div className="tag-row">{scenario.intent.constraints.map((item) => <span key={item}>{item}</span>)}</div></div><div className="panel-side"><span className="field-label">Unresolved questions</span>{scenario.intent.unresolvedQuestions.length ? <ul className="warning-list">{scenario.intent.unresolvedQuestions.map((item) => <li key={item}>{item}</li>)}</ul> : <p className="clear-state"><b>0</b> Material ambiguities</p>}<span className="field-label spaced">Approval boundary</span><p>{scenario.intent.approvalBoundaries[0]}</p></div></div>;
-}
-
-function PerspectivesView({ scenario }: { scenario: Scenario }) {
-  if (!scenario.perspectiveResults.length) return <div className="stopped-state"><span>Execution stopped</span><h3>No perspective received the request.</h3><p>The deterministic intent gate found a material ambiguity before model work began.</p></div>;
-  return <div className="perspective-grid">{scenario.perspectiveResults.map((result) => { const role = roleLabels[perspectiveKey(result.id)]!; return <article className="perspective-card" key={result.id}><div className="perspective-number">{role.number}</div><p className="field-label">{role.lens}</p><h3>{role.title}</h3><p>{result.conclusion}</p><div className="card-foot"><span>{result.evidenceRefs.length} evidence refs</span><span>{result.risks.length} risks</span></div>{result.abstention && <div className="abstain-note">Abstained: {result.abstention}</div>}</article>; })}</div>;
-}
-
-function EvidenceView({ scenario }: { scenario: Scenario }) {
-  return <div className="evidence-layout"><div><span className="field-label">Claim ledger</span>{scenario.claims.length ? <div className="claim-list">{scenario.claims.map((claim) => <article key={claim.claimId}><StateBadge state={claim.status} /><div><h3>{claim.proposition}</h3><p>{claim.sourceCitations.length ? `Source: ${claim.sourceCitations.join(", ")}` : "No supporting source supplied"}</p></div></article>)}</div> : <p className="empty-note">No claims were normalized because the run stopped or abstained.</p>}{scenario.contradictions.map((item) => <div className="contradiction" key={item.contradictionId}><b>Material contradiction</b><p>{item.proposition}</p></div>)}</div><aside><span className="field-label">Admitted sources</span>{scenario.sources.map((source) => <div className="source-row" key={source.sourceId}><i /><div><b>{source.title}</b><small>{source.classification} · hash-bound</small></div></div>)}</aside></div>;
-}
-
-function EvaluationView({ scenario }: { scenario: Scenario }) {
-  return <div className="evaluation-grid"><div><span className="field-label">Deterministic gates</span>{Object.entries(scenario.evaluation.deterministicResults).map(([name, passed]) => <div className="gate-row" key={name}><span>{name.replaceAll(/([A-Z])/g, " $1").toLowerCase()}</span><b className={passed ? "pass" : "fail"}>{passed ? "pass" : "fail"}</b></div>)}</div><div className="score-card"><span>Release gate</span><strong>{scenario.evaluation.gateDecisions.release ? "PASS" : "STOP"}</strong><p>Mock provider · deterministic baseline</p><dl><div><dt>Critical failures</dt><dd>0</dd></div><div><dt>Latency billed</dt><dd>0 ms</dd></div><div><dt>Cost</dt><dd>$0.00</dd></div></dl></div></div>;
-}
-
-function ReceiptView({ scenario, onDownload }: { scenario: Scenario; onDownload: () => void }) {
-  return <div className="receipt-layout"><div><span className="field-label">Machine-readable receipt</span><h3>{scenario.receipt.id}</h3><p>Every input, policy, provider, claim state, gate, and output is versioned or hash-bound. Nothing is retained unless you download it.</p><button className="primary-action button" onClick={onDownload}>Download receipt.json</button></div><pre>{JSON.stringify({ schemaVersion: scenario.receipt.schemaVersion, runId: scenario.receipt.runId, provider: scenario.receipt.providerAndModelVersions, reconciliationState: scenario.receipt.reconciliationState, claimSummary: scenario.receipt.claimSummary, evaluationSummary: scenario.receipt.evaluationSummary, costAndLatency: scenario.receipt.costAndLatency, outputHash: scenario.receipt.outputHash }, null, 2)}</pre></div>;
+function ReviewResultView({ result, onDownload }: { result: ReviewResult; onDownload: () => void }) {
+  const [details, setDetails] = useState(false);
+  return <section className="result" id="result" tabIndex={-1} aria-labelledby="result-heading">
+    <div className="result-head"><div><p className="eyebrow">Your decision brief</p><h2 id="result-heading">{result.reconciliation.label}</h2></div><span className={`verdict verdict-${result.reconciliation.verdict}`}>{result.status === "partial" ? "Partial review" : "Three reviews complete"}</span></div>
+    <div className="bottom-line"><span>Bottom line</span><p>{result.reconciliation.bottomLine}</p></div>
+    <div className="perspective-grid">{result.perspectives.map((perspective, index) => <article className="perspective-card" key={perspective.role}><div className="perspective-number">0{index + 1}</div><p className="field-label">{perspective.title}</p><span className={`position position-${perspective.position}`}>{positionLabels[perspective.position]}</span><h3>{perspective.summary}</h3><ul>{perspective.key_points.map((point) => <li key={point}>{point}</li>)}</ul>{perspective.evidence_refs.length > 0 && <p className="evidence-used">Used: {perspective.evidence_refs.join(", ")}</p>}</article>)}</div>
+    <div className="brief-grid"><article><p className="field-label">Risks to watch</p>{result.reconciliation.risks.length ? <ul>{result.reconciliation.risks.map((item) => <li key={item}>{item}</li>)}</ul> : <p>No material risk was identified in the supplied information.</p>}</article><article><p className="field-label">Questions still open</p>{result.reconciliation.openQuestions.length ? <ul>{result.reconciliation.openQuestions.map((item) => <li key={item}>{item}</li>)}</ul> : <p>The reviewers did not identify a material unanswered question.</p>}</article><article><p className="field-label">Recommended next moves</p><ol>{result.reconciliation.nextSteps.map((item) => <li key={item}>{item}</li>)}</ol></article></div>
+    {result.warnings.length > 0 && <div className="warning-banner"><b>Some of the review is incomplete</b>{result.warnings.map((warning) => <span key={warning}>{warning}</span>)}</div>}
+    <div className="receipt-summary"><button type="button" onClick={() => setDetails((value) => !value)} aria-expanded={details}>{details ? "Hide" : "Show"} how this was made</button><div><span>Estimated AI cost</span><b>{money(result.receipt.estimatedCostUsd)}</b></div><div><span>Content saved</span><b>No</b></div><button type="button" onClick={onDownload}>Download review record</button></div>
+    {details && <div className="receipt-details"><dl><div><dt>Model</dt><dd>{result.receipt.model}</dd></div><div><dt>Reviewer calls</dt><dd>{result.receipt.successfulCalls}/{result.receipt.reviewerCalls}</dd></div><div><dt>Tokens</dt><dd>{(result.receipt.usage.inputTokens + result.receipt.usage.outputTokens).toLocaleString()}</dd></div><div><dt>Time</dt><dd>{(result.receipt.latencyMs / 1_000).toFixed(1)}s</dd></div><div><dt>OpenAI response storage</dt><dd>Disabled</dd></div><div><dt>Perspective Lattice content storage</dt><dd>Disabled</dd></div></dl><p>This record explains the process. It does not prove the recommendation is correct.</p></div>}
+  </section>;
 }

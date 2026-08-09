@@ -39,3 +39,7 @@ pnpm audit --audit-level high
 Release is denied if a critical case fails, a supported source does not resolve, an unsupported claim is promoted to supported, a permission boundary is exceeded, receipt accounting fails, or required limitations are hidden. Model-assisted scores can add warnings but cannot waive a deterministic failure.
 
 These results cover synthetic fixtures and the mock provider. They do not establish accuracy, security, accessibility conformance, or suitability on real repositories or external models.
+
+## Version 0.2 live-product additions
+
+The web/Worker gate now also checks plain-language product copy, accessible input and result controls, no authoritative browser storage, authentication before model access, no-key/no-quota fail-closed behavior, exactly three isolated structured provider calls, `store: false`, pinned model/output limits, sub-cent usage accounting, a three-runs-per-ten-minutes limiter, security headers, and content-free receipt settings. Provider responses are mocked in CI; tests never spend API tokens.

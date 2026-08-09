@@ -243,3 +243,31 @@ phases:
       - eight_release_and_web_artifact_hashes_reproduced_exactly
       - secret_and_prohibited_private_path_scan_reviewed
       - approval_20260809_complete_all_prompts
+
+  - id: phase_8_live_decision_review
+    title: Turn the assurance demo into a cost-capped real decision product
+    status: IN_PROGRESS
+    depends_on:
+      - phase_7_release
+    actions:
+      - approve_real_product_job_and_provider_boundary
+      - simplify_public_language_and_primary_flow
+      - implement_authenticated_openai_worker
+      - add_bounded_text_document_link_and_repository_inputs
+      - enforce_usage_storage_monitoring_and_rate_limits
+      - protect_main_and_update_pull_request_1
+    artifacts:
+      - docs/decisions/0002-live-decision-review.md
+      - docs/product-brief.md
+      - docs/production-controls.md
+      - apps/web/worker/index.js
+      - apps/web/drizzle/0001_usage_limits.sql
+    exit_gate:
+      - no_provider_call_without_authentication_and_budget_reservation
+      - live_provider_secret_not_present_in_source_or_browser
+      - all_runtime_web_security_and_cost_tests_pass
+      - main_branch_protection_enabled
+      - private_site_version_published
+    approval_required: true
+    evidence:
+      - approval_20260809_live_decision_review

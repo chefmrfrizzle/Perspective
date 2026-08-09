@@ -44,6 +44,9 @@ Perspective Lattice cannot eliminate hallucinations, prove that all relevant evi
 ## Operational limitations
 
 - Version 0.1 is intentionally mock-only and does not establish the privacy or reproducibility properties of a real model provider.
+- The version 0.2 product sends explicitly submitted content to OpenAI when live AI is configured. `store: false` disables response storage, but users must still review OpenAI's current API data controls and organizational requirements before submitting sensitive data.
+- Public-source fetching starts with a narrow host allowlist and GitHub README ingestion. PDF, Word, image, private repository, arbitrary URL, and authenticated repository ingestion are not supported.
+- Daily budgets and rate limits bound Perspective Lattice requests; OpenAI organization-level spend limits remain a separate required control.
 - Receipts are ephemeral until explicitly exported; closing or refreshing a client can lose an unexported receipt.
 - File-based receipts can be deleted or modified by a user with repository access; a database adds its own privacy, migration, and operations risks.
 - Rollback can restore project-controlled artifacts, but not external provider behavior or data already released after approval.

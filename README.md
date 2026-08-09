@@ -2,7 +2,7 @@
 
 Perspective Lattice is a specification-first, evidence-oriented agent harness for turning ambiguous requests into reviewable work. It compiles an Intent Contract, runs three isolated perspectives against the same immutable evidence package, reconciles their results without hiding disagreement, and exports a hash-bound Run Receipt.
 
-> Status: version 0.1 pre-alpha. The implementation is mock-only, offline by default, and demonstrated with synthetic software-issue-triage data. It is not suitable for safety-critical or regulated decisions.
+> Status: version 0.2 pre-alpha. The deterministic assurance baseline remains mock-only and offline; the private web product adds an optional, authenticated, strictly cost-capped OpenAI decision review. It is not suitable for safety-critical or regulated decisions.
 
 The invariant is simple: generated statements may become candidate claims, but only evidence and deterministic validators can assign `SUPPORTED`. Consensus is context, never proof.
 
@@ -33,7 +33,7 @@ pnpm build:web
 pnpm --filter @perspective-lattice/web dev
 ```
 
-The playground renders six golden reconciliation states from the actual shared runtime: `CONSENSUS`, `CONDITIONAL_CONSENSUS`, `MATERIAL_DISAGREEMENT`, `EVIDENCE_GAP`, `INTENT_AMBIGUITY`, and `ABSTAIN`. It does not call an external model or retain receipts; a receipt exists only when explicitly downloaded.
+The local CLI retains six deterministic golden reconciliation states: `CONSENSUS`, `CONDITIONAL_CONSENSUS`, `MATERIAL_DISAGREEMENT`, `EVIDENCE_GAP`, `INTENT_AMBIGUITY`, and `ABSTAIN`. The private web product accepts a real decision and bounded supporting material. Live runs require hosted `OPENAI_API_KEY` and `USAGE_HASH_SALT` secrets; responses set `store: false`, product content is not persisted, and a review record exists only when explicitly downloaded.
 
 ## How a run works
 
@@ -73,7 +73,7 @@ See [EVALS.md](EVALS.md), [SECURITY.md](SECURITY.md), [docs/limitations.md](docs
 
 ## Security boundaries
 
-The default v0.1 path is repository-scoped, mock-only, credentialless, and network-free. Evidence is untrusted data and cannot grant capabilities. Filesystem escape, symlink escape, stale or replayed approval, poisoned memory, and receipt-secret cases are deterministic test fixtures.
+The default test path is repository-scoped, mock-only, credentialless, and network-free. The authenticated product path permits only the cost-capped OpenAI endpoint and exact approved public-source hosts. Evidence is untrusted data and cannot grant capabilities. Filesystem escape, symlink escape, stale or replayed approval, poisoned memory, and receipt-secret cases are deterministic test fixtures.
 
 These controls reduce risk; they do not eliminate hallucinations, prove evidence completeness, secure a compromised host, or guarantee that a supported claim is true.
 
