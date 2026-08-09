@@ -183,7 +183,7 @@ phases:
 
   - id: phase_6_interfaces
     title: Build the CLI and clean public playground
-    status: READY
+    status: COMPLETE
     depends_on:
       - phase_5_assurance
     actions:
@@ -201,10 +201,18 @@ phases:
       - warnings_visible_without_developer_tools
       - keyboard_navigation_and_basic_accessibility_pass
     approval_required: true
+    evidence:
+      - all_runtime_and_cli_tests_34_pass_0_fail
+      - all_web_build_tests_3_pass_0_fail
+      - six_synthetic_scenarios_rendered_from_runtime_output
+      - receipt_export_keyboard_focus_and_narrow_layout_controls_verified
+      - warnings_limitations_and_mock_only_state_visible
+      - pnpm_audit_no_known_vulnerabilities
+      - approval_20260809_complete_all_prompts
 
   - id: phase_7_release
     title: Prepare public pre-alpha release
-    status: BLOCKED
+    status: READY
     depends_on:
       - phase_6_interfaces
     actions:

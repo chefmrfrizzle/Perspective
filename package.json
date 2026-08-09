@@ -11,11 +11,13 @@
   "scripts": {
     "validate:spec": "node scripts/validate-spec.mjs",
     "build": "tsc -p tsconfig.json",
+    "build:web": "pnpm build && node scripts/generate-web-data.mjs && pnpm --filter @perspective-lattice/web build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "pnpm build && node scripts/run-tests.mjs",
     "test:contracts": "pnpm build && node scripts/run-tests.mjs contracts",
     "demo": "pnpm build && node .build/examples/software-triage/src/demo.js",
     "eval": "pnpm build && node .build/packages/evaluators/src/cli.js",
+    "cli": "pnpm build && node .build/apps/cli/src/index.js",
     "format:check": "node scripts/format-check.mjs"
   },
   "dependencies": {
