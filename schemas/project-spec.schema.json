@@ -148,7 +148,13 @@
         "allOf": [
           {
             "if": { "properties": { "status": { "const": "APPROVED" } } },
-            "then": { "required": ["selection", "approval_id"] }
+            "then": {
+              "properties": {
+                "selection": { "type": "string", "minLength": 1 },
+                "approval_id": { "$ref": "#/$defs/approvalId" }
+              },
+              "required": ["selection", "approval_id"]
+            }
           }
         ]
       }

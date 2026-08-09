@@ -71,7 +71,7 @@ phases:
 
   - id: phase_2_contracts
     title: Implement schemas and validators before orchestration
-    status: READY
+    status: COMPLETE
     depends_on:
       - phase_1_architecture
     actions:
@@ -87,10 +87,16 @@ phases:
       - invalid_fixtures_fail_for_expected_reason
       - no_model_calls_required_for_contract_validation
     approval_required: false
+    evidence:
+      - PROJECT_SPEC_VALID_requirements_36_tests_24_approvals_1
+      - contract_tests_4_pass_0_fail
+      - invalid_fixtures_fail_for_expected_reason
+      - exhaustive_supported_transition_guard_tested
+      - pnpm_audit_no_known_vulnerabilities
 
   - id: phase_3_deterministic_core
     title: Build deterministic state machine and receipt pipeline
-    status: BLOCKED
+    status: READY
     depends_on:
       - phase_2_contracts
     actions:
