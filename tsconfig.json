@@ -16,6 +16,6 @@
     "sourceMap": true,
     "skipLibCheck": true
   },
-  "include": ["packages/**/*.ts"],
+  "include": ["packages/**/*.ts", "examples/**/*.ts"],
   "exclude": ["node_modules", ".build", "dist"]
 }

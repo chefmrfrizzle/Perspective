@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import process from "node:process";
 
 const filter = process.argv[2];
-const root = resolve(process.cwd(), ".build", "packages");
+const root = resolve(process.cwd(), ".build");
 const files = [];
 const visit = async (directory) => {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -20,4 +20,3 @@ if (!files.length) {
 }
 const result = spawnSync(process.execPath, ["--test", ...files], { stdio: "inherit" });
 process.exit(result.status ?? 1);
-

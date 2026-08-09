@@ -31,6 +31,8 @@ importers:
 
   packages/evidence: {}
 
+  packages/perspectives: {}
+
   packages/providers/mock: {}
 
 packages:

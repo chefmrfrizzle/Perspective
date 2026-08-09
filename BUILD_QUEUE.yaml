@@ -124,7 +124,7 @@ phases:
 
   - id: phase_4_vertical_slice
     title: Build one complete synthetic demonstration
-    status: READY
+    status: COMPLETE
     depends_on:
       - phase_3_deterministic_core
     actions:
@@ -141,10 +141,17 @@ phases:
       - claim_sources_resolve
       - run_receipt_exported
     approval_required: false
+    evidence:
+      - all_tests_18_pass_0_fail
+      - six_golden_reconciliation_states_pass
+      - three_mapped_workers_verified
+      - independence_barrier_blocks_early_read
+      - supported_claim_sources_resolve
+      - offline_demo_exports_valid_receipt
 
   - id: phase_5_assurance
     title: Add evaluation and adversarial assurance
-    status: BLOCKED
+    status: READY
     depends_on:
       - phase_4_vertical_slice
     actions:
