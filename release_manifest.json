@@ -5,7 +5,7 @@
   "generatedAt": "2026-08-09T12:00:00.000Z",
   "source": {
     "repository": "https://github.com/chefmrfrizzle/Perspective",
-    "commit": "a080f4176128ee3f1252f030721067730bf9f4a1"
+    "commit": "904900a7ab3021b77c4c75723c363646f9dd279c"
   },
   "environment": {
     "node": "24.16.0",
@@ -45,11 +45,11 @@
     },
     {
       "path": "release/dependency-inventory.json",
-      "digest": "sha256:608068afb1b36ea24f5ec1cb753ebf96529eca50c4f66f1640f40685ba4d7edf"
+      "digest": "sha256:a311f73ca898fd7655de4901ae4c3f5a4b044707db9db929b660625e0e4fb2ea"
     },
     {
       "path": "release/sbom.cdx.json",
-      "digest": "sha256:eef55f9c5257324f4a901d3687ba61147fbebd2e58f42e931263481267fa7a89"
+      "digest": "sha256:0bf896f2e9d150d993682ac24b66e25c3973ee7f68f4a0551fac1ef07d1ee5be"
     },
     {
       "path": "release/sample-run-receipt.json",
@@ -65,7 +65,7 @@
     },
     {
       "path": "release/build-provenance.json",
-      "digest": "sha256:f9d225f84aaccee2f3407802e0407f84ee594b73aa1323f1d9b9bb26819121a6"
+      "digest": "sha256:d1c67c967846a5fb3ab3efa862f5ae11f2c3d01e7235964cefbdfb8a6f452120"
     }
   ],
   "limitations": "docs/limitations.md",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "generatedAt": "2026-08-09T12:00:00.000Z",
-  "sourceCommit": "a080f4176128ee3f1252f030721067730bf9f4a1",
+  "sourceCommit": "904900a7ab3021b77c4c75723c363646f9dd279c",
   "scope": "dependencies installed for the Windows x64 release-candidate build",
   "policy": "docs/dependency-policy.md",
   "dependencies": [
